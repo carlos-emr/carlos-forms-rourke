@@ -23,7 +23,7 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 
 ## Rourke 2009 layout review
 
-Version 2.0.0 describes the four guides and their combined view. The trial compared the 1,217 bindings to an OSCAR 19 record. The original 1,227-column table requires separate transactional storage design, and the original reports omit fields. Keep this package outside the deployment catalogue while database, print and recovery work continues.
+Version 2.0.0 describes all four guides and their combined view. An isolated Ontario trial reopened every one of the 1,217 answers on each of four revisions. The continuation labels cover answers with no placement in the historical PDF. The stock form has 1,227 columns on a nontransactional table. The trial used separate transactional tables, an immutable archive, and a read projection. This release remains outside the deployment catalogue pending review of the historical print template, BC-specific answers, exports, recovery and installation compatibility.
 
 ## Installed candidates
 
