@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "rourke-2017",
+  "status": "review",
+  "releaseEvidenceOutstanding": [
+    "historical-read-and-append",
+    "native-visual-and-keyboard-parity",
+    "print-and-side-effects",
+    "restore-and-rollback",
+    "clinical-acceptance",
+    "edition-terms-review"
+  ],
+  "pendingFeatures": [
+    "scoped-native-adapter",
+    "immutable-native-history",
+    "lossless-note-storage",
+    "navigation",
+    "measurement-import",
+    "unit-conversion",
+    "validated-clinical-print",
+    "locale-parity"
+  ],
+  "sourceScreenProbes": {
+    "carlos": [
+      {
+        "fixture": "carlos-main",
+        "http": 200,
+        "namedControls": 1514,
+        "scriptErrors": 0,
+        "failedRequests": 0
+      }
+    ],
+    "oscar19": [
+      {
+        "fixture": "oscar",
+        "http": 200,
+        "namedControls": 1515,
+        "scriptErrors": 2,
+        "failedRequests": 2
+      }
+    ]
+  }
+}

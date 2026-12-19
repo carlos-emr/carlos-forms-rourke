@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "rourke-2017",
+  "edition": "2017",
+  "language": "en",
+  "region": "ON",
+  "release": "2.0.1",
+  "license": "LicenseRef-Rourke-Baby-Record",
+  "sha256": {
+    "LICENSE.md": "5f1318e6bc9840ccfc4895e7c3e94f270bfbea3c37e5e049f74ccab181e8edbb",
+    "assets/banner.png": "78f9c4e7009d51a788c9a67f71a30da752f0f332abef5febb3c0d937fffcff31",
+    "assets/check.png": "d54ef9883fcdb5e1b12369cd5dce572c584b90bf8d6c3b5f29385add6f45b32b",
+    "assets/cross.png": "b5121a72eff41df3f7a4f8fb2f2815c9a3c2e3e2ed159cc258ca46e8595bd465",
+    "assets/notes.pdf": "035765714965c0abd66bcab5053ae68c3abc132289059f9fb3498ba0c805a5b0",
+    "assets/page1.png": "ef439b971d3cb8a86ec9e631a14d4085824b79b7f20f3d880a181108a2da1cfd",
+    "assets/page2.png": "271619256f37c332378aa5b52edbad3b1eb9c76d4addfa1ce0bf4149830d7f54",
+    "assets/page3.png": "f72a5dc343c43d419dbf8554fd18d0f3ef1c647a9386312e9368e22e71466b0e",
+    "assets/page4.png": "f9045906d8b5a1f86bfad0288c9d4d6629d16435b84642cf3f416ed770ece77e",
+    "assets/print.json": "dfccfce2bcd1a6ef79a6a0179e81233c9995ae7b511b2c88b6201f30bfb25996",
+    "assets/qualification.json": "507fb04c0994446476ccccbce4d3803757d14b30e2ba51bdbd0297df8f81c34e",
+    "assets/routes.json": "86bd23b487114e6b9a7bf7b3276402f3ffede9dce69a887520a96091b742224d",
+    "assets/storage.json": "db51513d4fc4106007848b9c2438127a378f267ecddb7cec6139aa489d7de19d",
+    "assets/workflow.json": "772f98c4303cfeb3d6ba9067a4219374d50399865b64283665d71150e5c52478",
+    "form.json": "60d38b0cc39f2b2101f777f88d9309363e5f41659f634c6f6a7376d2db11c443"
+  }
+}

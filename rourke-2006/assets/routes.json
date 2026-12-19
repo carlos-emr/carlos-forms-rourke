@@ -1,0 +1,24 @@
+{
+  "id": "rourke-2006",
+  "name": "Rourke2006",
+  "path": "form/formrourke2006.jsp",
+  "table": "formRourke2006",
+  "aliases": [
+    {
+      "province": "ON",
+      "form_name": "Rourke2006",
+      "form_value": "../form/formrourke2006.jsp?demographic_no=",
+      "form_table": "formRourke2006",
+      "hidden": "0"
+    },
+    {
+      "province": "BC",
+      "form_name": "Rourke2006",
+      "form_value": "../form/formrourke2006.jsp?demographic_no=",
+      "form_table": "formRourke2006",
+      "hidden": "0"
+    }
+  ],
+  "formClass": "Rourke2006",
+  "family": "rourke"
+}

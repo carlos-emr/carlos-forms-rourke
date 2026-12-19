@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "current": "form.json",
+  "browserPrint": true,
+  "storedPages": {
+    "p1": "form.json",
+    "p2": "form.json",
+    "p3": "form.json",
+    "1": "assets/numeric-pages.json",
+    "2": "assets/numeric-pages.json",
+    "3": "assets/numeric-pages.json"
+  },
+  "dateYearRange": [
+    1900,
+    3100
+  ]
+}

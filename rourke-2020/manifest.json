@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "rourke-2020",
+  "edition": "2020",
+  "language": "en",
+  "region": "ON",
+  "release": "1.0.0",
+  "license": "LicenseRef-Rourke-Baby-Record",
+  "sha256": {
+    "LICENSE.md": "1b0cf8fa644401b2800c6b2cb2816a07c18c4721ea575b03a25411046e6d6a49",
+    "assets/banner.png": "c8e9e65b3c2a16528cb22766ce5d6b094ca8a345e8d5ce3e6b94b31da94d0000",
+    "assets/check.png": "d54ef9883fcdb5e1b12369cd5dce572c584b90bf8d6c3b5f29385add6f45b32b",
+    "assets/cross.png": "b5121a72eff41df3f7a4f8fb2f2815c9a3c2e3e2ed159cc258ca46e8595bd465",
+    "assets/notes.pdf": "f10e9bc2141bb8319aaed8609b7fbcf784dd55711aa9dd3ea05bdb6fda6f0f2f",
+    "assets/page1.png": "c2ae1c1d883bcdd0507e8bb274bcc5f46501ed2da925943b425eb5f9fb1e1029",
+    "assets/page2.png": "996d18db74a879eed855571a4ea27120390ba63a263d46a12e6f874e52e21d75",
+    "assets/page3.png": "42b47939d4029a7579644850d3eafb4fb7f013019486d47e1130738fae398c82",
+    "assets/page4.png": "4bde9b171861501b7e3b79f7443ea48dfc96dbab78c0997c5c4b12a67deed999",
+    "assets/print.json": "262b0b533fd244112ada0498afd0afe617fb83309355a748861c0da535f6d33f",
+    "assets/qualification.json": "77ea0d9171afac865c93ca70e877ff76b72fddc6840f628e9fa54f9f00da669a",
+    "assets/routes.json": "3f58427b2e37adddbd5f9090ff1ff53998e6502ab7fa8a5611f87add62d69c4c",
+    "assets/storage.json": "d69d2de3aaaeda34fda6d0e4151d49ff1abcc69ab316c2715d985deb72783eb9",
+    "assets/workflow.json": "252e359d08c7a39b0af1560915d38965ca6f59c337611df6af6a2c3b64668bef",
+    "form.json": "5ce9cead4329b0e3180f27e1c2d34b802d606f4b5f8566eed7cf333ae2f69977"
+  }
+}

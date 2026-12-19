@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "rourke-2006",
+  "edition": "2006",
+  "language": "en",
+  "region": "CA",
+  "release": "1.0.0",
+  "license": "LicenseRef-Rourke-Baby-Record",
+  "sha256": {
+    "LICENSE.md": "3d73344fa082875df4716932ac1e123b6376791f8512cd55f1c131ae18c2c4d0",
+    "assets/all.pdf": "8db93d77b8f1f22fc62f797f57fbdf0864c8c0f1fae11f2aff3f1b1cb71c6aa8",
+    "assets/introduction.json": "213478bf274e480eeef0797060c1df6b849c29cecb0c4964eceeffc75b801812",
+    "assets/notes.pdf": "defff9e716c0d0446b0908d58ba1abf399822e92f2e0cf2f85957e3927afee05",
+    "assets/page1.pdf": "499a90e47ddbc7a161b7eee68d8d25833b423d20aeb5795fc5947cf5b0d405af",
+    "assets/page2.pdf": "a342ed27dd79a326edc981010ca4a00af9f1bdfbfc1c4a8f7410fdcf085d17da",
+    "assets/page3.pdf": "a539303ad623e00eaddcf5d24563327962c3d90f1040272c1bbf41e0f94bb7a5",
+    "assets/page4.pdf": "6f9c371b404141bff8b1563aa9705a8fa3e5e55bb1d9e87a3e55c0c26bd1a273",
+    "assets/print.json": "a861b8c05d9cf817b64447c51b0406ab56d7135e3db14f74394d6ad2ddc9dd5a",
+    "assets/qualification.json": "e76f73208eceeac9c3f53199b54e4c81b39a3db94c02e3e79d68b455d6bce883",
+    "assets/routes.json": "8f7a0114a45f69c9b9ea5b3f1543c91a003c0309f74eae485c65d82a4e71c076",
+    "assets/storage.json": "36c0e43ec0886dcce0ba9925eb515f26510dab7fc1fa22b6add8b530946ce8b3",
+    "assets/workflow.json": "97d8113eada4d08672ad3732ab7885e37f9e3a7eefd626caa5eeb9c18b35e29d",
+    "form.json": "49322cd44241f250d90fa9a2008424cc36253cea49a62c7781ca2a0cf22eef6f"
+  }
+}

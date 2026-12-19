@@ -1,0 +1,24 @@
+{
+  "id": "rourke-2017",
+  "name": "Rourke2017",
+  "path": "form/formrourke2017complete.jsp",
+  "table": "formRourke2017",
+  "aliases": [
+    {
+      "province": "ON",
+      "form_name": "Rourke2017",
+      "form_value": "../form/formrourke2017complete.jsp?demographic_no=",
+      "form_table": "formRourke2017",
+      "hidden": "38"
+    },
+    {
+      "province": "BC",
+      "form_name": "Rourke2017",
+      "form_value": "../form/formrourke2017complete.jsp?demographic_no=",
+      "form_table": "formRourke2017",
+      "hidden": "38"
+    }
+  ],
+  "formClass": "Rourke2017",
+  "family": "rourke"
+}

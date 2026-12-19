@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "current": "form.json",
+  "referenceNotes": "assets/notes.pdf",
+  "historicalPrint": {
+    "page": 3,
+    "background": "assets/oscar19-page3.pdf",
+    "sourceWarSha256": {
+      "19-99~5036": "0caf2a0cbfd2a34d6224677115de9c737068dcd82fe5dc6d086abe205828da17",
+      "19-99~5040": "d6d9cf7dcd06d814de967e3d2342f7acff501bacafcde48f48d1b93610a8071b"
+    },
+    "sourceMember": "WEB-INF/classes/oscar/form/prop/rourke2009p3.pdf",
+    "sha256": "ae29843a37982fe15fb13d6bbee162e92b04bcb1db4b82fcb45421fabde6826c",
+    "requiresVerifiedProvenance": true
+  }
+}

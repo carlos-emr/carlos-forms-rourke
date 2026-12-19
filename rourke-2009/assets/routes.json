@@ -1,0 +1,17 @@
+{
+  "id": "rourke-2009",
+  "name": "Rourke2009",
+  "path": "form/formrourke2009complete.jsp",
+  "table": "formRourke2009",
+  "aliases": [
+    {
+      "province": "BC",
+      "form_name": "Rourke2009",
+      "form_value": "../form/formrourke2009complete.jsp?demographic_no=",
+      "form_table": "formRourke2009",
+      "hidden": "0"
+    }
+  ],
+  "formClass": "Rourke2009",
+  "family": "rourke"
+}

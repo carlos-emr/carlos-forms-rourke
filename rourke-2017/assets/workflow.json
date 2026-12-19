@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "mode": "review",
+  "current": "form.json",
+  "referenceNotes": "assets/notes.pdf",
+  "banner": "assets/banner.png",
+  "columnAliases": {
+    "c_startOfGestation": "start_of_gestation"
+  },
+  "pendingHostCapabilities": [
+    "scoped-native-adapter",
+    "immutable-native-history",
+    "lossless-note-storage",
+    "navigation",
+    "measurement-import",
+    "unit-conversion",
+    "validated-clinical-print",
+    "locale-parity"
+  ],
+  "newRecord": {
+    "requiresVerifiedImport": false,
+    "prefill": "authorized-current-demographics",
+    "requires": [
+      "create-permission",
+      "patient-access",
+      "verified-storage-bindings"
+    ]
+  },
+  "historicalRecord": {
+    "prefill": "none",
+    "useStoredDemographics": true,
+    "requires": [
+      "read-permission",
+      "patient-access",
+      "verified-owner",
+      "selected-revision",
+      "pinned-definition"
+    ]
+  },
+  "oscar19Import": {
+    "sourceBuilds": [
+      "19-99~5036",
+      "19-99~5040"
+    ],
+    "requiresVerifiedImport": true,
+    "archiveAloneIsSufficient": false,
+    "nativeTables": [
+      "formRourke2017",
+      "form_boolean_value"
+    ],
+    "flagDiscriminator": "formRourke2017",
+    "reconcile": [
+      "parent-id",
+      "patient-owner",
+      "original-revisions",
+      "all-columns",
+      "absent-null-false-true-flags",
+      "raw-key-spelling",
+      "unmapped-values",
+      "remote-facility-if-present"
+    ],
+    "failedReconciliation": "block-imported-record-route"
+  },
+  "noteStorage": {
+    "keys": [
+      "p3_immunization",
+      "p4_immunization"
+    ],
+    "strategy": "verified-native-columns-or-revision-bound-extensions",
+    "unavailable": "reject-note-edits",
+    "preserveAbsent": true
+  },
+  "authorizesWrites": false
+}
