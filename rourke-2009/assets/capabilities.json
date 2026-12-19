@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "form": "rourke-2009",
+  "edition": "2009",
+  "scope": "review",
+  "requires": [
+    "age-display",
+    "character-count",
+    "choice-group",
+    "clear-group",
+    "conditional-requirement",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "edition-layout",
+    "explicit-defaults",
+    "growth-graph",
+    "historical-provenance",
+    "multi-page",
+    "provider-signature",
+    "reference-document",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "variant-storage",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "choice-group",
+      "event": "change",
+      "fields": [
+        "p1_formulaFeeding1wOk",
+        "p1_formulaFeeding1wOkConcerns",
+        "p1_formulaFeeding1wNo",
+        "p1_formulaFeeding1wNotDiscussed",
+        "p1_formulaFeeding2wOk"
+      ],
+      "when": "Change the first visit from one feeding state to another, then reopen.",
+      "expect": "Keep exactly the selected state and leave the second visit as stored."
+    },
+    {
+      "feature": "historical-provenance",
+      "event": "print",
+      "fields": [
+        "p3_date9m",
+        "p3_ht9m",
+        "p3_wt9m",
+        "p3_hc9m"
+      ],
+      "when": "Print page III from otherwise identical records with verified OSCAR and CARLOS origins.",
+      "expect": "Select the matching background for each origin and check all plotted positions. Refuse an ambiguous choice."
+    },
+    {
+      "feature": "variant-storage",
+      "event": "save",
+      "fields": [
+        "c_pName",
+        "c_birthDate",
+        "c_fsa",
+        "p4_signature48m"
+      ],
+      "when": "Change one late visit after importing a BC record with populated source-only columns and later chart edits.",
+      "expect": "Preserve all unedited original columns and demographics. Block writes until a transactional strategy is verified and interrupted appends roll back."
+    },
+    {
+      "feature": "age-display",
+      "event": "change",
+      "fields": [
+        "c_birthDate"
+      ],
+      "when": "Cycle age units on a reopened record.",
+      "expect": "Keep the displayed unit synchronized across the four pages without changing the stored birth date."
+    }
+  ],
+  "gaps": [
+    "Reconcile 288 BC source-only columns and the MyISAM target. The source-specific page III needs verified provenance. The old reader overlays chart demographics when they differ."
+  ]
+}

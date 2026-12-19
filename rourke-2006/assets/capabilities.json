@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "form": "rourke-2006",
+  "edition": "2006",
+  "scope": "review",
+  "requires": [
+    "character-count",
+    "choice-group",
+    "clear-group",
+    "conditional-requirement",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "edition-layout",
+    "growth-graph",
+    "multi-page",
+    "print-selection",
+    "provider-signature",
+    "reference-document",
+    "template-print",
+    "unit-conversion",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "conditional-requirement",
+      "event": "save",
+      "fields": [
+        "p1_wt1w",
+        "p1_date1w"
+      ],
+      "when": "Enter a weight without a date, then try a nonnumeric value with a valid date.",
+      "expect": "Refuse both writes. Accept a numeric weight with its own valid visit date."
+    },
+    {
+      "feature": "clear-group",
+      "event": "change",
+      "fields": [
+        "p1_carSeatOk",
+        "p1_carSeatNo",
+        "p1_sleepPosOk"
+      ],
+      "when": "Change a paired choice and then clear that group.",
+      "expect": "Clear both alternatives in the target group only. Keep the adjacent answer."
+    },
+    {
+      "feature": "date-shortcut",
+      "event": "change",
+      "fields": [
+        "p3_date9m",
+        "p3_date12m"
+      ],
+      "when": "Double-click the blank nine-month date, then double-click it again.",
+      "expect": "Set the local day and clear it on the second gesture without changing the adjacent date."
+    },
+    {
+      "feature": "print-selection",
+      "event": "print",
+      "fields": [
+        "p1_signature1w",
+        "p4_signature48m"
+      ],
+      "when": "Request a single-page report then the complete report after recording the end visits.",
+      "expect": "Render the correct 2006 background for the selected page and all four pages in order for the full report. Keep each signature on its own visit."
+    },
+    {
+      "feature": "growth-graph",
+      "event": "print",
+      "fields": [
+        "p1_date1w",
+        "p1_ht1w",
+        "p1_wt1w",
+        "p1_hc1w"
+      ],
+      "when": "Open both graphs and the reference notes from the saved visit.",
+      "expect": "Use the growth and head measurements from the same record and the 2006 reference document."
+    }
+  ],
+  "gaps": [
+    "Add routing for the introductory material and four individual pages. Verify the single-page and combined PDF coordinate maps before permitting clinical writes."
+  ]
+}

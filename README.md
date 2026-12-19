@@ -12,7 +12,9 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 
 ## Package contract
 
-- `form.json` describes one schema 2 layout and the controls it can display. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
+- `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
+- `assets/capabilities.json` declares required features, review scenarios and known gaps. A candidate still needs independent CARLOS verification, installation policy and clinical review.
+- `form.json` is the schema 2 compatibility projection of the Questionnaire. The new loader rebuilds it and checks for drift before rendering. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
 - `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
 - `assets/storage.json` inventories candidate column and relation mappings for five database profiles. A null variant indicates an absent table. An inventory cannot authorize SQL or prove import safety.
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
@@ -26,7 +28,7 @@ The screen, notes, symbols, graph choices, conversions, print coordinates and di
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [rourke-2017](rourke-2017/) | 2.0.4 | 4 | 1505 |
+| [rourke-2017](rourke-2017/) | 2.1.0 | 4 | 1505 |
 
 ## Directory index
 

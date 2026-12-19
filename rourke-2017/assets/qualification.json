@@ -39,5 +39,13 @@
         "failedRequests": 2
       }
     ]
+  },
+  "priorReleasePending": {
+    "release": "2.0.4",
+    "root": [
+      "validated-clinical-print",
+      "locale-parity"
+    ],
+    "pages": []
   }
 }

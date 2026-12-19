@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "layout": {
+    "minWidth": 1120,
+    "fontFamily": "arial",
+    "fontSizePt": 10,
+    "actionPosition": "both",
+    "actionWidth": 100,
+    "actionGap": 500
+  },
+  "labels": {},
+  "buttons": {}
+}

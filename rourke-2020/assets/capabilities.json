@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "form": "rourke-2020",
+  "edition": "2020",
+  "scope": "review",
+  "requires": [
+    "age-display",
+    "appointment-context",
+    "autosave",
+    "bulk-choice",
+    "character-count",
+    "choice-group",
+    "clear-group",
+    "conditional-requirement",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "edition-layout",
+    "explicit-defaults",
+    "gestational-age",
+    "growth-graph",
+    "historical-provenance",
+    "measurement-read",
+    "measurement-write",
+    "multi-page",
+    "provider-signature",
+    "reference-document",
+    "sparse-flags",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "age-display",
+      "event": "open",
+      "fields": [
+        "c_birthDate"
+      ],
+      "when": "Open cases on either side of the one-month and two-year milestones and cycle the age display.",
+      "expect": "Start with days, months or years appropriate to age. Keep all four pages synchronized and leave the stored birth date alone."
+    },
+    {
+      "feature": "bulk-choice",
+      "event": "change",
+      "fields": [
+        "p1_formulaFeeding1wOk",
+        "p1_formulaFeeding1wOkConcerns",
+        "p1_formulaFeeding2wOk"
+      ],
+      "when": "Apply the bulk positive choice in one visit column, then set an individual concern.",
+      "expect": "Change only eligible groups in that section and column. Keep the override and neighboring visit unchanged on reopen."
+    },
+    {
+      "feature": "date-shortcut",
+      "event": "change",
+      "fields": [
+        "p1_date1w",
+        "p1_date2w",
+        "p1_hc1w"
+      ],
+      "when": "Clear the first date by its reset icon with head circumference still populated.",
+      "expect": "Clear only that date. Prevent an incomplete measurement autosave until its date is supplied."
+    },
+    {
+      "feature": "measurement-read",
+      "event": "import",
+      "fields": [
+        "p1_date1w",
+        "p1_hc1w"
+      ],
+      "when": "Import a head circumference using the 2020 measurement picker.",
+      "expect": "Use the head measurement type, retain its date context and avoid duplicating the chart observation."
+    },
+    {
+      "feature": "sparse-flags",
+      "event": "reopen",
+      "fields": [
+        "p3_immunization",
+        "p4_immunization",
+        "p4_BloodLeadOk",
+        "p4_BloodLeadOkConcerns"
+      ],
+      "when": "Save both late-page notes and a screening answer with a matching numeric record ID in 2017.",
+      "expect": "Read back only the 2020 flag owner and preserve independent note values. Keep the earlier edition unchanged."
+    },
+    {
+      "feature": "template-print",
+      "event": "print",
+      "fields": [
+        "c_startOfGestation",
+        "c_birthDate",
+        "p4_date48m",
+        "p4_ht48m"
+      ],
+      "when": "Request all pages and both graphs from the selected 2020 revision.",
+      "expect": "Use the 2020 report assets, completed gestation weeks and version-specific growth data."
+    }
+  ],
+  "gaps": [
+    "OSCAR 19 build 5036 lacks this route. Use the CARLOS baseline and record the missing comparison. Verify storage for both late immunization notes, the 2020 flag owner and bulk-selection bounds."
+  ]
+}

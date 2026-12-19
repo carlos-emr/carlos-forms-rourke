@@ -4,11 +4,12 @@
   "edition": "2017",
   "language": "en",
   "region": "ON",
-  "release": "2.0.4",
+  "release": "2.1.0",
   "license": "LicenseRef-Rourke-Baby-Record",
   "sha256": {
     "LICENSE.md": "5f1318e6bc9840ccfc4895e7c3e94f270bfbea3c37e5e049f74ccab181e8edbb",
     "assets/banner.png": "78f9c4e7009d51a788c9a67f71a30da752f0f332abef5febb3c0d937fffcff31",
+    "assets/capabilities.json": "c32fc84b453e093925767ab3565b29afe7057fafb0db8e9a224e8c6764c45059",
     "assets/check.png": "d54ef9883fcdb5e1b12369cd5dce572c584b90bf8d6c3b5f29385add6f45b32b",
     "assets/cross.png": "b5121a72eff41df3f7a4f8fb2f2815c9a3c2e3e2ed159cc258ca46e8595bd465",
     "assets/notes.pdf": "035765714965c0abd66bcab5053ae68c3abc132289059f9fb3498ba0c805a5b0",
@@ -16,11 +17,14 @@
     "assets/page2.png": "271619256f37c332378aa5b52edbad3b1eb9c76d4addfa1ce0bf4149830d7f54",
     "assets/page3.png": "f72a5dc343c43d419dbf8554fd18d0f3ef1c647a9386312e9368e22e71466b0e",
     "assets/page4.png": "f9045906d8b5a1f86bfad0288c9d4d6629d16435b84642cf3f416ed770ece77e",
+    "assets/presentation.json": "82734c3eccbd9e3cb28cd40614f468cf65a2a0a6c119c24cdc45939e975bb70c",
     "assets/print.json": "fe18e2075f30c617285b01ea7322be42bb3e4f4cc3ba825500939e66c235239d",
-    "assets/qualification.json": "507fb04c0994446476ccccbce4d3803757d14b30e2ba51bdbd0297df8f81c34e",
+    "assets/qualification.json": "16b63f11de26009aa90e8883475696da3828d9a614b1d10cee939397051de35f",
+    "assets/questionnaire.json": "d17b6e85a4009599c96309939606f88cc31b298e2e44df289d507bbf6bf171c5",
     "assets/routes.json": "86bd23b487114e6b9a7bf7b3276402f3ffede9dce69a887520a96091b742224d",
+    "assets/screen.json": "0fab1b70d5bfeb4498ccd48a5ffdf92ae7a50c67d88c59fb98d3e3a266d9965d",
     "assets/storage.json": "db51513d4fc4106007848b9c2438127a378f267ecddb7cec6139aa489d7de19d",
-    "assets/workflow.json": "2ef8328ea47172666d39f8ea76b04c906cc624f37ccd051ee439837543ddf231",
+    "assets/workflow.json": "966be846aed3e6e56edfd343eb60d12e610698e42808485bfa0fc1eb732a51a6",
     "form.json": "844a36e9f667dfb977dc2118b23d6a91008119d3389d41c88d8b0649ce3e25de"
   }
 }

@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "accessibleNames": {
+    "c_headCirc": [
+      "/pages/0/items/1/items/0/items/0/items/1/items/1/items/6/items/0"
+    ],
+    "c_birthWeight": [
+      "/pages/0/items/1/items/0/items/0/items/1/items/1/items/9/items/0"
+    ],
+    "c_dischargeWeight": [
+      "/pages/0/items/1/items/0/items/0/items/1/items/1/items/12/items/0"
+    ],
+    "p1_ht1w": [
+      "/pages/0/items/2/items/0/items/1/items/0",
+      "/pages/0/items/2/items/0/items/1/items/1/items/0",
+      "/pages/0/items/2/items/2/items/1/items/0/items/0",
+      "/pages/0/items/2/items/2/items/1/items/0/items/1/items/0"
+    ],
+    "p1_wt1w": [
+      "/pages/0/items/2/items/0/items/1/items/0",
+      "/pages/0/items/2/items/0/items/1/items/1/items/0",
+      "/pages/0/items/2/items/2/items/2/items/0/items/0",
+      "/pages/0/items/2/items/2/items/2/items/0/items/1/items/0"
+    ],
+    "p1_hc1w": [
+      "/pages/0/items/2/items/0/items/1/items/0",
+      "/pages/0/items/2/items/0/items/1/items/1/items/0",
+      "/pages/0/items/2/items/2/items/3/items/0/items/0",
+      "/pages/0/items/2/items/2/items/3/items/0/items/1/items/0"
+    ],
+    "p1_ht2w": [
+      "/pages/0/items/2/items/0/items/2/items/0/items/0",
+      "/pages/0/items/2/items/0/items/2/items/1",
+      "/pages/0/items/2/items/2/items/4/items/0/items/0",
+      "/pages/0/items/2/items/2/items/4/items/0/items/1/items/0"
+    ],
+    "p1_wt2w": [
+      "/pages/0/items/2/items/0/items/2/items/0/items/0",
+      "/pages/0/items/2/items/0/items/2/items/1",
+      "/pages/0/items/2/items/2/items/5/items/0/items/0",
+      "/pages/0/items/2/items/2/items/5/items/0/items/1/items/0"
+    ],
+    "p1_hc2w": [
+      "/pages/0/items/2/items/0/items/2/items/0/items/0",
+      "/pages/0/items/2/items/0/items/2/items/1",
+      "/pages/0/items/2/items/2/items/6/items/0/items/0",
+      "/pages/0/items/2/items/2/items/6/items/0/items/1/items/0"
+    ],
+    "p1_ht1m": [
+      "/pages/0/items/2/items/0/items/3/items/0/items/0",
+      "/pages/0/items/2/items/0/items/3/items/1",
+      "/pages/0/items/2/items/2/items/7/items/0/items/0",
+      "/pages/0/items/2/items/2/items/7/items/0/items/1/items/0"
+    ],
+    "p1_wt1m": [
+      "/pages/0/items/2/items/0/items/3/items/0/items/0",
+      "/pages/0/items/2/items/0/items/3/items/1",
+      "/pages/0/items/2/items/2/items/8/items/0/items/0",
+      "/pages/0/items/2/items/2/items/8/items/0/items/1/items/0"
+    ],
+    "p1_hc1m": [
+      "/pages/0/items/2/items/0/items/3/items/0/items/0",
+      "/pages/0/items/2/items/0/items/3/items/1",
+      "/pages/0/items/2/items/2/items/9/items/0/items/0",
+      "/pages/0/items/2/items/2/items/9/items/0/items/1/items/0"
+    ],
+    "p2_ht2m": [
+      "/pages/1/items/2/items/0/items/1/items/0/items/0",
+      "/pages/1/items/2/items/2/items/1/items/0/items/0",
+      "/pages/1/items/2/items/2/items/1/items/0/items/1/items/0"
+    ],
+    "p2_wt2m": [
+      "/pages/1/items/2/items/0/items/1/items/0/items/0",
+      "/pages/1/items/2/items/2/items/2/items/0/items/0",
+      "/pages/1/items/2/items/2/items/2/items/0/items/1/items/0"
+    ],
+    "p2_hc2m": [
+      "/pages/1/items/2/items/0/items/1/items/0/items/0",
+      "/pages/1/items/2/items/2/items/3/items/0/items/0",
+      "/pages/1/items/2/items/2/items/3/items/0/items/1/items/0"
+    ],
+    "p2_ht4m": [
+      "/pages/1/items/2/items/0/items/2/items/0/items/0",
+      "/pages/1/items/2/items/2/items/4/items/0/items/0",
+      "/pages/1/items/2/items/2/items/4/items/0/items/1/items/0"
+    ],
+    "p2_wt4m": [
+      "/pages/1/items/2/items/0/items/2/items/0/items/0",
+      "/pages/1/items/2/items/2/items/5/items/0/items/0",
+      "/pages/1/items/2/items/2/items/5/items/0/items/1/items/0"
+    ],
+    "p2_hc4m": [
+      "/pages/1/items/2/items/0/items/2/items/0/items/0",
+      "/pages/1/items/2/items/2/items/6/items/0/items/0",
+      "/pages/1/items/2/items/2/items/6/items/0/items/1/items/0"
+    ],
+    "p2_ht6m": [
+      "/pages/1/items/2/items/0/items/3/items/0/items/0",
+      "/pages/1/items/2/items/2/items/7/items/0/items/0",
+      "/pages/1/items/2/items/2/items/7/items/0/items/1/items/0"
+    ],
+    "p2_wt6m": [
+      "/pages/1/items/2/items/0/items/3/items/0/items/0",
+      "/pages/1/items/2/items/2/items/8/items/0/items/0"
+    ],
+    "p2_hc6m": [
+      "/pages/1/items/2/items/0/items/3/items/0/items/0",
+      "/pages/1/items/2/items/2/items/9/items/0/items/0",
+      "/pages/1/items/2/items/2/items/9/items/0/items/1/items/0"
+    ],
+    "p3_ht9m": [
+      "/pages/2/items/2/items/0/items/1/items/0/items/0",
+      "/pages/2/items/2/items/2/items/1/items/0/items/0",
+      "/pages/2/items/2/items/2/items/1/items/0/items/1/items/0"
+    ],
+    "p3_wt9m": [
+      "/pages/2/items/2/items/0/items/1/items/0/items/0",
+      "/pages/2/items/2/items/2/items/2/items/0/items/0",
+      "/pages/2/items/2/items/2/items/2/items/0/items/1/items/0"
+    ],
+    "p3_hc9m": [
+      "/pages/2/items/2/items/0/items/1/items/0/items/0",
+      "/pages/2/items/2/items/2/items/3/items/0/items/0",
+      "/pages/2/items/2/items/2/items/3/items/0/items/1/items/0"
+    ],
+    "p3_ht12m": [
+      "/pages/2/items/2/items/0/items/2/items/0/items/0",
+      "/pages/2/items/2/items/2/items/4/items/0/items/0",
+      "/pages/2/items/2/items/2/items/4/items/0/items/1/items/0"
+    ],
+    "p3_wt12m": [
+      "/pages/2/items/2/items/0/items/2/items/0/items/0",
+      "/pages/2/items/2/items/2/items/5/items/0/items/0",
+      "/pages/2/items/2/items/2/items/5/items/0/items/1/items/0"
+    ],
+    "p3_hc12m": [
+      "/pages/2/items/2/items/0/items/2/items/0/items/0",
+      "/pages/2/items/2/items/2/items/6/items/0/items/0",
+      "/pages/2/items/2/items/2/items/6/items/0/items/1/items/0"
+    ],
+    "p3_ht15m": [
+      "/pages/2/items/2/items/0/items/3/items/0/items/0",
+      "/pages/2/items/2/items/2/items/7/items/0/items/0",
+      "/pages/2/items/2/items/2/items/7/items/0/items/1/items/0"
+    ],
+    "p3_wt15m": [
+      "/pages/2/items/2/items/0/items/3/items/0/items/0",
+      "/pages/2/items/2/items/2/items/8/items/0/items/0",
+      "/pages/2/items/2/items/2/items/8/items/0/items/1/items/0"
+    ],
+    "p3_hc15m": [
+      "/pages/2/items/2/items/0/items/3/items/0/items/0",
+      "/pages/2/items/2/items/2/items/9/items/0/items/0",
+      "/pages/2/items/2/items/2/items/9/items/0/items/1/items/0"
+    ],
+    "p4_ht18m": [
+      "/pages/3/items/2/items/0/items/1/items/0/items/0",
+      "/pages/3/items/2/items/2/items/1/items/0/items/0",
+      "/pages/3/items/2/items/2/items/1/items/0/items/1/items/0"
+    ],
+    "p4_wt18m": [
+      "/pages/3/items/2/items/0/items/1/items/0/items/0",
+      "/pages/3/items/2/items/2/items/2/items/0/items/0",
+      "/pages/3/items/2/items/2/items/2/items/0/items/1/items/0"
+    ],
+    "p4_hc18m": [
+      "/pages/3/items/2/items/0/items/1/items/0/items/0",
+      "/pages/3/items/2/items/2/items/3/items/0/items/0",
+      "/pages/3/items/2/items/2/items/3/items/0/items/1/items/0"
+    ],
+    "p4_ht24m": [
+      "/pages/3/items/2/items/0/items/2/items/0/items/0",
+      "/pages/3/items/2/items/2/items/4/items/0/items/0",
+      "/pages/3/items/2/items/2/items/4/items/0/items/1/items/0"
+    ],
+    "p4_wt24m": [
+      "/pages/3/items/2/items/0/items/2/items/0/items/0",
+      "/pages/3/items/2/items/2/items/5/items/0/items/0",
+      "/pages/3/items/2/items/2/items/5/items/0/items/1/items/0"
+    ],
+    "p4_hc24m": [
+      "/pages/3/items/2/items/0/items/2/items/0/items/0",
+      "/pages/3/items/2/items/2/items/6/items/0/items/0",
+      "/pages/3/items/2/items/2/items/6/items/0/items/1/items/0"
+    ],
+    "p4_ht48m": [
+      "/pages/3/items/2/items/0/items/3/items/0/items/0",
+      "/pages/3/items/2/items/2/items/8/items/0/items/0",
+      "/pages/3/items/2/items/2/items/8/items/0/items/1/items/0"
+    ],
+    "p4_wt48m": [
+      "/pages/3/items/2/items/0/items/3/items/0/items/0",
+      "/pages/3/items/2/items/2/items/9/items/0/items/0",
+      "/pages/3/items/2/items/2/items/9/items/0/items/1/items/0"
+    ]
+  },
+  "textCounters": {}
+}
