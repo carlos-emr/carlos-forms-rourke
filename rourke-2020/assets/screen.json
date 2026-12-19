@@ -194,5 +194,158 @@
       "/pages/3/items/2/items/2/items/9/items/0/items/1/items/0"
     ]
   },
-  "textCounters": {}
+  "textCounters": {
+    "c_birthRemarks": {
+      "characters": 84,
+      "lines": 3
+    },
+    "p1_pConcern1w": {
+      "characters": 200,
+      "lines": 5
+    },
+    "p1_pConcern2w": {
+      "characters": 220,
+      "lines": 5
+    },
+    "p1_pConcern1m": {
+      "characters": 230,
+      "lines": 5
+    },
+    "p1_development1w": {
+      "characters": 360,
+      "lines": 9
+    },
+    "p1_development2w": {
+      "characters": 396,
+      "lines": 9
+    },
+    "p1_development1m": {
+      "characters": 230,
+      "lines": 5
+    },
+    "p1_problems1w": {
+      "characters": 120,
+      "lines": 3
+    },
+    "p1_problems2w": {
+      "characters": 220,
+      "lines": 5
+    },
+    "p1_problems1m": {
+      "characters": 230,
+      "lines": 5
+    },
+    "p2_pConcern2m": {
+      "characters": 195,
+      "lines": 5
+    },
+    "p2_pConcern4m": {
+      "characters": 220,
+      "lines": 5
+    },
+    "p2_pConcern6m": {
+      "characters": 235,
+      "lines": 5
+    },
+    "p2_nutrition2m": {
+      "characters": 234,
+      "lines": 6
+    },
+    "p2_nutrition4m": {
+      "characters": 264,
+      "lines": 6
+    },
+    "p2_development2m": {
+      "characters": 123,
+      "lines": 3
+    },
+    "p2_development4m": {
+      "characters": 205,
+      "lines": 5
+    },
+    "p2_development6m": {
+      "characters": 140,
+      "lines": 3
+    },
+    "p2_problems2m": {
+      "characters": 246,
+      "lines": 6
+    },
+    "p2_problems4m": {
+      "characters": 246,
+      "lines": 6
+    },
+    "p2_problems6m": {
+      "characters": 230,
+      "lines": 5
+    },
+    "p3_pConcern9m": {
+      "characters": 195,
+      "lines": 5
+    },
+    "p3_pConcern12m": {
+      "characters": 245,
+      "lines": 5
+    },
+    "p3_pConcern15m": {
+      "characters": 205,
+      "lines": 5
+    },
+    "p3_nutrition12m": {
+      "characters": 245,
+      "lines": 5
+    },
+    "p3_nutrition15m": {
+      "characters": 245,
+      "lines": 6
+    },
+    "p3_development9m": {
+      "characters": 90,
+      "lines": 2
+    },
+    "p3_development12m": {
+      "characters": 170,
+      "lines": 4
+    },
+    "p3_development15m": {
+      "characters": 208,
+      "lines": 4
+    },
+    "p3_problems9m": {
+      "characters": 117,
+      "lines": 3
+    },
+    "p3_problems12m": {
+      "characters": 208,
+      "lines": 4
+    },
+    "p3_problems15m": {
+      "characters": 190,
+      "lines": 5
+    },
+    "p4_pConcern18m": {
+      "characters": 180,
+      "lines": 4
+    },
+    "p4_pConcern24m": {
+      "characters": 180,
+      "lines": 4
+    },
+    "p4_pConcern48m": {
+      "characters": 180,
+      "lines": 4
+    },
+    "p4_problems18m": {
+      "characters": 180,
+      "lines": 4
+    },
+    "p4_problems24m": {
+      "characters": 180,
+      "lines": 4
+    },
+    "p4_problems48m": {
+      "characters": 180,
+      "lines": 4
+    }
+  }
 }

@@ -21,15 +21,18 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
 - `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
 
-## Installed candidate
+## Installed candidates
 
-The 2017 package is the first Rourke edition connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms). The other four remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
+The 2017 and 2020 packages are candidates for the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms). The other three remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
 
-The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to this edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
+The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to each edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
 | [rourke-2017](rourke-2017/) | 2.2.0 | 4 | 1505 |
+| [rourke-2020](rourke-2020/) | 2.0.0 | 4 | 1551 |
+
+The 2020 candidate keeps Guide III and IV immunization notes on the original parent row. It preserves historical Guide V fields during edits and treats archived records as read-only. The four editable guides include 60 column actions. The printed report adds note sheets for selected guides with populated supplementary fields. Validate historical records, chart workflows and printed output against local requirements before deployment.
 
 ## Directory index
 

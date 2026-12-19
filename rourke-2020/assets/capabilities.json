@@ -2,7 +2,7 @@
   "format": 1,
   "form": "rourke-2020",
   "edition": "2020",
-  "scope": "review",
+  "scope": "candidate",
   "requires": [
     "age-display",
     "appointment-context",
@@ -24,9 +24,10 @@
     "measurement-read",
     "measurement-write",
     "multi-page",
-    "provider-signature",
     "reference-document",
+    "signature-text",
     "sparse-flags",
+    "supplemental-notes",
     "tab-navigation",
     "template-print",
     "unit-conversion",
@@ -97,9 +98,21 @@
       ],
       "when": "Request all pages and both graphs from the selected 2020 revision.",
       "expect": "Use the 2020 report assets, completed gestation weeks and version-specific growth data."
+    },
+    {
+      "feature": "signature-text",
+      "event": "change",
+      "fields": [
+        "p1_signature1w",
+        "p3_signature15m"
+      ],
+      "when": "Enter separate signature text on two guides.",
+      "expect": "Keep each value bound to its visit after saving and reopening."
     }
   ],
   "gaps": [
-    "OSCAR 19 build 5036 lacks this route. Use the CARLOS baseline and record the missing comparison. Verify storage for both late immunization notes, the 2020 flag owner and bulk-selection bounds."
+    "OSCAR 19 build 5036 lacks this native route. Compare this edition only with CARLOS.",
+    "Review printed guide overlays, supplemental sheets, measurement integration and clinical acceptance before deployment.",
+    "The 2020 legacy template refers to two removed composite selections. Show affected answers in the print warning."
   ]
 }
