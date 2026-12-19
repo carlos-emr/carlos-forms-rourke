@@ -2,15 +2,16 @@
   "format": 1,
   "form": "rourke-2000",
   "edition": "2000",
-  "scope": "review",
+  "scope": "candidate",
   "requires": [
     "browser-print",
     "date-normalization",
     "demographic-prefill",
     "edition-layout",
+    "growth-graph",
     "historical-provenance",
     "multi-page",
-    "provider-signature",
+    "signature-text",
     "visit-grid"
   ],
   "checks": [
@@ -36,7 +37,7 @@
       "expect": "Accept the real year-first day, reject the invalid day before writing and allow an untouched blank."
     },
     {
-      "feature": "provider-signature",
+      "feature": "signature-text",
       "event": "reopen",
       "fields": [
         "p2_date9m",
@@ -56,9 +57,20 @@
       ],
       "when": "Print a page with contrasting stored checkbox states.",
       "expect": "Print the selected page and distinguish both states without saving or adding a year to the title."
+    },
+    {
+      "feature": "growth-graph",
+      "event": "open",
+      "fields": [
+        "p1_ht1w",
+        "p1_wt1w",
+        "p1_hc1w"
+      ],
+      "when": "Open both growth graphs on a saved guide.",
+      "expect": "Both graphs use the same chart and saved visit revision."
     }
   ],
   "gaps": [
-    "Bind the last-visited marker in the existing row to the six approved page routes. The alternate numeric layout is inventoried but lacks a clinical route adapter."
+    "The original network help links are obsolete. Their labels remain available, with a notice that the historical reference is unavailable."
   ]
 }

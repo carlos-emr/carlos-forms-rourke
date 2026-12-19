@@ -4,18 +4,20 @@
   "edition": "2000",
   "language": "en",
   "region": "CA",
-  "release": "1.1.1",
+  "release": "2.0.0",
   "license": "LicenseRef-Rourke-Baby-Record",
   "sha256": {
     "LICENSE.md": "0c42c568810982793240a20d76a0dc3760b8afd6d4895692bf0b8684e5be7a22",
-    "assets/capabilities.json": "e12de66ff8d89c2f6380f7e08fafc2daae9ad52534313de57f15d863761aa8b1",
-    "assets/numeric-pages.json": "cb2422cb6add2bea09d2bc04fe7ef8e2da7e89b697438f20efe4aa778a2a7c22",
+    "assets/capabilities.json": "2579cfd0940f788b2a31ffc53279036f6142b0fe34d50bb5496f589596202188",
+    "assets/geometry-numeric.json": "eef21d5f9bedc5c1b969419f847a24b4c4f6e6c65e4c39c7fd19f6de6e88c969",
+    "assets/geometry.json": "294c4e79f093bcb5a797694758f96fe6c31a5c1ba9751c378d4156c0aac234a8",
+    "assets/numeric-pages.json": "0146038e932c338546c3b82bc1154ed0e314129cdcf1c63aafa3571a88a05041",
     "assets/qualification.json": "5a30489520f6258f406c63bbae84743cdb66dd943aee40057aa19a80588e5472",
-    "assets/questionnaire-numeric.json": "596c89e531e7abd38ccbd207f55bf01d514ace391a6c306a9bf3b997dbcdf2a5",
-    "assets/questionnaire.json": "2bdff353c07dce57a65874d1528ad3d69d8d396b0e49ed58fcefda04f5db6e53",
+    "assets/questionnaire-numeric.json": "79b473c2cb1d7605b5c2e5217b41b1cf9d9c61a1827584e7866a4c5a1f9faa4c",
+    "assets/questionnaire.json": "393e6f0a6c8e5babf6d3746d1fd652c02be0f20cfdbdcc3da30bdf3976e3764e",
     "assets/routes.json": "a62b7a0c7b154ca169ec27b341f631e2105834333b10c2848b2e48c3e07e9831",
     "assets/storage.json": "e767bdede770dd3df606925c9d4eaa0adfbebd31333a259d2050785f7aa1ce54",
     "assets/workflow.json": "7027ae932e77a6def46601ce3c3799b5edc8ff6278fcb6e5ce337271af08b9e5",
-    "form.json": "f0b9f3408fc7e242e19dd06fd25e3bd807edda63c9bf0bdd7c23223aa20c2251"
+    "form.json": "7b9c3bf70ab5df6ee5de85647a4d98b21a244d3257a6a305c6432105653e97b0"
   }
 }

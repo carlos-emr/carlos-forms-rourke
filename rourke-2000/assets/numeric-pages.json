@@ -13919,5 +13919,11 @@
     }
    ]
   }
+ ],
+ "actions": [
+  "save",
+  "saveExit",
+  "exit",
+  "browserPrint"
  ]
 }

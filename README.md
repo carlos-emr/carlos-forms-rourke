@@ -23,12 +23,13 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 
 ## Installed candidates
 
-The 2017 and 2020 packages are candidates for the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms). The other three remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
+The unnumbered Rourke, 2017 and 2020 packages are candidates for [synthetic CARLOS qualification](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms). The unnumbered form keeps separate layouts and questionnaire identifiers for the three regular screens and three historical numeric screens. Its entry point and chart label are unchanged. Verify the 400 and 419 bindings separately. The numeric layout restores unresolved labels and styles. Review historical references before clinical use.
 
 The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to each edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
+| [rourke-2000](rourke-2000/) | 2.0.0 | 3 + 3 | 400 / 419 |
 | [rourke-2017](rourke-2017/) | 2.2.0 | 4 | 1505 |
 | [rourke-2020](rourke-2020/) | 2.0.0 | 4 | 1551 |
 
