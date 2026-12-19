@@ -8,12 +8,6 @@
     "c_startOfGestation": "start_of_gestation"
   },
   "pendingHostCapabilities": [
-    "scoped-native-adapter",
-    "immutable-native-history",
-    "lossless-note-storage",
-    "navigation",
-    "measurement-import",
-    "unit-conversion",
     "validated-clinical-print",
     "locale-parity"
   ],
@@ -66,9 +60,36 @@
       "p3_immunization",
       "p4_immunization"
     ],
-    "strategy": "verified-native-columns-or-revision-bound-extensions",
-    "unavailable": "reject-note-edits",
-    "preserveAbsent": true
+    "strategy": "revision-bound-extensions",
+    "unavailable": "reject-write",
+    "preserveAbsent": true,
+    "storage": "native_form_note"
   },
-  "authorizesWrites": false
+  "authorizesWrites": false,
+  "about": "https://www.rourkebabyrecord.ca/",
+  "toCentimetres": [
+    "c_headCirc",
+    "c_length",
+    "p1_hc1w",
+    "p1_hc2w",
+    "p1_hc1m",
+    "p2_hc2m",
+    "p2_hc4m",
+    "p2_hc6m",
+    "p3_hc9m",
+    "p3_hc12m",
+    "p3_hc15m",
+    "p4_hc18m",
+    "p4_hc24m"
+  ],
+  "graphs": [
+    {
+      "label": "Graph Length and Weight",
+      "urlKey": "lengthWeightUrl"
+    },
+    {
+      "label": "Graph Head Circumference",
+      "urlKey": "headCircumferenceUrl"
+    }
+  ]
 }

@@ -18,6 +18,16 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
 - `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
 
+## Installed candidate
+
+The 2017 package is the first Rourke edition connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms). The other four remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
+
+The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to this edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
+
+| Directory | Release | Screens | Bindings |
+|---|---|---:|---:|
+| [rourke-2017](rourke-2017/) | 2.0.4 | 4 | 1505 |
+
 ## Directory index
 
 Counts refer to the primary configured layout. Multiple appearances, alternative historical layouts, hidden protocol fields and dynamically generated content can make the live control count different.

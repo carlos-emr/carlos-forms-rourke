@@ -4,7 +4,7 @@
   "edition": "2017",
   "language": "en",
   "region": "ON",
-  "release": "2.0.1",
+  "release": "2.0.4",
   "license": "LicenseRef-Rourke-Baby-Record",
   "sha256": {
     "LICENSE.md": "5f1318e6bc9840ccfc4895e7c3e94f270bfbea3c37e5e049f74ccab181e8edbb",
@@ -16,11 +16,11 @@
     "assets/page2.png": "271619256f37c332378aa5b52edbad3b1eb9c76d4addfa1ce0bf4149830d7f54",
     "assets/page3.png": "f72a5dc343c43d419dbf8554fd18d0f3ef1c647a9386312e9368e22e71466b0e",
     "assets/page4.png": "f9045906d8b5a1f86bfad0288c9d4d6629d16435b84642cf3f416ed770ece77e",
-    "assets/print.json": "dfccfce2bcd1a6ef79a6a0179e81233c9995ae7b511b2c88b6201f30bfb25996",
+    "assets/print.json": "fe18e2075f30c617285b01ea7322be42bb3e4f4cc3ba825500939e66c235239d",
     "assets/qualification.json": "507fb04c0994446476ccccbce4d3803757d14b30e2ba51bdbd0297df8f81c34e",
     "assets/routes.json": "86bd23b487114e6b9a7bf7b3276402f3ffede9dce69a887520a96091b742224d",
     "assets/storage.json": "db51513d4fc4106007848b9c2438127a378f267ecddb7cec6139aa489d7de19d",
-    "assets/workflow.json": "772f98c4303cfeb3d6ba9067a4219374d50399865b64283665d71150e5c52478",
-    "form.json": "60d38b0cc39f2b2101f777f88d9309363e5f41659f634c6f6a7376d2db11c443"
+    "assets/workflow.json": "2ef8328ea47172666d39f8ea76b04c906cc624f37ccd051ee439837543ddf231",
+    "form.json": "844a36e9f667dfb977dc2118b23d6a91008119d3389d41c88d8b0649ce3e25de"
   }
 }
