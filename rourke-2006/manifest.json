@@ -4,12 +4,13 @@
   "edition": "2006",
   "language": "en",
   "region": "CA",
-  "release": "1.1.1",
+  "release": "2.0.0",
   "license": "LicenseRef-Rourke-Baby-Record",
   "sha256": {
     "LICENSE.md": "3d73344fa082875df4716932ac1e123b6376791f8512cd55f1c131ae18c2c4d0",
     "assets/all.pdf": "8db93d77b8f1f22fc62f797f57fbdf0864c8c0f1fae11f2aff3f1b1cb71c6aa8",
-    "assets/capabilities.json": "b59f32a4e4901dcff48060732b037a6e46fe6fe6e51988b692fc86b09236b44b",
+    "assets/capabilities.json": "9b359d00e874bfbefdf7a49dfbf0efcba1005077c3542019bd5c090807bf0d18",
+    "assets/geometry.json": "8702407fa7f9932586780f89cd590ae3443e33dd99858d656016acb4e1153615",
     "assets/introduction.json": "213478bf274e480eeef0797060c1df6b849c29cecb0c4964eceeffc75b801812",
     "assets/notes.pdf": "defff9e716c0d0446b0908d58ba1abf399822e92f2e0cf2f85957e3927afee05",
     "assets/page1.pdf": "499a90e47ddbc7a161b7eee68d8d25833b423d20aeb5795fc5947cf5b0d405af",
@@ -18,10 +19,11 @@
     "assets/page4.pdf": "6f9c371b404141bff8b1563aa9705a8fa3e5e55bb1d9e87a3e55c0c26bd1a273",
     "assets/print.json": "a861b8c05d9cf817b64447c51b0406ab56d7135e3db14f74394d6ad2ddc9dd5a",
     "assets/qualification.json": "e76f73208eceeac9c3f53199b54e4c81b39a3db94c02e3e79d68b455d6bce883",
-    "assets/questionnaire.json": "66a96d03a0b8deba64671bbdae5b49f7f5263d563978659c6470af502dd6f675",
+    "assets/questionnaire.json": "7ab59f19fad4741003bb5d3b5ece817a169c9ff19e3cab667c74ea3a39149159",
     "assets/routes.json": "8f7a0114a45f69c9b9ea5b3f1543c91a003c0309f74eae485c65d82a4e71c076",
+    "assets/screen.json": "ff905d6514048eb148e1ba4a5d5da5344bb639983d4fc1712aa9477c88d83619",
     "assets/storage.json": "36c0e43ec0886dcce0ba9925eb515f26510dab7fc1fa22b6add8b530946ce8b3",
-    "assets/workflow.json": "97d8113eada4d08672ad3732ab7885e37f9e3a7eefd626caa5eeb9c18b35e29d",
-    "form.json": "49322cd44241f250d90fa9a2008424cc36253cea49a62c7781ca2a0cf22eef6f"
+    "assets/workflow.json": "4fe983fc1a82df0150d1a5c56372743f7885272d2d4f1d2605a7a233b4b40d3a",
+    "form.json": "f8873348d7c532e9be6966fb709cdd87ea87e671b366f1479991754e24360b3d"
   }
 }

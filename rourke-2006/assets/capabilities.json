@@ -2,7 +2,7 @@
   "format": 1,
   "form": "rourke-2006",
   "edition": "2006",
-  "scope": "review",
+  "scope": "candidate",
   "requires": [
     "character-count",
     "choice-group",
@@ -16,8 +16,8 @@
     "growth-graph",
     "multi-page",
     "print-selection",
-    "provider-signature",
     "reference-document",
+    "signature-text",
     "template-print",
     "unit-conversion",
     "visit-grid"
@@ -78,6 +78,6 @@
     }
   ],
   "gaps": [
-    "Add routing for the introductory material and four individual pages. Verify the single-page and combined PDF coordinate maps before permitting clinical writes."
+    "Existing records retain the originally stored name and date of birth. Compare with the current chart before editing."
   ]
 }
