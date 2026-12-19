@@ -21,6 +21,10 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 - `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
 - `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
 
+## Rourke 2009 layout review
+
+Version 2.0.0 describes the four guides and their combined view. The trial compared the 1,217 bindings to an OSCAR 19 record. The original 1,227-column table requires separate transactional storage design, and the original reports omit fields. Keep this package outside the deployment catalogue while database, print and recovery work continues.
+
 ## Installed candidates
 
 The unnumbered Rourke, 2006, 2017 and 2020 packages are candidates for [synthetic CARLOS qualification](https://github.com/carlos-emr/carlos/tree/feature/native-forms-2026.08/docs/native-forms). The unnumbered form keeps separate layouts and questionnaire identifiers for the three regular screens and three historical numeric screens. Its entry point and chart label are unchanged. Verify the 400 and 419 bindings separately. The numeric layout restores unresolved labels and styles. Review historical references before clinical use.

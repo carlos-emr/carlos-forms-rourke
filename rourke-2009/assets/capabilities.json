@@ -7,7 +7,6 @@
     "age-display",
     "character-count",
     "choice-group",
-    "clear-group",
     "conditional-requirement",
     "date-normalization",
     "date-picker",
@@ -20,7 +19,7 @@
     "multi-page",
     "provider-signature",
     "reference-document",
-    "tab-navigation",
+    "side-by-side-pages",
     "template-print",
     "unit-conversion",
     "variant-storage",
@@ -72,9 +71,23 @@
       ],
       "when": "Cycle age units on a reopened record.",
       "expect": "Keep the displayed unit synchronized across the four pages without changing the stored birth date."
+    },
+    {
+      "feature": "side-by-side-pages",
+      "event": "change",
+      "fields": [
+        "p1_pConcern1w",
+        "p2_pConcern4m",
+        "p3_pConcern9m",
+        "p4_pConcern18m"
+      ],
+      "when": "Edit one concern on each guide and open the combined preview.",
+      "expect": "Retain four independently edited answers on the same form without saving a revision."
     }
   ],
   "gaps": [
-    "Reconcile 288 BC source-only columns and the MyISAM target. The source-specific page III needs verified provenance. The old reader overlays chart demographics when they differ."
+    "Reconcile 288 BC source-only columns and the MyISAM target. The source-specific page III needs verified provenance. The old reader overlays chart demographics when they differ.",
+    "Separate archived BC-only responses require a provenance-bound review path. The legacy print layout does not place 414 fields.",
+    "The logical row combines an immutable legacy table with transactional page storage in an isolated synthetic prototype. This release is not approved for clinical writes."
   ]
 }
