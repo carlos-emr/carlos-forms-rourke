@@ -35,10 +35,12 @@ The screen, notes, symbols, graph choices, conversions, print coordinates and di
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [rourke-2000](rourke-2000/) | 2.0.0 | 3 + 3 | 400 / 419 |
+| [rourke-2000](rourke-2000/) | 2.0.1 | 3 + 3 | 400 / 419 |
 | [rourke-2006](rourke-2006/) | 2.0.0 | 4 | 618 |
 | [rourke-2017](rourke-2017/) | 2.2.0 | 4 | 1505 |
 | [rourke-2020](rourke-2020/) | 2.0.0 | 4 | 1551 |
+
+Release 2.0.1 of the unnumbered Rourke restores one word in the feeding prompt on the first numeric guide. The chart label, field names and storage mappings remain the same. Keep the 2.0.0 package available for records pinned to that release.
 
 The 2020 candidate keeps Guide III and IV immunization notes on the original parent row. It preserves historical Guide V fields during edits and treats archived records as read-only. The four editable guides include 60 column actions. The printed report adds note sheets for selected guides with populated supplementary fields. Validate historical records, chart workflows and printed output against local requirements before deployment.
 
@@ -51,6 +53,5 @@ Counts refer to the primary configured layout. Multiple appearances, alternative
 | Rourke | [rourke-2000](rourke-2000/) | 3 | 400 | `formRourke` |
 | Rourke2006 | [rourke-2006](rourke-2006/) | 4 | 618 | `formRourke2006` |
 | Rourke2009 | [rourke-2009](rourke-2009/) | 4 | 1217 | `formRourke2009` |
-| Rourke2017 | [rourke-2006](rourke-2006/) | 2.0.0 | 4 | 618 |
-| [rourke-2017](rourke-2017/) | 4 | 1505 | `formRourke2017` |
+| Rourke2017 | [rourke-2017](rourke-2017/) | 4 | 1505 | `formRourke2017` |
 | Rourke2020 | [rourke-2020](rourke-2020/) | 4 | 1551 | `formRourke2020` |
