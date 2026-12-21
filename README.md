@@ -37,10 +37,26 @@ The screen, notes, symbols, graph choices, conversions, print coordinates and di
 |---|---|---:|---:|
 | [rourke-2000](rourke-2000/) | 2.0.1 | 3 + 3 | 400 / 419 |
 | [rourke-2006](rourke-2006/) | 2.0.0 | 4 | 618 |
-| [rourke-2017](rourke-2017/) | 2.2.0 | 4 | 1505 |
-| [rourke-2020](rourke-2020/) | 2.0.0 | 4 | 1551 |
+| [rourke-2017](rourke-2017/) | 2.2.1 | 4 | 1505 |
+| [rourke-2020](rourke-2020/) | 2.0.1 | 4 | 1551 |
 
 Release 2.0.1 of the unnumbered Rourke restores one word in the feeding prompt on the first numeric guide. The chart label, field names and storage mappings remain the same. Keep the 2.0.0 package available for records pinned to that release.
+
+## Corrected 2017 and 2020 print layouts
+
+Rourke 2017 release 2.2.1 and Rourke 2020 release 2.0.1 correct misplaced
+answers on the paper guides. The 2020 layout also restores two missing
+positions on Guide II and six physical examination captions on the note
+sheets. In the 2017 layout, 54 previously unplaced notes now print on
+continuation sheets for their selected guides. Blank answers add no pages.
+Both editions retain the same screen fields, answer keys, storage
+bindings and background images.
+
+Keep earlier packages for records bound to those releases. Install the
+corrected release alongside them for reprints. Previously generated PDFs
+remain as issued. When reviewing one, compare the marks with the saved
+answers in the chart. The original layout could put a check or cross on
+a neighbouring question.
 
 The 2020 candidate keeps Guide III and IV immunization notes on the original parent row. It preserves historical Guide V fields during edits and treats archived records as read-only. The four editable guides include 60 column actions. The printed report adds note sheets for selected guides with populated supplementary fields. Validate historical records, chart workflows and printed output against local requirements before deployment.
 
