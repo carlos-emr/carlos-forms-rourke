@@ -10,6 +10,18 @@ Clinical material in each directory is subject to the applicable Rourke Baby Rec
 
 The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`. The directory suffix identifies the 2000 content for packaging. Preserve the numeric and p-prefixed historical page choices. Rourke 2009 has a separate OSCAR 19 historical page III background. OSCAR 19 build 5036 has no native Rourke 2020 route. No claim of OSCAR 2020 parity is made.
 
+## CARLOS specification v1
+
+Every current FHIR R4 Questionnaire, including each alternate layout, declares
+`https://carlos-emr.github.io/native-forms/StructureDefinition/native-questionnaire|1.0.0`
+as its sole `meta.profile` entry. The server supports this exact profile.
+`Questionnaire.version` identifies the individual package release and matches
+`manifest.json`. A package release of 2.x still uses specification v1.
+
+This release changes metadata only. Preserve the previous complete package
+and its trusted manifest digest for earlier visits. Never add a profile
+to an archived resource in place. Retain each original ledger reference.
+
 ## Package contract
 
 - `assets/questionnaire.json` is the draft FHIR R4 Questionnaire. Its items and mandatory CARLOS layout extension define the screen together. Separate `questionnaire-*.json` files preserve alternate layouts. An unsupported rendering-critical extension prevents data entry. These files contain no patient answers.
@@ -23,7 +35,7 @@ The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`
 
 ## Rourke 2009 layout review
 
-Version 2.0.0 describes all four guides and their combined view. An isolated Ontario trial reopened every one of the 1,217 answers on each of four revisions. The continuation labels cover answers with no placement in the historical PDF. The stock form has 1,227 columns on a nontransactional table. The trial used separate transactional tables, an immutable archive, and a read projection. This release remains outside the deployment catalogue pending review of the historical print template, BC-specific answers, exports, recovery and installation compatibility.
+Version 2.0.1 retains the 2.0.0 layout and describes all four guides and their combined view. An isolated Ontario trial reopened every one of the 1,217 answers on each of four revisions. The continuation labels cover answers with no placement in the historical PDF. The stock form has 1,227 columns on a nontransactional table. The trial used separate transactional tables, an immutable archive, and a read projection. This release remains outside the deployment catalogue pending review of the historical print template, BC-specific answers, exports, recovery and installation compatibility.
 
 ## Installed candidates
 
@@ -35,10 +47,10 @@ The screen, notes, symbols, graph choices, conversions, print coordinates and di
 
 | Directory | Release | Screens | Bindings |
 |---|---|---:|---:|
-| [rourke-2000](rourke-2000/) | 2.0.1 | 3 + 3 | 400 / 419 |
-| [rourke-2006](rourke-2006/) | 2.0.0 | 4 | 618 |
-| [rourke-2017](rourke-2017/) | 2.2.1 | 4 | 1505 |
-| [rourke-2020](rourke-2020/) | 2.0.1 | 4 | 1551 |
+| [rourke-2000](rourke-2000/) | 2.0.2 | 3 + 3 | 400 / 419 |
+| [rourke-2006](rourke-2006/) | 2.0.1 | 4 | 618 |
+| [rourke-2017](rourke-2017/) | 2.2.2 | 4 | 1505 |
+| [rourke-2020](rourke-2020/) | 2.0.2 | 4 | 1551 |
 
 Release 2.0.1 of the unnumbered Rourke restores one word in the feeding prompt on the first numeric guide. The chart label, field names and storage mappings remain the same. Keep the 2.0.0 package available for records pinned to that release.
 
