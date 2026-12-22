@@ -1,0 +1,6 @@
+{
+  "print/page1.pdf": {"from": "packages", "path": "rourke-2006/assets/page1.pdf", "sha256": "499a90e47ddbc7a161b7eee68d8d25833b423d20aeb5795fc5947cf5b0d405af"},
+  "print/page2.pdf": {"from": "packages", "path": "rourke-2006/assets/page2.pdf", "sha256": "a342ed27dd79a326edc981010ca4a00af9f1bdfbfc1c4a8f7410fdcf085d17da"},
+  "print/page3.pdf": {"from": "packages", "path": "rourke-2006/assets/page3.pdf", "sha256": "a539303ad623e00eaddcf5d24563327962c3d90f1040272c1bbf41e0f94bb7a5"},
+  "print/page4.pdf": {"from": "packages", "path": "rourke-2006/assets/page4.pdf", "sha256": "6f9c371b404141bff8b1563aa9705a8fa3e5e55bb1d9e87a3e55c0c26bd1a273"}
+}
