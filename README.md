@@ -43,8 +43,13 @@ Tested, with invented records:
 
 ## Known faults of this publication
 
-- `rourke-2000`: the points of the four growth charts are printed in the wrong place. Do not use the printed charts. The answers in the record
-  are right. Corrected in the next publication.
+The answers in the records are right. The prints named here must not be used. All of this is corrected in the next publication.
+
+- `rourke-2000`: the points of the four growth charts are printed in the wrong place.
+- `rourke-2009`, `rourke-2017` and `rourke-2020`: the added page "Recorded answers that the form itself does not show" prints a recorded "No" of the
+  feeding questions as the topic followed by "Yes".
+- `rourke-2017` and `rourke-2020`: on the same page the three answers about the birth history have one and the same name, so that nobody can tell
+  which of them was recorded.
 
 ## Rights
 
