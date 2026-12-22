@@ -1,0 +1,83 @@
+{
+  "stored": {
+    "c_lastVisited": {
+      "label": "Page of the last visit",
+      "group": "details"
+    },
+    "p1_hepB1w": {
+      "label": "Immunization at 1 week: hepatitis B vaccine"
+    },
+    "p1_immuniz1m": {
+      "label": "Immunization at 1 month: give information, immunization"
+    },
+    "p1_acetaminophen1m": {
+      "label": "Immunization at 1 month: give information, acetaminophen"
+    },
+    "p1_hepB1m": {
+      "label": "Immunization at 1 month: hepatitis B vaccine"
+    },
+    "p1_acetaminophen2m": {
+      "label": "Immunization at 2 months: give information, acetaminophen"
+    },
+    "p1_hib2m": {
+      "label": "Immunization at 2 months: HIB"
+    },
+    "p1_polio2m": {
+      "label": "Immunization at 2 months: aPDT polio"
+    },
+    "p2_hib4m": {
+      "label": "Immunization at 4 months: HIB"
+    },
+    "p2_polio4m": {
+      "label": "Immunization at 4 months: aPDT polio"
+    },
+    "p2_hib6m": {
+      "label": "Immunization at 6 months: HIB"
+    },
+    "p2_polio6m": {
+      "label": "Immunization at 6 months: aPDT polio"
+    },
+    "p2_hepB6m": {
+      "label": "Immunization at 6 months: hepatitis B vaccine"
+    },
+    "p2_tbSkin9m": {
+      "label": "Immunization at 9 months: TB skin test"
+    },
+    "p2_mmr12m": {
+      "label": "Immunization at 12 months: MMR"
+    },
+    "p2_varicella12m": {
+      "label": "Immunization at 12 months: varicella vaccine"
+    },
+    "p3_hib18m": {
+      "label": "Immunization at 18 months: HIB"
+    },
+    "p3_polio18m": {
+      "label": "Immunization at 18 months: aPDT polio"
+    },
+    "p3_mmr4y": {
+      "label": "Immunization at 4 years: MMR"
+    },
+    "p3_polio4y": {
+      "label": "Immunization at 4 years: aPDT polio"
+    }
+  },
+  "endings": {
+    "OkConcerns": "concerns",
+    "NotDiscussed": "not discussed",
+    "(?<=[a-z0-9])Ok": "OK",
+    "(?<=[a-z0-9])Yes": "yes",
+    "(?<=[a-z0-9])No": "no",
+    "(?<=[A-Za-z])1w": "1 week",
+    "(?<=[A-Za-z])([2-9])w": "\\1 weeks",
+    "(?<=[A-Za-z])1m": "1 month",
+    "(?<=[A-Za-z])(\\d+)m": "\\1 months",
+    "(?<=[A-Za-z])(\\d+)y": "\\1 years"
+  },
+  "names": {
+    "ht": "Height or length",
+    "wt": "Weight",
+    "hc": "Head circumference",
+    "bmi": "Body mass index"
+  }
+}

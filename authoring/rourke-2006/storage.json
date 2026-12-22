@@ -1,13 +1,14 @@
 {
   "format": 1,
   "backend": "mapped",
-  "source": "rourke-2006",
+  "source": "formRourke2006",
   "record": {
     "id": "ID",
     "patient": "demographic_no",
     "author": {"column": "provider_no", "set": "revision"},
     "created": {"column": "formCreated", "codec": "date", "set": "create"},
-    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true}
+    "edited": {"column": "formEdited", "codec": "timestamp", "set": "revision", "oncePerSecond": true},
+    "page": {"column": "c_lastVisited", "codes": {"page-1": "p1", "page-2": "p2", "page-3": "p3", "page-4": "p4"}}
   },
   "fields": {
     "c_birthRemarks": {"column": "c_birthRemarks"},
@@ -630,10 +631,9 @@
     "p4_signature48m": {"column": "p4_signature48m"}
   },
   "retained": [
-    {"column": "c_lastVisited", "label": "Last Visited"},
-    {"column": "p1_nutrition1w", "label": "Nutrition 1w"},
-    {"column": "p1_nutrition2w", "label": "Nutrition 2w"},
-    {"column": "p1_nutrition1m", "label": "Nutrition 1m"}
+    {"column": "p1_nutrition1w", "label": "Nutrition at 1 week"},
+    {"column": "p1_nutrition2w", "label": "Nutrition at 2 weeks"},
+    {"column": "p1_nutrition1m", "label": "Nutrition at 1 month"}
   ],
   "xmlArchive": true
 }

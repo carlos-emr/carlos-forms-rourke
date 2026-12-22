@@ -6,55 +6,215 @@
       "file": "rourke-2006",
       "shows": "current",
       "origin": "top",
-      "font": {"family": "sans", "size": 8},
+      "font": {"family": "sans", "size": 6},
       "sheets": [
         {
           "id": "page1",
           "size": [595, 841],
           "background": {"asset": "assets/print/page1.pdf"},
           "marks": [
-            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 115, "width": 321, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 115, "width": 124, "minSize": 6},
+            {
+              "kind": "box",
+              "when": {"answered": {"item": "c_birthWeight"}},
+              "x": 464,
+              "y": 130,
+              "width": 5,
+              "height": 6.5,
+              "fill": "#ffffff",
+              "weight": 0
+            },
+            {
+              "kind": "note",
+              "when": {"and": [{"answered": {"item": "c_birthWeight"}}, {"not": [{"lt": [{"number": {"item": "c_birthWeight"}}, 100]}]}]},
+              "x": 469.5,
+              "y": 135.2,
+              "size": 6,
+              "text": "Birth weight: entered in a box marked kg"
+            },
+            {
+              "kind": "box",
+              "when": {"answered": {"item": "c_dischargeWeight"}},
+              "x": 544.2,
+              "y": 130,
+              "width": 5,
+              "height": 6.5,
+              "fill": "#ffffff",
+              "weight": 0
+            },
+            {
+              "kind": "note",
+              "when": {"and": [{"answered": {"item": "c_dischargeWeight"}}, {"not": [{"lt": [{"number": {"item": "c_dischargeWeight"}}, 100]}]}]},
+              "x": 585,
+              "y": 135.2,
+              "size": 6,
+              "text": "Discharge weight: entered in a box marked kg"
+            },
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 115, "width": 196, "minSize": 6, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 115, "width": 51, "minSize": 6, "font": {"size": 8}},
             {
               "kind": "text",
               "value": {"item": "c_birthRemarks"},
               "x": 26,
               "y": 112,
-              "width": 96,
+              "width": 95.55,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "c_riskFactors"},
               "x": 122,
               "y": 112,
-              "width": 105,
+              "width": 104.55,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
-            {"kind": "text", "value": {"item": "c_length"}, "x": 285, "y": 135, "width": 310, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 358, "y": 135, "width": 237, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_birthWeight"}, "x": 431, "y": 135, "width": 164, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_dischargeWeight"}, "x": 519, "y": 135, "width": 76, "minSize": 6},
+            {"kind": "text", "value": {"item": "c_length"}, "x": 285, "y": 135, "width": 72, "minSize": 6, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 358, "y": 135, "width": 72, "minSize": 6, "font": {"size": 8}},
+            {
+              "kind": "text",
+              "value": {"concat": [{"item": "c_birthWeight"}, {"if": [{"lt": [{"number": {"item": "c_birthWeight"}}, 100]}, " kg", null]}]},
+              "x": 431,
+              "y": 135,
+              "width": 38,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"concat": [{"item": "c_dischargeWeight"}, {"if": [{"lt": [{"number": {"item": "c_dischargeWeight"}}, 100]}, " kg", null]}]},
+              "x": 519,
+              "y": 135,
+              "width": 65,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "M"]}, "x": 523, "y": 115, "size": 8},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "F"]}, "x": 544, "y": 115, "size": 8},
-            {"kind": "text", "value": {"item": "p1_date1w"}, "x": 198.0, "y": 161, "align": "center", "width": 136, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_date2w"}, "x": 341.0, "y": 161, "align": "center", "width": 150, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_date1m"}, "x": 493.0, "y": 161, "align": "center", "width": 154, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_ht1w"}, "x": 148.5, "y": 185, "align": "center", "width": 37, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_wt1w"}, "x": 189.0, "y": 185, "align": "center", "width": 44, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_hc1w"}, "x": 238.5, "y": 191, "align": "center", "width": 55, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_ht2w"}, "x": 286.5, "y": 185, "align": "center", "width": 41, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_wt2w"}, "x": 338.0, "y": 185, "align": "center", "width": 62, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_hc2w"}, "x": 392.5, "y": 185, "align": "center", "width": 47, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_ht1m"}, "x": 440.0, "y": 185, "align": "center", "width": 48, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_wt1m"}, "x": 490.5, "y": 185, "align": "center", "width": 53, "minSize": 6},
-            {"kind": "text", "value": {"item": "p1_hc1m"}, "x": 543.5, "y": 185, "align": "center", "width": 53, "minSize": 6},
+            {
+              "kind": "text",
+              "value": {"item": "p1_date1w"},
+              "x": 198.0,
+              "y": 161,
+              "align": "center",
+              "width": 134.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_date2w"},
+              "x": 341.0,
+              "y": 161,
+              "align": "center",
+              "width": 146.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_date1m"},
+              "x": 493.0,
+              "y": 161,
+              "align": "center",
+              "width": 151.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_ht1w"},
+              "x": 148.5,
+              "y": 185,
+              "align": "center",
+              "width": 35.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_wt1w"},
+              "x": 189.0,
+              "y": 185,
+              "align": "center",
+              "width": 40.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_hc1w"},
+              "x": 238.5,
+              "y": 191,
+              "align": "center",
+              "width": 51.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_ht2w"},
+              "x": 286.5,
+              "y": 185,
+              "align": "center",
+              "width": 37.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_wt2w"},
+              "x": 338.0,
+              "y": 185,
+              "align": "center",
+              "width": 58.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_hc2w"},
+              "x": 392.5,
+              "y": 185,
+              "align": "center",
+              "width": 44.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_ht1m"},
+              "x": 440.0,
+              "y": 185,
+              "align": "center",
+              "width": 45.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_wt1m"},
+              "x": 490.5,
+              "y": 185,
+              "align": "center",
+              "width": 49.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p1_hc1m"},
+              "x": 543.5,
+              "y": 185,
+              "align": "center",
+              "width": 50.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
             {
               "kind": "text",
               "value": {"item": "p1_pConcern1w"},
@@ -64,29 +224,29 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_pConcern2w"},
-              "x": 266,
+              "x": 267.9,
               "y": 204,
-              "width": 150,
+              "width": 147.6,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_pConcern1m"},
               "x": 416,
               "y": 204,
-              "width": 154,
+              "width": 153.55,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p1_breastFeeding1w"}, "x": 136, "y": 259, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p1_formulaFeeding1w"}, "x": 136, "y": 275, "size": 8},
@@ -146,29 +306,29 @@
               "leading": 10,
               "wrap": true,
               "height": 87.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_development2w"},
-              "x": 266,
+              "x": 267.9,
               "y": 423,
-              "width": 150,
+              "width": 147.6,
               "leading": 10,
               "wrap": true,
               "height": 87.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_development1m"},
               "x": 416,
               "y": 463,
-              "width": 154,
+              "width": 153.55,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p1_focusGaze1mOk"}, "x": 423, "y": 426, "size": 8},
             {"kind": "mark", "symbol": "cross", "when": {"item": "p1_focusGaze1mNo"}, "x": 423, "y": 426, "size": 8},
@@ -218,40 +378,40 @@
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_problems2w"},
-              "x": 266,
+              "x": 267.9,
               "y": 630,
-              "width": 150,
+              "width": 147.6,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p1_problems1m"},
               "x": 416,
               "y": 630,
-              "width": 154,
+              "width": 153.55,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p1_hepatitisVaccine1w"}, "x": 137, "y": 700, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p1_hepatitisVaccine1m"}, "x": 423, "y": 700, "size": 8},
             {
               "kind": "text",
               "value": {"item": "p1_signature1w"},
-              "x": 234.0,
+              "x": 216.25,
               "y": 706,
               "align": "center",
-              "width": 64,
-              "font": {"size": 6, "italic": true}
+              "width": 135,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -259,8 +419,8 @@
               "x": 341.0,
               "y": 697,
               "align": "center",
-              "width": 150,
-              "font": {"size": 6, "italic": true}
+              "width": 146.1,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -268,8 +428,8 @@
               "x": 529.5,
               "y": 706,
               "align": "center",
-              "width": 81,
-              "font": {"size": 6, "italic": true}
+              "width": 80.1,
+              "font": {"italic": true}
             }
           ]
         },
@@ -287,45 +447,153 @@
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "c_famHistory"},
               "x": 132,
               "y": 101,
-              "width": 95,
+              "width": 94.55,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
-            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 115, "width": 321, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 115, "width": 124, "minSize": 6},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 115, "width": 196, "minSize": 6, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 115, "width": 51, "minSize": 6, "font": {"size": 8}},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "M"]}, "x": 523, "y": 115, "size": 8},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "F"]}, "x": 544, "y": 115, "size": 8},
-            {"kind": "text", "value": {"item": "p2_date2m"}, "x": 196.5, "y": 148, "align": "center", "width": 131, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_date4m"}, "x": 336.0, "y": 148, "align": "center", "width": 148, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_date6m"}, "x": 489.0, "y": 148, "align": "center", "width": 158, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_ht2m"}, "x": 154.0, "y": 171, "align": "center", "width": 46, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_wt2m"}, "x": 199.0, "y": 171, "align": "center", "width": 44, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_hc2m"}, "x": 241.5, "y": 171, "align": "center", "width": 41, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_ht4m"}, "x": 285.0, "y": 171, "align": "center", "width": 46, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_wt4m"}, "x": 334.5, "y": 171, "align": "center", "width": 53, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_hc4m"}, "x": 385.5, "y": 171, "align": "center", "width": 49, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_ht6m"}, "x": 438.0, "y": 171, "align": "center", "width": 56, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_wt6m"}, "x": 494.5, "y": 171, "align": "center", "width": 57, "minSize": 6},
-            {"kind": "text", "value": {"item": "p2_hc6m"}, "x": 545.5, "y": 171, "align": "center", "width": 45, "minSize": 6},
+            {
+              "kind": "text",
+              "value": {"item": "p2_date2m"},
+              "x": 196.5,
+              "y": 148,
+              "align": "center",
+              "width": 128.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_date4m"},
+              "x": 336.0,
+              "y": 148,
+              "align": "center",
+              "width": 145.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_date6m"},
+              "x": 489.0,
+              "y": 148,
+              "align": "center",
+              "width": 153.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_ht2m"},
+              "x": 154.0,
+              "y": 171,
+              "align": "center",
+              "width": 43.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_wt2m"},
+              "x": 199.0,
+              "y": 171,
+              "align": "center",
+              "width": 40.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_hc2m"},
+              "x": 241.5,
+              "y": 171,
+              "align": "center",
+              "width": 38.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_ht4m"},
+              "x": 285.0,
+              "y": 171,
+              "align": "center",
+              "width": 43.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_wt4m"},
+              "x": 334.5,
+              "y": 171,
+              "align": "center",
+              "width": 49.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_hc4m"},
+              "x": 385.5,
+              "y": 171,
+              "align": "center",
+              "width": 46.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_ht6m"},
+              "x": 438.0,
+              "y": 171,
+              "align": "center",
+              "width": 51.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_wt6m"},
+              "x": 494.5,
+              "y": 171,
+              "align": "center",
+              "width": 54.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p2_hc6m"},
+              "x": 545.5,
+              "y": 171,
+              "align": "center",
+              "width": 41.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
             {
               "kind": "text",
               "value": {"item": "p2_pConcern2m"},
               "x": 131,
               "y": 187,
-              "width": 131,
+              "width": 130.55,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -336,18 +604,18 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p2_pConcern6m"},
               "x": 411,
               "y": 187,
-              "width": 157,
+              "width": 156.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_breastFeeding2m"}, "x": 138, "y": 241, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_formulaFeeding2m"}, "x": 138, "y": 257, "size": 8},
@@ -356,11 +624,11 @@
               "value": {"item": "p2_nutrition2m"},
               "x": 131,
               "y": 271,
-              "width": 131,
+              "width": 130.55,
               "leading": 10,
               "wrap": true,
               "height": 57.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_breastFeeding4m"}, "x": 269, "y": 241, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_formulaFeeding4m"}, "x": 269, "y": 257, "size": 8},
@@ -373,7 +641,7 @@
               "leading": 10,
               "wrap": true,
               "height": 57.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_breastFeeding6m"}, "x": 418, "y": 241, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_formulaFeeding6m"}, "x": 418, "y": 257, "size": 8},
@@ -474,11 +742,11 @@
               "value": {"item": "p2_development2m"},
               "x": 131,
               "y": 504,
-              "width": 140,
+              "width": 139.3,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -489,18 +757,18 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p2_development6m"},
               "x": 411,
               "y": 504,
-              "width": 157,
+              "width": 156.8,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_fontanelles2m"}, "x": 138, "y": 541, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_eyes2m"}, "x": 138, "y": 549, "size": 8},
@@ -525,11 +793,11 @@
               "value": {"item": "p2_problems2m"},
               "x": 131,
               "y": 628,
-              "width": 140,
+              "width": 139.3,
               "leading": 10,
               "wrap": true,
               "height": 57.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -540,7 +808,7 @@
               "leading": 10,
               "wrap": true,
               "height": 57.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -551,7 +819,7 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -559,8 +827,8 @@
               "x": 201.0,
               "y": 700,
               "align": "center",
-              "width": 140,
-              "font": {"size": 6, "italic": true}
+              "width": 137.6,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -568,8 +836,8 @@
               "x": 340.5,
               "y": 700,
               "align": "center",
-              "width": 139,
-              "font": {"size": 6, "italic": true}
+              "width": 136.6,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -577,8 +845,8 @@
               "x": 529.0,
               "y": 708,
               "align": "center",
-              "width": 78,
-              "font": {"size": 6, "italic": true}
+              "width": 77.6,
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_tb6m"}, "x": 418, "y": 627, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p2_hepatitisVaccine6m"}, "x": 418, "y": 703, "size": 8}
@@ -590,6 +858,14 @@
           "background": {"asset": "assets/print/page3.pdf"},
           "marks": [
             {
+              "kind": "note",
+              "when": {"item": "p3_corneal12m"},
+              "x": 264.3,
+              "y": 572,
+              "size": 6,
+              "text": "Page 3, 12 months: Corneal light reflex/Cover-uncover test & inquiry – answered as: Corneal light reflex"
+            },
+            {
               "kind": "text",
               "value": {"item": "c_riskFactors"},
               "x": 26,
@@ -598,67 +874,175 @@
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "c_famHistory"},
               "x": 132,
               "y": 101,
-              "width": 95,
+              "width": 94.55,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
-            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 120, "width": 321, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 120, "width": 124, "minSize": 6},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 274, "y": 120, "width": 196, "minSize": 6, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 471, "y": 120, "width": 52, "minSize": 6, "font": {"size": 8}},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "M"]}, "x": 524, "y": 120, "size": 8},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "F"]}, "x": 544, "y": 120, "size": 8},
-            {"kind": "text", "value": {"item": "p3_date9m"}, "x": 196.5, "y": 150, "align": "center", "width": 131, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_date12m"}, "x": 345.0, "y": 150, "align": "center", "width": 166, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_date15m"}, "x": 497.5, "y": 150, "align": "center", "width": 139, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_ht9m"}, "x": 151.5, "y": 173, "align": "center", "width": 41, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_wt9m"}, "x": 198.5, "y": 173, "align": "center", "width": 53, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_hc9m"}, "x": 253.0, "y": 173, "align": "center", "width": 18, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_ht12m"}, "x": 288.5, "y": 173, "align": "center", "width": 53, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_wt12m"}, "x": 345.5, "y": 173, "align": "center", "width": 61, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_hc12m"}, "x": 419.0, "y": 173, "align": "center", "width": 18, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_ht15m"}, "x": 450.0, "y": 173, "align": "center", "width": 44, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_wt15m"}, "x": 498.5, "y": 173, "align": "center", "width": 53, "minSize": 6},
-            {"kind": "text", "value": {"item": "p3_hc15m"}, "x": 546.0, "y": 173, "align": "center", "width": 42, "minSize": 6},
+            {
+              "kind": "text",
+              "value": {"item": "p3_date9m"},
+              "x": 196.5,
+              "y": 150,
+              "align": "center",
+              "width": 128.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_date12m"},
+              "x": 345.0,
+              "y": 150,
+              "align": "center",
+              "width": 163.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_date15m"},
+              "x": 497.5,
+              "y": 150,
+              "align": "center",
+              "width": 135.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_ht9m"},
+              "x": 151.5,
+              "y": 173,
+              "align": "center",
+              "width": 38.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_wt9m"},
+              "x": 198.5,
+              "y": 173,
+              "align": "center",
+              "width": 50.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_hc9m"},
+              "x": 253.0,
+              "y": 173,
+              "align": "center",
+              "width": 17.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_ht12m"},
+              "x": 288.5,
+              "y": 173,
+              "align": "center",
+              "width": 50.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_wt12m"},
+              "x": 345.5,
+              "y": 173,
+              "align": "center",
+              "width": 59.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_hc12m"},
+              "x": 419.0,
+              "y": 173,
+              "align": "center",
+              "width": 17.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_ht15m"},
+              "x": 450.0,
+              "y": 173,
+              "align": "center",
+              "width": 40.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_wt15m"},
+              "x": 498.5,
+              "y": 173,
+              "align": "center",
+              "width": 50.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p3_hc15m"},
+              "x": 546.0,
+              "y": 173,
+              "align": "center",
+              "width": 40.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
             {
               "kind": "text",
               "value": {"item": "p3_pConcern9m"},
               "x": 131,
               "y": 186,
-              "width": 131,
+              "width": 130.55,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p3_pConcern12m"},
               "x": 262,
               "y": 186,
-              "width": 166,
+              "width": 165.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p3_pConcern15m"},
-              "x": 428,
+              "x": 429.7,
               "y": 186,
-              "width": 139,
+              "width": 137.3,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_breastFeeding9m"}, "x": 138, "y": 240, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_formulaFeeding9m"}, "x": 138, "y": 255, "size": 8},
@@ -673,11 +1057,11 @@
               "value": {"item": "p3_nutrition12m"},
               "x": 262,
               "y": 284,
-              "width": 166,
+              "width": 165.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_breastFeeding12m"}, "x": 269, "y": 240, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_homoMilk12m"}, "x": 269, "y": 247, "size": 8},
@@ -687,13 +1071,13 @@
             {
               "kind": "text",
               "value": {"item": "p3_nutrition15m"},
-              "x": 428,
+              "x": 429.7,
               "y": 276,
-              "width": 139,
+              "width": 137.3,
               "leading": 10,
               "wrap": true,
               "height": 57.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_breastFeeding15m"}, "x": 436, "y": 240, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_homoMilk15m"}, "x": 436, "y": 247, "size": 8},
@@ -758,22 +1142,22 @@
               "value": {"item": "p3_development9m"},
               "x": 131,
               "y": 520,
-              "width": 131,
+              "width": 130.55,
               "leading": 10,
               "wrap": true,
               "height": 37.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p3_development12m"},
               "x": 262,
               "y": 520,
-              "width": 175,
+              "width": 174.55,
               "leading": 10,
               "wrap": true,
               "height": 37.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_hiddenToyOk"}, "x": 138, "y": 451, "size": 8},
             {"kind": "mark", "symbol": "cross", "when": {"item": "p3_hiddenToyNo"}, "x": 137, "y": 453, "size": 8},
@@ -842,11 +1226,11 @@
               "value": {"item": "p3_problems9m"},
               "x": 131,
               "y": 659,
-              "width": 131,
+              "width": 130.55,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -857,7 +1241,7 @@
               "leading": 10,
               "wrap": true,
               "height": 37.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -868,7 +1252,7 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_antiHB9m"}, "x": 138, "y": 631, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p3_hemoglobin9m"}, "x": 138, "y": 647, "size": 8},
@@ -879,8 +1263,8 @@
               "x": 196.5,
               "y": 702,
               "align": "center",
-              "width": 131,
-              "font": {"size": 6, "italic": true}
+              "width": 128.6,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -888,8 +1272,8 @@
               "x": 349.0,
               "y": 702,
               "align": "center",
-              "width": 174,
-              "font": {"size": 6, "italic": true}
+              "width": 171.1,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -897,8 +1281,8 @@
               "x": 501.5,
               "y": 702,
               "align": "center",
-              "width": 131,
-              "font": {"size": 6, "italic": true}
+              "width": 126.1,
+              "font": {"italic": true}
             }
           ]
         },
@@ -908,52 +1292,159 @@
           "background": {"asset": "assets/print/page4.pdf"},
           "marks": [
             {
+              "kind": "note",
+              "when": {"item": "p4_corneal24m"},
+              "x": 290.7,
+              "y": 596,
+              "size": 6,
+              "text": "Page 4, 2 to 3 years: Corneal light reflex/Cover-uncover test & inquiry – answered as: Corneal light reflex"
+            },
+            {
               "kind": "text",
               "value": {"item": "c_riskFactors"},
               "x": 18,
               "y": 106,
-              "width": 104,
+              "width": 7.3,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "c_famHistory"},
               "x": 122,
               "y": 106,
-              "width": 96,
+              "width": 95.8,
               "leading": 10,
               "wrap": true,
               "height": 27.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
-            {"kind": "text", "value": {"item": "c_pName"}, "x": 362, "y": 114, "width": 233, "minSize": 6},
-            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 230, "y": 114, "width": 365, "minSize": 6},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 362, "y": 114, "width": 233, "minSize": 6, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 230, "y": 114, "width": 131, "minSize": 6, "font": {"size": 8}},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "M"]}, "x": 238, "y": 125, "size": 8},
             {"kind": "mark", "symbol": "x", "when": {"eq": [{"fact": "patient.sex"}, "F"]}, "x": 258, "y": 125, "size": 8},
-            {"kind": "text", "value": {"item": "p4_date18m"}, "x": 209.5, "y": 152, "align": "center", "width": 157, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_date24m"}, "x": 373.5, "y": 152, "align": "center", "width": 171, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_date48m"}, "x": 513.5, "y": 152, "align": "center", "width": 109, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_ht18m"}, "x": 157.0, "y": 176, "align": "center", "width": 52, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_wt18m"}, "x": 208.5, "y": 176, "align": "center", "width": 51, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_hc18m"}, "x": 261.0, "y": 176, "align": "center", "width": 54, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_ht24m"}, "x": 318.5, "y": 176, "align": "center", "width": 61, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_wt24m"}, "x": 371.0, "y": 176, "align": "center", "width": 44, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_hc24m"}, "x": 426.0, "y": 181, "align": "center", "width": 66, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_ht48m"}, "x": 492.0, "y": 176, "align": "center", "width": 66, "minSize": 6},
-            {"kind": "text", "value": {"item": "p4_wt48m"}, "x": 546.5, "y": 176, "align": "center", "width": 43, "minSize": 6},
+            {
+              "kind": "text",
+              "value": {"item": "p4_date18m"},
+              "x": 209.5,
+              "y": 152,
+              "align": "center",
+              "width": 154.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_date24m"},
+              "x": 373.5,
+              "y": 152,
+              "align": "center",
+              "width": 167.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_date48m"},
+              "x": 513.5,
+              "y": 152,
+              "align": "center",
+              "width": 105.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_ht18m"},
+              "x": 157.0,
+              "y": 176,
+              "align": "center",
+              "width": 49.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_wt18m"},
+              "x": 208.5,
+              "y": 176,
+              "align": "center",
+              "width": 47.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_hc18m"},
+              "x": 261.0,
+              "y": 176,
+              "align": "center",
+              "width": 51.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_ht24m"},
+              "x": 318.5,
+              "y": 176,
+              "align": "center",
+              "width": 57.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_wt24m"},
+              "x": 371.0,
+              "y": 176,
+              "align": "center",
+              "width": 40.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_hc24m"},
+              "x": 426.0,
+              "y": 181,
+              "align": "center",
+              "width": 62.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_ht48m"},
+              "x": 492.0,
+              "y": 176,
+              "align": "center",
+              "width": 62.6,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
+            {
+              "kind": "text",
+              "value": {"item": "p4_wt48m"},
+              "x": 546.5,
+              "y": 176,
+              "align": "center",
+              "width": 40.1,
+              "minSize": 6,
+              "font": {"size": 8}
+            },
             {
               "kind": "text",
               "value": {"item": "p4_pConcern18m"},
               "x": 131,
               "y": 192,
-              "width": 157,
+              "width": 156.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -964,18 +1455,18 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p4_pConcern48m"},
               "x": 462,
               "y": 192,
-              "width": 106,
+              "width": 105.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {"kind": "mark", "symbol": "check", "when": {"item": "p4_breastFeeding18m"}, "x": 138, "y": 243, "size": 8},
             {"kind": "mark", "symbol": "check", "when": {"item": "p4_homoMilk"}, "x": 138, "y": 250, "size": 8},
@@ -1152,22 +1643,22 @@
               "value": {"item": "p4_problems18m"},
               "x": 131,
               "y": 649,
-              "width": 157,
+              "width": 156.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
               "value": {"item": "p4_problems24m"},
               "x": 291,
               "y": 649,
-              "width": 137,
+              "width": 136.8,
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -1178,7 +1669,7 @@
               "leading": 10,
               "wrap": true,
               "height": 47.08,
-              "font": {"size": 6, "italic": true}
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -1186,8 +1677,8 @@
               "x": 209.5,
               "y": 712,
               "align": "center",
-              "width": 157,
-              "font": {"size": 6, "italic": true}
+              "width": 154.6,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -1195,8 +1686,8 @@
               "x": 358.0,
               "y": 712,
               "align": "center",
-              "width": 140,
-              "font": {"size": 6, "italic": true}
+              "width": 136.6,
+              "font": {"italic": true}
             },
             {
               "kind": "text",
@@ -1204,9 +1695,295 @@
               "x": 497.5,
               "y": 712,
               "align": "center",
-              "width": 139,
-              "font": {"size": 6, "italic": true}
+              "width": 135.6,
+              "font": {"italic": true}
             }
+          ]
+        },
+        {
+          "id": "girl-weight",
+          "size": [595, 841],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "M"]}},
+          "background": {"asset": "assets/print/growth-girls.pdf", "page": 1},
+          "marks": [
+            {"kind": "plot", "plot": "girl-weight"},
+            {"kind": "plot", "plot": "girl-length"},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: girls’ chart used for this print",
+              "x": 72,
+              "y": 32,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 9, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "concat": [
+                  "No usable birth date in this record: ages are counted",
+                  " ",
+                  "from the birth date of the chart, ",
+                  {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}
+                ]
+              },
+              "item": [],
+              "x": 72,
+              "y": 44,
+              "width": 510,
+              "minSize": 6,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 8, "bold": true}
+            },
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 230.5, "y": 638, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 384, "y": 80, "width": 211, "minSize": 5.5, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthWeight"}, "x": 310.0, "y": 638, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_length"}, "x": 353.0, "y": 638, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 402.5, "y": 638, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1w"}, "x": 230.5, "y": 648, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 week", "x": 269, "y": 650, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1w"}, "x": 310.0, "y": 648, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1w"}, "x": 353.0, "y": 648, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1w"}, "x": 402.5, "y": 648, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date2w"}, "x": 230.5, "y": 659, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 weeks", "x": 269, "y": 660, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt2w"}, "x": 310.0, "y": 659, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht2w"}, "x": 353.0, "y": 659, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc2w"}, "x": 402.5, "y": 659, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1m"}, "x": 230.5, "y": 669, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 month", "x": 269, "y": 670, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1m"}, "x": 310.0, "y": 669, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1m"}, "x": 353.0, "y": 669, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1m"}, "x": 402.5, "y": 669, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date2m"}, "x": 230.5, "y": 679, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 months", "x": 269, "y": 681, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt2m"}, "x": 310.0, "y": 679, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht2m"}, "x": 353.0, "y": 679, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc2m"}, "x": 402.5, "y": 679, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date4m"}, "x": 230.5, "y": 690, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "4 months", "x": 269, "y": 691, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt4m"}, "x": 310.0, "y": 690, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht4m"}, "x": 353.0, "y": 690, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc4m"}, "x": 402.5, "y": 690, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date6m"}, "x": 230.5, "y": 700, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "6 months", "x": 269, "y": 701, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt6m"}, "x": 310.0, "y": 700, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht6m"}, "x": 353.0, "y": 700, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc6m"}, "x": 402.5, "y": 700, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date9m"}, "x": 230.5, "y": 710, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "9 months", "x": 269, "y": 712, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt9m"}, "x": 310.0, "y": 710, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht9m"}, "x": 353.0, "y": 710, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc9m"}, "x": 402.5, "y": 710, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date12m"}, "x": 230.5, "y": 721, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "12 months", "x": 269, "y": 722, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt12m"}, "x": 310.0, "y": 721, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht12m"}, "x": 353.0, "y": 721, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc12m"}, "x": 402.5, "y": 721, "align": "center", "width": 53.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date15m"}, "x": 230.5, "y": 731, "align": "center", "width": 37.6, "minSize": 5.5},
+            {"kind": "caption", "text": "15 months", "x": 269, "y": 734, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt15m"}, "x": 310.0, "y": 731, "align": "center", "width": 40.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht15m"}, "x": 353.0, "y": 731, "align": "center", "width": 38.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc15m"}, "x": 402.5, "y": 731, "align": "center", "width": 53.6, "minSize": 5.5}
+          ]
+        },
+        {
+          "id": "girl-head",
+          "size": [595, 841],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "M"]}},
+          "background": {"asset": "assets/print/growth-girlspg2.pdf", "page": 1},
+          "marks": [
+            {"kind": "plot", "plot": "girl-head"},
+            {"kind": "plot", "plot": "girl-pair"},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: girls’ chart used for this print",
+              "x": 72,
+              "y": 32,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 9, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "concat": [
+                  "No usable birth date in this record: ages are counted",
+                  " ",
+                  "from the birth date of the chart, ",
+                  {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}
+                ]
+              },
+              "item": [],
+              "x": 72,
+              "y": 44,
+              "width": 510,
+              "minSize": 6,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 8, "bold": true}
+            },
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 387, "y": 80, "width": 208, "minSize": 5.5, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 239.5, "y": 691, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "Birth", "x": 276, "y": 693, "align": "center"},
+            {"kind": "text", "value": {"item": "c_birthWeight"}, "x": 316.0, "y": 691, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_length"}, "x": 358.5, "y": 691, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 407.0, "y": 691, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1w"}, "x": 239.5, "y": 701, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 week", "x": 276, "y": 704, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1w"}, "x": 316.0, "y": 701, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1w"}, "x": 358.5, "y": 701, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1w"}, "x": 407.0, "y": 701, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date2w"}, "x": 239.5, "y": 712, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 weeks", "x": 276, "y": 714, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt2w"}, "x": 316.0, "y": 712, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht2w"}, "x": 358.5, "y": 712, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc2w"}, "x": 407.0, "y": 712, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1m"}, "x": 239.5, "y": 722, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 month", "x": 276, "y": 724, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1m"}, "x": 316.0, "y": 722, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1m"}, "x": 358.5, "y": 722, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1m"}, "x": 407.0, "y": 722, "align": "center", "width": 53.1, "minSize": 5.5}
+          ]
+        },
+        {
+          "id": "boy-weight",
+          "size": [595, 841],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "F"]}},
+          "background": {"asset": "assets/print/growth-boys.pdf", "page": 1},
+          "marks": [
+            {"kind": "plot", "plot": "boy-weight"},
+            {"kind": "plot", "plot": "boy-length"},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: boys’ chart used for this print",
+              "x": 72,
+              "y": 32,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 9, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "concat": [
+                  "No usable birth date in this record: ages are counted",
+                  " ",
+                  "from the birth date of the chart, ",
+                  {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}
+                ]
+              },
+              "item": [],
+              "x": 72,
+              "y": 44,
+              "width": 510,
+              "minSize": 6,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 8, "bold": true}
+            },
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 233.5, "y": 629, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 379, "y": 94, "width": 216, "minSize": 5.5, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthWeight"}, "x": 309.0, "y": 629, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_length"}, "x": 350.0, "y": 629, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 398.0, "y": 629, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1w"}, "x": 233.5, "y": 639, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 week", "x": 271, "y": 639, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1w"}, "x": 309.0, "y": 639, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1w"}, "x": 350.0, "y": 639, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1w"}, "x": 398.0, "y": 639, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date2w"}, "x": 233.5, "y": 649, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 weeks", "x": 271, "y": 649, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt2w"}, "x": 309.0, "y": 649, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht2w"}, "x": 350.0, "y": 649, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc2w"}, "x": 398.0, "y": 649, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1m"}, "x": 233.5, "y": 659, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 month", "x": 271, "y": 659, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1m"}, "x": 309.0, "y": 659, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1m"}, "x": 350.0, "y": 659, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1m"}, "x": 398.0, "y": 659, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date2m"}, "x": 233.5, "y": 669, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 months", "x": 271, "y": 670, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt2m"}, "x": 309.0, "y": 669, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht2m"}, "x": 350.0, "y": 669, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc2m"}, "x": 398.0, "y": 669, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date4m"}, "x": 233.5, "y": 679, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "4 months", "x": 271, "y": 679, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt4m"}, "x": 309.0, "y": 679, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht4m"}, "x": 350.0, "y": 679, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc4m"}, "x": 398.0, "y": 679, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_date6m"}, "x": 233.5, "y": 688, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "6 months", "x": 271, "y": 690, "align": "center"},
+            {"kind": "text", "value": {"item": "p2_wt6m"}, "x": 309.0, "y": 688, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_ht6m"}, "x": 350.0, "y": 688, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p2_hc6m"}, "x": 398.0, "y": 688, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date9m"}, "x": 233.5, "y": 699, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "9 months", "x": 271, "y": 700, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt9m"}, "x": 309.0, "y": 699, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht9m"}, "x": 350.0, "y": 699, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc9m"}, "x": 398.0, "y": 699, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date12m"}, "x": 233.5, "y": 709, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "12 months", "x": 271, "y": 710, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt12m"}, "x": 309.0, "y": 709, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht12m"}, "x": 350.0, "y": 709, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc12m"}, "x": 398.0, "y": 709, "align": "center", "width": 50.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_date15m"}, "x": 233.5, "y": 719, "align": "center", "width": 36.6, "minSize": 5.5},
+            {"kind": "caption", "text": "15 months", "x": 271, "y": 721, "align": "center"},
+            {"kind": "text", "value": {"item": "p3_wt15m"}, "x": 309.0, "y": 719, "align": "center", "width": 38.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_ht15m"}, "x": 350.0, "y": 719, "align": "center", "width": 35.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p3_hc15m"}, "x": 398.0, "y": 719, "align": "center", "width": 50.6, "minSize": 5.5}
+          ]
+        },
+        {
+          "id": "boy-head",
+          "size": [595, 841],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "F"]}},
+          "background": {"asset": "assets/print/growth-boyspg2.pdf", "page": 1},
+          "marks": [
+            {"kind": "plot", "plot": "boy-head"},
+            {"kind": "plot", "plot": "boy-pair"},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: boys’ chart used for this print",
+              "x": 72,
+              "y": 32,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 9, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": {
+                "concat": [
+                  "No usable birth date in this record: ages are counted",
+                  " ",
+                  "from the birth date of the chart, ",
+                  {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}
+                ]
+              },
+              "item": [],
+              "x": 72,
+              "y": 44,
+              "width": 510,
+              "minSize": 6,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 8, "bold": true}
+            },
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 387, "y": 80, "width": 208, "minSize": 5.5, "font": {"size": 8}},
+            {"kind": "text", "value": {"item": "c_birthDate"}, "x": 239.5, "y": 691, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "Birth", "x": 276, "y": 693, "align": "center"},
+            {"kind": "text", "value": {"item": "c_birthWeight"}, "x": 316.0, "y": 691, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_length"}, "x": 358.5, "y": 691, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "c_headCirc"}, "x": 407.0, "y": 691, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1w"}, "x": 239.5, "y": 701, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 week", "x": 276, "y": 704, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1w"}, "x": 316.0, "y": 701, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1w"}, "x": 358.5, "y": 701, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1w"}, "x": 407.0, "y": 701, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date2w"}, "x": 239.5, "y": 712, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "2 weeks", "x": 276, "y": 714, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt2w"}, "x": 316.0, "y": 712, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht2w"}, "x": 358.5, "y": 712, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc2w"}, "x": 407.0, "y": 712, "align": "center", "width": 53.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_date1m"}, "x": 239.5, "y": 722, "align": "center", "width": 33.6, "minSize": 5.5},
+            {"kind": "caption", "text": "1 month", "x": 276, "y": 724, "align": "center"},
+            {"kind": "text", "value": {"item": "p1_wt1m"}, "x": 316.0, "y": 722, "align": "center", "width": 39.6, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_ht1m"}, "x": 358.5, "y": 722, "align": "center", "width": 39.1, "minSize": 5.5},
+            {"kind": "text", "value": {"item": "p1_hc1m"}, "x": 407.0, "y": 722, "align": "center", "width": 53.1, "minSize": 5.5}
           ]
         }
       ],
@@ -1215,10 +1992,277 @@
         "page2": {"label": "Guide 2", "sheets": ["page2"]},
         "page3": {"label": "Guide 3", "sheets": ["page3"]},
         "page4": {"label": "Guide 4", "sheets": ["page4"]},
-        "all": {"label": "All pages", "sheets": ["page1", "page2", "page3", "page4"]}
+        "all": {"label": "All pages", "sheets": ["page1", "page2", "page3", "page4"]},
+        "lengthWeight": {"label": "Graph Length and Weight", "sheets": ["girl-weight", "boy-weight"], "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        "lengthWeightGirls": {
+          "label": "Graph Length and Weight (girls’ chart)",
+          "sheets": ["girl-weight"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "lengthWeightBoys": {
+          "label": "Graph Length and Weight (boys’ chart)",
+          "sheets": ["boy-weight"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "head": {"label": "Graph Head Circumference", "sheets": ["girl-head", "boy-head"], "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        "headGirls": {
+          "label": "Graph Head Circumference (girls’ chart)",
+          "sheets": ["girl-head"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "headBoys": {
+          "label": "Graph Head Circumference (boys’ chart)",
+          "sheets": ["boy-head"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        }
       },
-      "continuation": {"header": [{"label": "Patient", "value": {"item": "c_pName"}}, {"label": "Date of birth", "value": {"item": "c_birthDate"}}]},
-      "unplaced": []
+      "continuation": {"header": [{"label": "Patient", "value": {"item": "c_pName"}}, {"label": "Date of birth", "value": {"item": "c_birthDate"}}]}
+    }
+  },
+  "plots": {
+    "girl-weight": {
+      "title": "Weight for age",
+      "x": {"min": 0, "max": 36, "from": 107, "to": 480, "label": "Age (months)"},
+      "y": {"min": 1.4, "max": 18, "from": 735, "to": 251, "label": "Weight (kg)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_wt2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_wt9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_wt12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_wt15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_wt18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_wt24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"derived": "growthAge48m"},
+              "y": {"number": {"item": "p4_wt48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "girl-length": {
+      "title": "Length for age",
+      "x": {"min": 0, "max": 36, "from": 106, "to": 479, "label": "Age (months)"},
+      "y": {"min": 37, "max": 104, "from": 531, "to": 141, "label": "Length (cm)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_length"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_ht1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_ht2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_ht1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_ht2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_ht4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_ht6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_ht9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_ht12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_ht15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_ht18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_ht24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"derived": "growthAge48m"},
+              "y": {"number": {"item": "p4_ht48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "girl-head": {
+      "title": "Head circumference for age",
+      "x": {"min": 0, "max": 36, "from": 107, "to": 479, "label": "Age (months)"},
+      "y": {"min": 28, "max": 53, "from": 490, "to": 137, "label": "Head circumference (cm)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_headCirc"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_hc1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_hc2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_hc1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_hc2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_hc4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_hc6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_hc9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_hc12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_hc15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_hc18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_hc24m"}}, "label": "2 to 3 years"}
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "girl-pair": {
+      "title": "Weight for length",
+      "x": {"min": 45, "max": 105, "from": 107, "to": 479, "label": "Length (cm)"},
+      "y": {"min": 0, "max": 23, "from": 703, "to": 314, "label": "Weight (kg)"},
+      "series": [
+        {
+          "points": [
+            {"x": {"number": {"item": "c_length"}}, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"number": {"item": "p1_ht1w"}}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"number": {"item": "p1_ht2w"}}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"number": {"item": "p1_ht1m"}}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"number": {"item": "p2_ht2m"}}, "y": {"number": {"item": "p2_wt2m"}}, "label": "2 months"},
+            {"x": {"number": {"item": "p2_ht4m"}}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"number": {"item": "p2_ht6m"}}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"number": {"item": "p3_ht9m"}}, "y": {"number": {"item": "p3_wt9m"}}, "label": "9 months"},
+            {"x": {"number": {"item": "p3_ht12m"}}, "y": {"number": {"item": "p3_wt12m"}}, "label": "12 months"},
+            {"x": {"number": {"item": "p3_ht15m"}}, "y": {"number": {"item": "p3_wt15m"}}, "label": "15 months"},
+            {"x": {"number": {"item": "p4_ht18m"}}, "y": {"number": {"item": "p4_wt18m"}}, "label": "18 months"},
+            {"x": {"number": {"item": "p4_ht24m"}}, "y": {"number": {"item": "p4_wt24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"number": {"item": "p4_ht48m"}},
+              "y": {"number": {"item": "p4_wt48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "boy-weight": {
+      "title": "Weight for age",
+      "x": {"min": 0, "max": 36, "from": 114, "to": 472, "label": "Age (months)"},
+      "y": {"min": 1.4, "max": 18, "from": 723, "to": 258, "label": "Weight (kg)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_wt2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_wt9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_wt12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_wt15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_wt18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_wt24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"derived": "growthAge48m"},
+              "y": {"number": {"item": "p4_wt48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "boy-length": {
+      "title": "Length for age",
+      "x": {"min": 0, "max": 36, "from": 114, "to": 472, "label": "Age (months)"},
+      "y": {"min": 37, "max": 104, "from": 528, "to": 152, "label": "Length (cm)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_length"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_ht1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_ht2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_ht1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_ht2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_ht4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_ht6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_ht9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_ht12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_ht15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_ht18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_ht24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"derived": "growthAge48m"},
+              "y": {"number": {"item": "p4_ht48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "boy-head": {
+      "title": "Head circumference for age",
+      "x": {"min": 0, "max": 36, "from": 107, "to": 479, "label": "Age (months)"},
+      "y": {"min": 28, "max": 53, "from": 490, "to": 137, "label": "Head circumference (cm)"},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "y": {"number": {"item": "c_headCirc"}}, "label": "Birth"},
+            {"x": {"derived": "growthAge1w"}, "y": {"number": {"item": "p1_hc1w"}}, "label": "1 week"},
+            {"x": {"derived": "growthAge2w"}, "y": {"number": {"item": "p1_hc2w"}}, "label": "2 weeks"},
+            {"x": {"derived": "growthAge1m"}, "y": {"number": {"item": "p1_hc1m"}}, "label": "1 month"},
+            {"x": {"derived": "growthAge2m"}, "y": {"number": {"item": "p2_hc2m"}}, "label": "2 months"},
+            {"x": {"derived": "growthAge4m"}, "y": {"number": {"item": "p2_hc4m"}}, "label": "4 months"},
+            {"x": {"derived": "growthAge6m"}, "y": {"number": {"item": "p2_hc6m"}}, "label": "6 months"},
+            {"x": {"derived": "growthAge9m"}, "y": {"number": {"item": "p3_hc9m"}}, "label": "9 months"},
+            {"x": {"derived": "growthAge12m"}, "y": {"number": {"item": "p3_hc12m"}}, "label": "12 months"},
+            {"x": {"derived": "growthAge15m"}, "y": {"number": {"item": "p3_hc15m"}}, "label": "15 months"},
+            {"x": {"derived": "growthAge18m"}, "y": {"number": {"item": "p4_hc18m"}}, "label": "18 months"},
+            {"x": {"derived": "growthAge24m"}, "y": {"number": {"item": "p4_hc24m"}}, "label": "2 to 3 years"}
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "boy-pair": {
+      "title": "Weight for length",
+      "x": {"min": 45, "max": 105, "from": 107, "to": 479, "label": "Length (cm)"},
+      "y": {"min": 0, "max": 23, "from": 703, "to": 314, "label": "Weight (kg)"},
+      "series": [
+        {
+          "points": [
+            {"x": {"number": {"item": "c_length"}}, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"number": {"item": "p1_ht1w"}}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"number": {"item": "p1_ht2w"}}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"number": {"item": "p1_ht1m"}}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"number": {"item": "p2_ht2m"}}, "y": {"number": {"item": "p2_wt2m"}}, "label": "2 months"},
+            {"x": {"number": {"item": "p2_ht4m"}}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"number": {"item": "p2_ht6m"}}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"number": {"item": "p3_ht9m"}}, "y": {"number": {"item": "p3_wt9m"}}, "label": "9 months"},
+            {"x": {"number": {"item": "p3_ht12m"}}, "y": {"number": {"item": "p3_wt12m"}}, "label": "12 months"},
+            {"x": {"number": {"item": "p3_ht15m"}}, "y": {"number": {"item": "p3_wt15m"}}, "label": "15 months"},
+            {"x": {"number": {"item": "p4_ht18m"}}, "y": {"number": {"item": "p4_wt18m"}}, "label": "18 months"},
+            {"x": {"number": {"item": "p4_ht24m"}}, "y": {"number": {"item": "p4_wt24m"}}, "label": "2 to 3 years"},
+            {
+              "x": {"number": {"item": "p4_ht48m"}},
+              "y": {"number": {"item": "p4_wt48m"}},
+              "label": "4 to 5 years",
+              "when": {"le": [{"derived": "growthAge48m"}, 36]}
+            }
+          ],
+          "symbol": "circle",
+          "size": 3.5,
+          "colour": "#ff0000"
+        }
+      ]
     }
   }
 }

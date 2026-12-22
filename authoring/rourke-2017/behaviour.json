@@ -1,0 +1,3689 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_pName", "value": {"fact": "patient.formattedName"}, "overflow": "cut"},
+    {
+      "item": "c_birthDate",
+      "value": {"if": [{"le": [{"fact": "patient.birthDate"}, {"fact": "today"}]}, {"fact": "patient.birthDate"}, null]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    },
+    {
+      "item": "c_fsa",
+      "value": {
+        "if": [{"ge": [{"length": {"fact": "patient.postal"}}, 6]}, {"slice": [{"replace": [{"fact": "patient.postal"}, " ", ""]}, 0, 3]}, null]
+      }
+    },
+    {"item": "c_male", "value": {"if": [{"eq": [{"fact": "patient.sex"}, "M"]}, "x", null]}, "overflow": "blank"},
+    {"item": "c_female", "value": {"if": [{"eq": [{"fact": "patient.sex"}, "F"]}, "x", null]}, "overflow": "blank"},
+    {"item": "c_APGAR1min", "value": "-1"},
+    {"item": "c_APGAR5min", "value": "-1"},
+    {"item": "p1_breastFeeding1wNotDiscussed", "value": true},
+    {"item": "p1_vitaminD1wNotDiscussed", "value": true},
+    {"item": "p1_formulaFeeding1wNotDiscussed", "value": true},
+    {"item": "p1_stoolUrine1wNotDiscussed", "value": true},
+    {"item": "p1_supplementationWater1wNotDiscussed", "value": true},
+    {"item": "p1_supplementationOtherFluids1wNotDiscussed", "value": true},
+    {"item": "p1_breastFeeding2wNotDiscussed", "value": true},
+    {"item": "p1_vitaminD2wNotDiscussed", "value": true},
+    {"item": "p1_formulaFeeding2wNotDiscussed", "value": true},
+    {"item": "p1_stoolUrine2wNotDiscussed", "value": true},
+    {"item": "p1_supplementationWater2wNotDiscussed", "value": true},
+    {"item": "p1_supplementationOtherFluids2wNotDiscussed", "value": true},
+    {"item": "p1_breastFeeding1mNotDiscussed", "value": true},
+    {"item": "p1_vitaminD1mNotDiscussed", "value": true},
+    {"item": "p1_formulaFeeding1mNotDiscussed", "value": true},
+    {"item": "p1_stoolUrine1mNotDiscussed", "value": true},
+    {"item": "p1_supplementationSolids1mNotDiscussed", "value": true},
+    {"item": "p1_supplementationWater1mNotDiscussed", "value": true},
+    {"item": "p1_supplementationOtherFluids1mNotDiscussed", "value": true},
+    {"item": "p1_carSeatNotDiscussed", "value": true},
+    {"item": "p1_smokeSafetyNotDiscussed", "value": true},
+    {"item": "p1_firearmSafetyNotDiscussed", "value": true},
+    {"item": "p1_hotWaterNotDiscussed", "value": true},
+    {"item": "p1_safeToysNotDiscussed", "value": true},
+    {"item": "p1_pacifierNotDiscussed", "value": true},
+    {"item": "p1_sleepPosNotDiscussed", "value": true},
+    {"item": "p1_fallsNotDiscussed", "value": true},
+    {"item": "p1_cryingNotDiscussed", "value": true},
+    {"item": "p1_healthySleepNotDiscussed", "value": true},
+    {"item": "p1_nightWakingNotDiscussed", "value": true},
+    {"item": "p1_soothabilityNotDiscussed", "value": true},
+    {"item": "p1_bondingNotDiscussed", "value": true},
+    {"item": "p1_famConflictNotDiscussed", "value": true},
+    {"item": "p1_siblingsNotDiscussed", "value": true},
+    {"item": "p1_pFatigueNotDiscussed", "value": true},
+    {"item": "p1_homeVisitNotDiscussed", "value": true},
+    {"item": "p1_makingEndsMeetInquiryNotDiscussed", "value": true},
+    {"item": "p1_2ndSmokeNotDiscussed", "value": true},
+    {"item": "p1_sunExposureNotDiscussed", "value": true},
+    {"item": "p1_noCoughMedNotDiscussed", "value": true},
+    {"item": "p1_altMedNotDiscussed", "value": true},
+    {"item": "p1_tmpControlNotDiscussed", "value": true},
+    {"item": "p1_feverNotDiscussed", "value": true},
+    {"item": "p1_tummyTimeNotDiscussed", "value": true},
+    {"item": "p1_sucks1wNotDiscussed", "value": true},
+    {"item": "p1_sucks2wNotDiscussed", "value": true},
+    {"item": "p1_noParentsConcerns2wNotDiscussed", "value": true},
+    {"item": "p1_focusGaze1mNotDiscussed", "value": true},
+    {"item": "p1_startles1mNotDiscussed", "value": true},
+    {"item": "p1_calms1mNotDiscussed", "value": true},
+    {"item": "p1_sucks1mNotDiscussed", "value": true},
+    {"item": "p1_noParentsConcerns1mNotDiscussed", "value": true},
+    {"item": "p1_fontanelles1wNotDiscussed", "value": true},
+    {"item": "p1_skin1wNotDiscussed", "value": true},
+    {"item": "p1_eyes1wNotDiscussed", "value": true},
+    {"item": "p1_ears1wNotDiscussed", "value": true},
+    {"item": "p1_tongueMobility1wNotDiscussed", "value": true},
+    {"item": "p1_neckTorticollis1wNotDiscussed", "value": true},
+    {"item": "p1_heartLungs1wNotDiscussed", "value": true},
+    {"item": "p1_femoralPulses1wNotDiscussed", "value": true},
+    {"item": "p1_umbilicus1wNotDiscussed", "value": true},
+    {"item": "p1_hips1wNotDiscussed", "value": true},
+    {"item": "p1_genitalia1wNotDiscussed", "value": true},
+    {"item": "p1_maleUrinary1wNotDiscussed", "value": true},
+    {"item": "p1_patencyOfAnus1wNotDiscussed", "value": true},
+    {"item": "p1_muscleTone1wNotDiscussed", "value": true},
+    {"item": "p1_fontanelles2wNotDiscussed", "value": true},
+    {"item": "p1_skin2wNotDiscussed", "value": true},
+    {"item": "p1_eyes2wNotDiscussed", "value": true},
+    {"item": "p1_ears2wNotDiscussed", "value": true},
+    {"item": "p1_tongueMobility2wNotDiscussed", "value": true},
+    {"item": "p1_neckTorticollis2wNotDiscussed", "value": true},
+    {"item": "p1_heartLungs2wNotDiscussed", "value": true},
+    {"item": "p1_femoralPulses2wNotDiscussed", "value": true},
+    {"item": "p1_umbilicus2wNotDiscussed", "value": true},
+    {"item": "p1_hips2wNotDiscussed", "value": true},
+    {"item": "p1_genitalia2wNotDiscussed", "value": true},
+    {"item": "p1_maleUrinary2wNotDiscussed", "value": true},
+    {"item": "p1_muscleTone2wNotDiscussed", "value": true},
+    {"item": "p1_fontanelles1mNotDiscussed", "value": true},
+    {"item": "p1_skin1mNotDiscussed", "value": true},
+    {"item": "p1_eyes1mNotDiscussed", "value": true},
+    {"item": "p1_corneal1mNotDiscussed", "value": true},
+    {"item": "p1_ears1mNotDiscussed", "value": true},
+    {"item": "p1_tongueMobility1mNotDiscussed", "value": true},
+    {"item": "p1_heartAbdomen1mNotDiscussed", "value": true},
+    {"item": "p1_neckTorticollis1mNotDiscussed", "value": true},
+    {"item": "p1_hips1mNotDiscussed", "value": true},
+    {"item": "p1_muscleTone1mNotDiscussed", "value": true},
+    {"item": "p1_newbornScreening1wNotDiscussed", "value": true},
+    {"item": "p1_hemoglobinopathyScreen1wNotDiscussed", "value": true},
+    {"item": "p1_newbornHearingScreen1wNotDiscussed", "value": true},
+    {"item": "p1_hepatitisVaccine1wNotDiscussed", "value": true},
+    {"item": "p1_hepatitisVaccine1mNotDiscussed", "value": true},
+    {"item": "p2_breastFeeding2mNotDiscussed", "value": true},
+    {"item": "p2_vitaminD2mNotDiscussed", "value": true},
+    {"item": "p2_formulaFeeding2mNotDiscussed", "value": true},
+    {"item": "p2_supplementationSolids2mNotDiscussed", "value": true},
+    {"item": "p2_supplementationWater2mNotDiscussed", "value": true},
+    {"item": "p2_supplementationOtherFluids2mNotDiscussed", "value": true},
+    {"item": "p2_breastFeeding4mNotDiscussed", "value": true},
+    {"item": "p2_vitaminD4mNotDiscussed", "value": true},
+    {"item": "p2_formulaFeeding4mNotDiscussed", "value": true},
+    {"item": "p2_futureIntroductionSolids4mNotDiscussed", "value": true},
+    {"item": "p2_supplementationSolids4mNotDiscussed", "value": true},
+    {"item": "p2_supplementationWater4mNotDiscussed", "value": true},
+    {"item": "p2_supplementationOtherFluids4mNotDiscussed", "value": true},
+    {"item": "p2_breastFeeding6mNotDiscussed", "value": true},
+    {"item": "p2_vitaminD6mNotDiscussed", "value": true},
+    {"item": "p2_formulaFeeding6mNotDiscussed", "value": true},
+    {"item": "p2_iron6mNotDiscussed", "value": true},
+    {"item": "p2_vegFruit6mNotDiscussed", "value": true},
+    {"item": "p2_honey6mNotDiscussed", "value": true},
+    {"item": "p2_choking6mNotDiscussed", "value": true},
+    {"item": "p2_liquids6mNotDiscussed", "value": true},
+    {"item": "p2_bottle6mNotDiscussed", "value": true},
+    {"item": "p2_poisonsNotDiscussed", "value": true},
+    {"item": "p2_carSeatNotDiscussed", "value": true},
+    {"item": "p2_smokeSafetyNotDiscussed", "value": true},
+    {"item": "p2_firearmSafetyNotDiscussed", "value": true},
+    {"item": "p2_hotWaterNotDiscussed", "value": true},
+    {"item": "p2_safeToysNotDiscussed", "value": true},
+    {"item": "p2_pacifierNotDiscussed", "value": true},
+    {"item": "p2_electricNotDiscussed", "value": true},
+    {"item": "p2_sleepPosNotDiscussed", "value": true},
+    {"item": "p2_fallsNotDiscussed", "value": true},
+    {"item": "p2_cryingNotDiscussed", "value": true},
+    {"item": "p2_healthySleepNotDiscussed", "value": true},
+    {"item": "p2_nightWakingNotDiscussed", "value": true},
+    {"item": "p2_soothabilityNotDiscussed", "value": true},
+    {"item": "p2_bondingNotDiscussed", "value": true},
+    {"item": "p2_famConflictNotDiscussed", "value": true},
+    {"item": "p2_siblingsNotDiscussed", "value": true},
+    {"item": "p2_childCareNotDiscussed", "value": true},
+    {"item": "p2_readingNotDiscussed", "value": true},
+    {"item": "p2_pFatigueNotDiscussed", "value": true},
+    {"item": "p2_homeVisitNotDiscussed", "value": true},
+    {"item": "p2_makingEndsMeetInquiryNotDiscussed", "value": true},
+    {"item": "p2_activeNotDiscussed", "value": true},
+    {"item": "p2_2ndSmokeNotDiscussed", "value": true},
+    {"item": "p2_pesticidesNotDiscussed", "value": true},
+    {"item": "p2_sunExposureNotDiscussed", "value": true},
+    {"item": "p2_altMedNotDiscussed", "value": true},
+    {"item": "p2_noCoughMedNotDiscussed", "value": true},
+    {"item": "p2_tmpControlNotDiscussed", "value": true},
+    {"item": "p2_feverNotDiscussed", "value": true},
+    {"item": "p2_teethingNotDiscussed", "value": true},
+    {"item": "p2_tummyTimeNotDiscussed", "value": true},
+    {"item": "p2_eyesNotDiscussed", "value": true},
+    {"item": "p2_coosNotDiscussed", "value": true},
+    {"item": "p2_headUpTummyNotDiscussed", "value": true},
+    {"item": "p2_cuddledNotDiscussed", "value": true},
+    {"item": "p2_2sucksNotDiscussed", "value": true},
+    {"item": "p2_smilesNotDiscussed", "value": true},
+    {"item": "p2_noParentsConcerns2mNotDiscussed", "value": true},
+    {"item": "p2_movingObjNotDiscussed", "value": true},
+    {"item": "p2_respondsNotDiscussed", "value": true},
+    {"item": "p2_headSteadyNotDiscussed", "value": true},
+    {"item": "p2_holdsObjNotDiscussed", "value": true},
+    {"item": "p2_laughsNotDiscussed", "value": true},
+    {"item": "p2_noParentsConcerns4mNotDiscussed", "value": true},
+    {"item": "p2_turnsHeadNotDiscussed", "value": true},
+    {"item": "p2_makesSoundNotDiscussed", "value": true},
+    {"item": "p2_vocalizesNotDiscussed", "value": true},
+    {"item": "p2_rollsNotDiscussed", "value": true},
+    {"item": "p2_sitsNotDiscussed", "value": true},
+    {"item": "p2_reachesGraspsNotDiscussed", "value": true},
+    {"item": "p2_noParentsConcerns6mNotDiscussed", "value": true},
+    {"item": "p2_fontanelles2mNotDiscussed", "value": true},
+    {"item": "p2_eyes2mNotDiscussed", "value": true},
+    {"item": "p2_corneal2mNotDiscussed", "value": true},
+    {"item": "p2_hearing2mNotDiscussed", "value": true},
+    {"item": "p2_heart2mNotDiscussed", "value": true},
+    {"item": "p2_neckTorticollis2mNotDiscussed", "value": true},
+    {"item": "p2_muscleTone2mNotDiscussed", "value": true},
+    {"item": "p2_hips2mNotDiscussed", "value": true},
+    {"item": "p2_skin2mNotDiscussed", "value": true},
+    {"item": "p2_fontanelles4mNotDiscussed", "value": true},
+    {"item": "p2_eyes4mNotDiscussed", "value": true},
+    {"item": "p2_corneal4mNotDiscussed", "value": true},
+    {"item": "p2_hearing4mNotDiscussed", "value": true},
+    {"item": "p2_neckTorticollis4mNotDiscussed", "value": true},
+    {"item": "p2_hips4mNotDiscussed", "value": true},
+    {"item": "p2_muscleTone4mNotDiscussed", "value": true},
+    {"item": "p2_bruising4mNotDiscussed", "value": true},
+    {"item": "p2_fontanelles6mNotDiscussed", "value": true},
+    {"item": "p2_eyes6mNotDiscussed", "value": true},
+    {"item": "p2_corneal6mNotDiscussed", "value": true},
+    {"item": "p2_hearing6mNotDiscussed", "value": true},
+    {"item": "p2_hips6mNotDiscussed", "value": true},
+    {"item": "p2_muscleTone6mNotDiscussed", "value": true},
+    {"item": "p2_bruising6mNotDiscussed", "value": true},
+    {"item": "p2_teeth6mNotDiscussed", "value": true},
+    {"item": "p2_hemoglobin6mNotDiscussed", "value": true},
+    {"item": "p2_tb6mNotDiscussed", "value": true},
+    {"item": "p2_hepatitisVaccine6mNotDiscussed", "value": true},
+    {"item": "p3_breastFeeding9mNotDiscussed", "value": true},
+    {"item": "p3_formulaFeeding9mNotDiscussed", "value": true},
+    {"item": "p3_ironFruitVeg9mNotDiscussed", "value": true},
+    {"item": "p3_introCowMilk9mNotDiscussed", "value": true},
+    {"item": "p3_cup9mNotDiscussed", "value": true},
+    {"item": "p3_eatsVarietyOfTextures9mNotDiscussed", "value": true},
+    {"item": "p3_honey9mNotDiscussed", "value": true},
+    {"item": "p3_liquids9mNotDiscussed", "value": true},
+    {"item": "p3_bottle9mNotDiscussed", "value": true},
+    {"item": "p3_independentSelfFeed9mNotDiscussed", "value": true},
+    {"item": "p3_choking9mNotDiscussed", "value": true},
+    {"item": "p3_breastFeeding12mNotDiscussed", "value": true},
+    {"item": "p3_homoMilk12mNotDiscussed", "value": true},
+    {"item": "p3_appetite12mNotDiscussed", "value": true},
+    {"item": "p3_liquids12mNotDiscussed", "value": true},
+    {"item": "p3_cup12mNotDiscussed", "value": true},
+    {"item": "p3_inquireVegetarian12mNotDiscussed", "value": true},
+    {"item": "p3_eatsVarietyOfTextures12mNotDiscussed", "value": true},
+    {"item": "p3_independentSelfFeed12mNotDiscussed", "value": true},
+    {"item": "p3_choking12mNotDiscussed", "value": true},
+    {"item": "p3_breastFeeding15mNotDiscussed", "value": true},
+    {"item": "p3_homoMilk15mNotDiscussed", "value": true},
+    {"item": "p3_liquids15mNotDiscussed", "value": true},
+    {"item": "p3_cup15mNotDiscussed", "value": true},
+    {"item": "p3_inquireVegetarian15mNotDiscussed", "value": true},
+    {"item": "p3_independentSelfFeed15mNotDiscussed", "value": true},
+    {"item": "p3_choking15mNotDiscussed", "value": true},
+    {"item": "p3_poisonsNotDiscussed", "value": true},
+    {"item": "p3_carSeatNotDiscussed", "value": true},
+    {"item": "p3_smokeSafetyNotDiscussed", "value": true},
+    {"item": "p3_firearmSafetyNotDiscussed", "value": true},
+    {"item": "p3_hotWaterNotDiscussed", "value": true},
+    {"item": "p3_safeToysNotDiscussed", "value": true},
+    {"item": "p3_pacifierNotDiscussed", "value": true},
+    {"item": "p3_electricNotDiscussed", "value": true},
+    {"item": "p3_fallsNotDiscussed", "value": true},
+    {"item": "p3_cryingNotDiscussed", "value": true},
+    {"item": "p3_healthySleepNotDiscussed", "value": true},
+    {"item": "p3_nightWakingNotDiscussed", "value": true},
+    {"item": "p3_soothabilityNotDiscussed", "value": true},
+    {"item": "p3_parentingNotDiscussed", "value": true},
+    {"item": "p3_famConflictNotDiscussed", "value": true},
+    {"item": "p3_siblingsNotDiscussed", "value": true},
+    {"item": "p3_childCareNotDiscussed", "value": true},
+    {"item": "p3_pFatigueNotDiscussed", "value": true},
+    {"item": "p3_readingNotDiscussed", "value": true},
+    {"item": "p3_homeVisitNotDiscussed", "value": true},
+    {"item": "p3_makingEndsMeetInquiryNotDiscussed", "value": true},
+    {"item": "p3_activeNotDiscussed", "value": true},
+    {"item": "p3_2ndSmokeNotDiscussed", "value": true},
+    {"item": "p3_pesticidesNotDiscussed", "value": true},
+    {"item": "p3_feverNotDiscussed", "value": true},
+    {"item": "p3_footwearNotDiscussed", "value": true},
+    {"item": "p3_sunExposureNotDiscussed", "value": true},
+    {"item": "p3_altMedNotDiscussed", "value": true},
+    {"item": "p3_noCoughMedNotDiscussed", "value": true},
+    {"item": "p3_teethingNotDiscussed", "value": true},
+    {"item": "p3_hiddenToyNotDiscussed", "value": true},
+    {"item": "p3_soundsNotDiscussed", "value": true},
+    {"item": "p3_responds2peopleNotDiscussed", "value": true},
+    {"item": "p3_makeSoundsNotDiscussed", "value": true},
+    {"item": "p3_sitsNotDiscussed", "value": true},
+    {"item": "p3_standsNotDiscussed", "value": true},
+    {"item": "p3_thumbNotDiscussed", "value": true},
+    {"item": "p3_playGamesNotDiscussed", "value": true},
+    {"item": "p3_attention9mNotDiscussed", "value": true},
+    {"item": "p3_noParentsConcerns9mNotDiscussed", "value": true},
+    {"item": "p3_responds2nameNotDiscussed", "value": true},
+    {"item": "p3_simpleRequestsNotDiscussed", "value": true},
+    {"item": "p3_consonantNotDiscussed", "value": true},
+    {"item": "p3_says3wordsNotDiscussed", "value": true},
+    {"item": "p3_shufflesNotDiscussed", "value": true},
+    {"item": "p3_pull2standNotDiscussed", "value": true},
+    {"item": "p3_hasPincerGraspNotDiscussed", "value": true},
+    {"item": "p3_showDistressNotDiscussed", "value": true},
+    {"item": "p3_followGazeNotDiscussed", "value": true},
+    {"item": "p3_noParentsConcerns12mNotDiscussed", "value": true},
+    {"item": "p3_says5wordsNotDiscussed", "value": true},
+    {"item": "p3_walksSidewaysNotDiscussed", "value": true},
+    {"item": "p3_showsFearStrangersNotDiscussed", "value": true},
+    {"item": "p3_crawlsStairsNotDiscussed", "value": true},
+    {"item": "p3_squatsNotDiscussed", "value": true},
+    {"item": "p3_noParentsConcerns15mNotDiscussed", "value": true},
+    {"item": "p3_fontanelles9mNotDiscussed", "value": true},
+    {"item": "p3_eyes9mNotDiscussed", "value": true},
+    {"item": "p3_corneal9mNotDiscussed", "value": true},
+    {"item": "p3_hearing9mNotDiscussed", "value": true},
+    {"item": "p3_hips9mNotDiscussed", "value": true},
+    {"item": "p3_teeth9mNotDiscussed", "value": true},
+    {"item": "p3_fontanelles12mNotDiscussed", "value": true},
+    {"item": "p3_eyes12mNotDiscussed", "value": true},
+    {"item": "p3_corneal12mNotDiscussed", "value": true},
+    {"item": "p3_hearing12mNotDiscussed", "value": true},
+    {"item": "p3_tonsilSize12mNotDiscussed", "value": true},
+    {"item": "p3_hips12mNotDiscussed", "value": true},
+    {"item": "p3_teeth12mNotDiscussed", "value": true},
+    {"item": "p3_fontanelles15mNotDiscussed", "value": true},
+    {"item": "p3_eyes15mNotDiscussed", "value": true},
+    {"item": "p3_corneal15mNotDiscussed", "value": true},
+    {"item": "p3_hearing15mNotDiscussed", "value": true},
+    {"item": "p3_tonsilSize15mNotDiscussed", "value": true},
+    {"item": "p3_hips15mNotDiscussed", "value": true},
+    {"item": "p3_teeth15mNotDiscussed", "value": true},
+    {"item": "p3_hemoglobinNotDiscussed", "value": true},
+    {"item": "p3_BloodLeadNotDiscussed", "value": true},
+    {"item": "p3_HbvAntibodiesNotDiscussed", "value": true},
+    {"item": "p4_breastFeeding18mNotDiscussed", "value": true},
+    {"item": "p4_homoMilk18mNotDiscussed", "value": true},
+    {"item": "p4_liquids18mNotDiscussed", "value": true},
+    {"item": "p4_noBottle18mNotDiscussed", "value": true},
+    {"item": "p4_inquireVegetarian18mNotDiscussed", "value": true},
+    {"item": "p4_independentSelfFeed18mNotDiscussed", "value": true},
+    {"item": "p4_breastFeeding24mNotDiscussed", "value": true},
+    {"item": "p4_liquids24mNotDiscussed", "value": true},
+    {"item": "p4_inquireVegetarian24mNotDiscussed", "value": true},
+    {"item": "p4_lowerfatdiet24mNotDiscussed", "value": true},
+    {"item": "p4_homo2percent24mNotDiscussed", "value": true},
+    {"item": "p4_foodguide24mNotDiscussed", "value": true},
+    {"item": "p4_liquids48mNotDiscussed", "value": true},
+    {"item": "p4_inquireVegetarian48mNotDiscussed", "value": true},
+    {"item": "p4_homo2percent48mNotDiscussed", "value": true},
+    {"item": "p4_foodguide48mNotDiscussed", "value": true},
+    {"item": "p4_poisons18mNotDiscussed", "value": true},
+    {"item": "p4_carSeat18mNotDiscussed", "value": true},
+    {"item": "p4_bathSafety18mNotDiscussed", "value": true},
+    {"item": "p4_safeToys18mNotDiscussed", "value": true},
+    {"item": "p4_falls18mNotDiscussed", "value": true},
+    {"item": "p4_weanPacifier18mNotDiscussed", "value": true},
+    {"item": "p4_parentChild18mNotDiscussed", "value": true},
+    {"item": "p4_discipline18mNotDiscussed", "value": true},
+    {"item": "p4_healthySleep18mNotDiscussed", "value": true},
+    {"item": "p4_highRisk18mNotDiscussed", "value": true},
+    {"item": "p4_encourageReading18mNotDiscussed", "value": true},
+    {"item": "p4_pFatigue18mNotDiscussed", "value": true},
+    {"item": "p4_socializing18mNotDiscussed", "value": true},
+    {"item": "p4_activeLiving18mNotDiscussed", "value": true},
+    {"item": "p4_makingEndsMeetInquiry18mNotDiscussed", "value": true},
+    {"item": "p4_2ndSmoke18mNotDiscussed", "value": true},
+    {"item": "p4_pesticides18mNotDiscussed", "value": true},
+    {"item": "p4_sunExposure18mNotDiscussed", "value": true},
+    {"item": "p4_dentalCareOk18mNotDiscussed", "value": true},
+    {"item": "p4_toiletLearning18mNotDiscussed", "value": true},
+    {"item": "p4_bikeHelmets24mNotDiscussed", "value": true},
+    {"item": "p4_firearmSafety24mNotDiscussed", "value": true},
+    {"item": "p4_injuryMatches24mNotDiscussed", "value": true},
+    {"item": "p4_poisons24mNotDiscussed", "value": true},
+    {"item": "p4_smokeSafety24mNotDiscussed", "value": true},
+    {"item": "p4_waterSafety24mNotDiscussed", "value": true},
+    {"item": "p4_falls24mNotDiscussed", "value": true},
+    {"item": "p4_carSeat24mNotDiscussed", "value": true},
+    {"item": "p4_noPacifiers24mNotDiscussed", "value": true},
+    {"item": "p4_highRisk24mNotDiscussed", "value": true},
+    {"item": "p4_discipline24mNotDiscussed", "value": true},
+    {"item": "p4_parentChild24mNotDiscussed", "value": true},
+    {"item": "p4_pFatigue24mNotDiscussed", "value": true},
+    {"item": "p4_famConflict24mNotDiscussed", "value": true},
+    {"item": "p4_siblings24mNotDiscussed", "value": true},
+    {"item": "p4_healthySleep24mNotDiscussed", "value": true},
+    {"item": "p4_schoolReadiness24mNotDiscussed", "value": true},
+    {"item": "p4_encourageReading24mNotDiscussed", "value": true},
+    {"item": "p4_activeLiving24mNotDiscussed", "value": true},
+    {"item": "p4_socializing24mNotDiscussed", "value": true},
+    {"item": "p4_makingEndsMeetInquiry24mNotDiscussed", "value": true},
+    {"item": "p4_2ndSmoke24mNotDiscussed", "value": true},
+    {"item": "p4_sunExposure24mNotDiscussed", "value": true},
+    {"item": "p4_noCoughMed24mNotDiscussed", "value": true},
+    {"item": "p4_dentalCareOk24mNotDiscussed", "value": true},
+    {"item": "p4_pesticides24mNotDiscussed", "value": true},
+    {"item": "p4_altMed24mNotDiscussed", "value": true},
+    {"item": "p4_toiletLearning24mNotDiscussed", "value": true},
+    {"item": "p4_manageable18mNotDiscussed", "value": true},
+    {"item": "p4_otherChildren18mNotDiscussed", "value": true},
+    {"item": "p4_soothability18mNotDiscussed", "value": true},
+    {"item": "p4_comfort18mNotDiscussed", "value": true},
+    {"item": "p4_points2body18mNotDiscussed", "value": true},
+    {"item": "p4_getAttn18mNotDiscussed", "value": true},
+    {"item": "p4_recsName18mNotDiscussed", "value": true},
+    {"item": "p4_points2want18mNotDiscussed", "value": true},
+    {"item": "p4_looks4toy18mNotDiscussed", "value": true},
+    {"item": "p4_initSpeech18mNotDiscussed", "value": true},
+    {"item": "p4_says20words18mNotDiscussed", "value": true},
+    {"item": "p4_4consonants18mNotDiscussed", "value": true},
+    {"item": "p4_walksbackAlone18mNotDiscussed", "value": true},
+    {"item": "p4_feedsSelf18mNotDiscussed", "value": true},
+    {"item": "p4_removesHat18mNotDiscussed", "value": true},
+    {"item": "p4_noParentsConcerns18mNotDiscussed", "value": true},
+    {"item": "p4_2wSentence24mNotDiscussed", "value": true},
+    {"item": "p4_one2stepdirections24mNotDiscussed", "value": true},
+    {"item": "p4_walksbackward24mNotDiscussed", "value": true},
+    {"item": "p4_runse24mNotDiscussed", "value": true},
+    {"item": "p4_smallContainer24mNotDiscussed", "value": true},
+    {"item": "p4_pretendsPlay24mNotDiscussed", "value": true},
+    {"item": "p4_newSkills24mNotDiscussed", "value": true},
+    {"item": "p4_noParentsConcerns24mNotDiscussed", "value": true},
+    {"item": "p4_3directions48mNotDiscussed", "value": true},
+    {"item": "p4_asksQuestions48mNotDiscussed", "value": true},
+    {"item": "p4_upDownStairs48mNotDiscussed", "value": true},
+    {"item": "p4_undoesZippers48mNotDiscussed", "value": true},
+    {"item": "p4_tries2comfort48mNotDiscussed", "value": true},
+    {"item": "p4_noParentsConcerns48mNotDiscussed", "value": true},
+    {"item": "p4_2directions36mNotDiscussed", "value": true},
+    {"item": "p4_5ormoreWords36mNotDiscussed", "value": true},
+    {"item": "p4_walksUpStairs36mNotDiscussed", "value": true},
+    {"item": "p4_twistsLids36mNotDiscussed", "value": true},
+    {"item": "p4_sharesSometime36mNotDiscussed", "value": true},
+    {"item": "p4_playMakeBelieve36mNotDiscussed", "value": true},
+    {"item": "p4_turnsPages36mNotDiscussed", "value": true},
+    {"item": "p4_listenMusic36mNotDiscussed", "value": true},
+    {"item": "p4_noParentsConcerns36mNotDiscussed", "value": true},
+    {"item": "p4_countsOutloud60mNotDiscussed", "value": true},
+    {"item": "p4_speaksClearly60mNotDiscussed", "value": true},
+    {"item": "p4_throwsCatches60mNotDiscussed", "value": true},
+    {"item": "p4_hops1foot60mNotDiscussed", "value": true},
+    {"item": "p4_dressesUndresses60mNotDiscussed", "value": true},
+    {"item": "p4_obeysAdult60mNotDiscussed", "value": true},
+    {"item": "p4_retellsStory60mNotDiscussed", "value": true},
+    {"item": "p4_separates60mNotDiscussed", "value": true},
+    {"item": "p4_noParentsConcerns60mNotDiscussed", "value": true},
+    {"item": "p4_fontanelles18mNotDiscussed", "value": true},
+    {"item": "p4_eyes18mNotDiscussed", "value": true},
+    {"item": "p4_corneal18mNotDiscussed", "value": true},
+    {"item": "p4_hearing18mNotDiscussed", "value": true},
+    {"item": "p4_tonsilSize18mNotDiscussed", "value": true},
+    {"item": "p4_teeth18mNotDiscussed", "value": true},
+    {"item": "p4_bloodPressure24mNotDiscussed", "value": true},
+    {"item": "p4_eyes24mNotDiscussed", "value": true},
+    {"item": "p4_corneal24mNotDiscussed", "value": true},
+    {"item": "p4_hearing24mNotDiscussed", "value": true},
+    {"item": "p4_tonsilSize24mNotDiscussed", "value": true},
+    {"item": "p4_teeth24mNotDiscussed", "value": true},
+    {"item": "p4_bloodPressure48mNotDiscussed", "value": true},
+    {"item": "p4_eyes48mNotDiscussed", "value": true},
+    {"item": "p4_corneal48mNotDiscussed", "value": true},
+    {"item": "p4_hearing48mNotDiscussed", "value": true},
+    {"item": "p4_tonsilSize48mNotDiscussed", "value": true},
+    {"item": "p4_teeth48mNotDiscussed", "value": true},
+    {"item": "p4_hemoglobinNotDiscussed", "value": true},
+    {"item": "p4_BloodLeadNotDiscussed", "value": true}
+  ],
+  "chartRefresh": {
+    "items": [
+      {
+        "item": "c_pName",
+        "value": {"if": [{"allAnswered": [{"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, {"fact": "patient.formattedName"}, null]},
+        "label": "Name"
+      },
+      {
+        "item": "c_birthDate",
+        "value": {"if": [{"le": [{"fact": "patient.birthDate"}, {"fact": "today"}]}, {"fact": "patient.birthDate"}, null]},
+        "label": "Birth Date"
+      },
+      {
+        "item": "c_fsa",
+        "value": {
+          "if": [{"ge": [{"length": {"fact": "patient.postal"}}, 6]}, {"slice": [{"replace": [{"fact": "patient.postal"}, " ", ""]}, 0, 3]}, null]
+        },
+        "label": "Postal code (first 3 characters)"
+      }
+    ]
+  },
+  "derived": {
+    "growthStart": {
+      "value": {
+        "add": [
+          {"mul": [{"year": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}}, 12]},
+          {"month": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}},
+          {
+            "div": [
+              {"day": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}},
+              {
+                "day": {
+                  "addDays": [
+                    {
+                      "addMonths": [
+                        {
+                          "addDays": [
+                            {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]},
+                            {"sub": [1, {"day": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}}]}
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    -1
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "growthAge1w": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date1w"}}, 12]},
+              {"month": {"item": "p1_date1w"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date1w"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date1w"}, {"sub": [1, {"day": {"item": "p1_date1w"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge2w": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date2w"}}, 12]},
+              {"month": {"item": "p1_date2w"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date2w"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date2w"}, {"sub": [1, {"day": {"item": "p1_date2w"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge1m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date1m"}}, 12]},
+              {"month": {"item": "p1_date1m"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date1m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date1m"}, {"sub": [1, {"day": {"item": "p1_date1m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge2m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date2m"}}, 12]},
+              {"month": {"item": "p2_date2m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date2m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date2m"}, {"sub": [1, {"day": {"item": "p2_date2m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge4m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date4m"}}, 12]},
+              {"month": {"item": "p2_date4m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date4m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date4m"}, {"sub": [1, {"day": {"item": "p2_date4m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge6m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date6m"}}, 12]},
+              {"month": {"item": "p2_date6m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date6m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date6m"}, {"sub": [1, {"day": {"item": "p2_date6m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge9m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date9m"}}, 12]},
+              {"month": {"item": "p3_date9m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date9m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date9m"}, {"sub": [1, {"day": {"item": "p3_date9m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge12m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date12m"}}, 12]},
+              {"month": {"item": "p3_date12m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date12m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date12m"}, {"sub": [1, {"day": {"item": "p3_date12m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge15m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date15m"}}, 12]},
+              {"month": {"item": "p3_date15m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date15m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date15m"}, {"sub": [1, {"day": {"item": "p3_date15m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge18m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date18m"}}, 12]},
+              {"month": {"item": "p4_date18m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date18m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date18m"}, {"sub": [1, {"day": {"item": "p4_date18m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge24m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date24m"}}, 12]},
+              {"month": {"item": "p4_date24m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date24m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date24m"}, {"sub": [1, {"day": {"item": "p4_date24m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge48m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date48m"}}, 12]},
+              {"month": {"item": "p4_date48m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date48m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date48m"}, {"sub": [1, {"day": {"item": "p4_date48m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge1": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_1"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_1"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_1"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_1"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_1"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge2": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_2"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_2"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_2"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_2"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_2"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge3": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_3"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_3"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_3"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_3"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_3"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge4": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_4"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_4"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_4"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_4"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_4"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge5": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_5"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_5"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_5"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_5"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_5"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge6": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_6"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_6"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_6"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_6"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_6"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge7": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_7"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_7"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_7"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_7"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_7"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge8": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_8"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_8"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_8"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_8"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_8"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge9": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_9"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_9"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_9"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_9"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_9"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge10": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_10"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_10"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_10"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_10"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_10"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge11": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_11"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_11"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_11"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_11"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_11"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge12": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_12"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_12"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_12"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_12"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_12"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge13": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_13"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_13"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_13"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_13"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_13"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge14": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_14"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_14"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_14"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_14"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_14"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge15": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_15"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_15"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_15"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_15"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_15"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge16": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_16"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_16"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_16"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_16"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_16"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge17": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_17"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_17"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_17"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_17"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_17"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge18": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_18"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_18"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_18"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_18"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_18"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge19": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_19"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_19"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_19"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_19"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_19"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthRecordAge20": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"toDate": [{"result": "growthRecord", "field": "answer.date_20"}, "year-first"]}}, 12]},
+              {"month": {"toDate": [{"result": "growthRecord", "field": "answer.date_20"}, "year-first"]}},
+              {
+                "div": [
+                  {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_20"}, "year-first"]}},
+                  {
+                    "day": {
+                      "addDays": [
+                        {
+                          "addMonths": [
+                            {
+                              "addDays": [
+                                {"toDate": [{"result": "growthRecord", "field": "answer.date_20"}, "year-first"]},
+                                {"sub": [1, {"day": {"toDate": [{"result": "growthRecord", "field": "answer.date_20"}, "year-first"]}}]}
+                              ]
+                            },
+                            1
+                          ]
+                        },
+                        -1
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthWeights": {
+      "value": {
+        "concat": [
+          "|",
+          {
+            "each": [
+              {"where": [{"result": "growthMeasurements"}, {"and": [{"eq": [{"upper": {"var": "row", "field": "type"}}, "WT"]}]}]},
+              {
+                "concat": [
+                  {"text": {"first": [{"var": "row", "field": "date"}, {"var": "row", "field": "entered"}]}},
+                  "=",
+                  {"var": "row", "field": "value"},
+                  "|"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "measured": {
+      "value": {
+        "and": [
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht1w"}},
+                  {"answered": {"number": {"item": "p1_ht1w"}}},
+                  {"and": [{"ne": [{"item": "p1_ht1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt1w"}},
+                  {"answered": {"number": {"item": "p1_wt1w"}}},
+                  {"and": [{"ne": [{"item": "p1_wt1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc1w"}},
+                  {"answered": {"number": {"item": "p1_hc1w"}}},
+                  {"and": [{"ne": [{"item": "p1_hc1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date1w"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht1w"}, {"item": "p1_wt1w"}, {"item": "p1_hc1w"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht2w"}},
+                  {"answered": {"number": {"item": "p1_ht2w"}}},
+                  {"and": [{"ne": [{"item": "p1_ht2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt2w"}},
+                  {"answered": {"number": {"item": "p1_wt2w"}}},
+                  {"and": [{"ne": [{"item": "p1_wt2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc2w"}},
+                  {"answered": {"number": {"item": "p1_hc2w"}}},
+                  {"and": [{"ne": [{"item": "p1_hc2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date2w"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht2w"}, {"item": "p1_wt2w"}, {"item": "p1_hc2w"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht1m"}},
+                  {"answered": {"number": {"item": "p1_ht1m"}}},
+                  {"and": [{"ne": [{"item": "p1_ht1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt1m"}},
+                  {"answered": {"number": {"item": "p1_wt1m"}}},
+                  {"and": [{"ne": [{"item": "p1_wt1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc1m"}},
+                  {"answered": {"number": {"item": "p1_hc1m"}}},
+                  {"and": [{"ne": [{"item": "p1_hc1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date1m"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht1m"}, {"item": "p1_wt1m"}, {"item": "p1_hc1m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht2m"}},
+                  {"answered": {"number": {"item": "p2_ht2m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt2m"}},
+                  {"answered": {"number": {"item": "p2_wt2m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc2m"}},
+                  {"answered": {"number": {"item": "p2_hc2m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date2m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht2m"}, {"item": "p2_wt2m"}, {"item": "p2_hc2m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht4m"}},
+                  {"answered": {"number": {"item": "p2_ht4m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt4m"}},
+                  {"answered": {"number": {"item": "p2_wt4m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc4m"}},
+                  {"answered": {"number": {"item": "p2_hc4m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date4m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht4m"}, {"item": "p2_wt4m"}, {"item": "p2_hc4m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht6m"}},
+                  {"answered": {"number": {"item": "p2_ht6m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt6m"}},
+                  {"answered": {"number": {"item": "p2_wt6m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc6m"}},
+                  {"answered": {"number": {"item": "p2_hc6m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date6m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht6m"}, {"item": "p2_wt6m"}, {"item": "p2_hc6m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht9m"}},
+                  {"answered": {"number": {"item": "p3_ht9m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt9m"}},
+                  {"answered": {"number": {"item": "p3_wt9m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc9m"}},
+                  {"answered": {"number": {"item": "p3_hc9m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date9m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht9m"}, {"item": "p3_wt9m"}, {"item": "p3_hc9m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht12m"}},
+                  {"answered": {"number": {"item": "p3_ht12m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt12m"}},
+                  {"answered": {"number": {"item": "p3_wt12m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc12m"}},
+                  {"answered": {"number": {"item": "p3_hc12m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date12m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht12m"}, {"item": "p3_wt12m"}, {"item": "p3_hc12m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht15m"}},
+                  {"answered": {"number": {"item": "p3_ht15m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt15m"}},
+                  {"answered": {"number": {"item": "p3_wt15m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc15m"}},
+                  {"answered": {"number": {"item": "p3_hc15m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date15m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht15m"}, {"item": "p3_wt15m"}, {"item": "p3_hc15m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht18m"}},
+                  {"answered": {"number": {"item": "p4_ht18m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt18m"}},
+                  {"answered": {"number": {"item": "p4_wt18m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_hc18m"}},
+                  {"answered": {"number": {"item": "p4_hc18m"}}},
+                  {"and": [{"ne": [{"item": "p4_hc18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p4_date18m"}},
+                  {"not": {"anyAnswered": [{"item": "p4_ht18m"}, {"item": "p4_wt18m"}, {"item": "p4_hc18m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht24m"}},
+                  {"answered": {"number": {"item": "p4_ht24m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt24m"}},
+                  {"answered": {"number": {"item": "p4_wt24m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_hc24m"}},
+                  {"answered": {"number": {"item": "p4_hc24m"}}},
+                  {"and": [{"ne": [{"item": "p4_hc24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_bmi24m"}},
+                  {"answered": {"number": {"item": "p4_bmi24m"}}},
+                  {"and": [{"ne": [{"item": "p4_bmi24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_bmi24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p4_date24m"}},
+                  {"not": {"anyAnswered": [{"item": "p4_ht24m"}, {"item": "p4_wt24m"}, {"item": "p4_hc24m"}, {"item": "p4_bmi24m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht48m"}},
+                  {"answered": {"number": {"item": "p4_ht48m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht48m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt48m"}},
+                  {"answered": {"number": {"item": "p4_wt48m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt48m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_bmi48m"}},
+                  {"answered": {"number": {"item": "p4_bmi48m"}}},
+                  {"and": [{"ne": [{"item": "p4_bmi48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_bmi48m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p4_date48m"}},
+                  {"not": {"anyAnswered": [{"item": "p4_ht48m"}, {"item": "p4_wt48m"}, {"item": "p4_bmi48m"}]}}
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "choices": [
+    {"members": ["p1_birthRemarksr1", "p1_birthRemarksr2", "p1_birthRemarksr3"], "relation": "exclusive"},
+    {
+      "members": ["p1_breastFeeding1wOk", "p1_breastFeeding1wOkConcerns", "p1_breastFeeding1wNo", "p1_breastFeeding1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_vitaminD1wOk", "p1_vitaminD1wOkConcerns", "p1_vitaminD1wNo", "p1_vitaminD1wNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_formulaFeeding1wOk", "p1_formulaFeeding1wOkConcerns", "p1_formulaFeeding1wNo", "p1_formulaFeeding1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_stoolUrine1wOk", "p1_stoolUrine1wOkConcerns", "p1_stoolUrine1wNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": [
+        "p1_supplementationWater1wOk",
+        "p1_supplementationWater1wOkConcerns",
+        "p1_supplementationWater1wNo",
+        "p1_supplementationWater1wNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p1_supplementationOtherFluids1wOk",
+        "p1_supplementationOtherFluids1wOkConcerns",
+        "p1_supplementationOtherFluids1wNo",
+        "p1_supplementationOtherFluids1wNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_breastFeeding2wOk", "p1_breastFeeding2wOkConcerns", "p1_breastFeeding2wNo", "p1_breastFeeding2wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_vitaminD2wOk", "p1_vitaminD2wOkConcerns", "p1_vitaminD2wNo", "p1_vitaminD2wNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_formulaFeeding2wOk", "p1_formulaFeeding2wOkConcerns", "p1_formulaFeeding2wNo", "p1_formulaFeeding2wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_stoolUrine2wOk", "p1_stoolUrine2wOkConcerns", "p1_stoolUrine2wNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": [
+        "p1_supplementationWater2wOk",
+        "p1_supplementationWater2wOkConcerns",
+        "p1_supplementationWater2wNo",
+        "p1_supplementationWater2wNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p1_supplementationOtherFluids2wOk",
+        "p1_supplementationOtherFluids2wOkConcerns",
+        "p1_supplementationOtherFluids2wNo",
+        "p1_supplementationOtherFluids2wNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_breastFeeding1mOk", "p1_breastFeeding1mOkConcerns", "p1_breastFeeding1mNo", "p1_breastFeeding1mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_vitaminD1mOk", "p1_vitaminD1mOkConcerns", "p1_vitaminD1mNo", "p1_vitaminD1mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_formulaFeeding1mOk", "p1_formulaFeeding1mOkConcerns", "p1_formulaFeeding1mNo", "p1_formulaFeeding1mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_stoolUrine1mOk", "p1_stoolUrine1mOkConcerns", "p1_stoolUrine1mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": [
+        "p1_supplementationSolids1mOk",
+        "p1_supplementationSolids1mOkConcerns",
+        "p1_supplementationSolids1mNo",
+        "p1_supplementationSolids1mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p1_supplementationWater1mOk",
+        "p1_supplementationWater1mOkConcerns",
+        "p1_supplementationWater1mNo",
+        "p1_supplementationWater1mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p1_supplementationOtherFluids1mOk",
+        "p1_supplementationOtherFluids1mOkConcerns",
+        "p1_supplementationOtherFluids1mNo",
+        "p1_supplementationOtherFluids1mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_carSeatOk", "p1_carSeatOkConcerns", "p1_carSeatNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_smokeSafetyOk", "p1_smokeSafetyOkConcerns", "p1_smokeSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_firearmSafetyOk", "p1_firearmSafetyOkConcerns", "p1_firearmSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_hotWaterOk", "p1_hotWaterOkConcerns", "p1_hotWaterNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_safeToysOk", "p1_safeToysOkConcerns", "p1_safeToysNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_pacifierOk", "p1_pacifierOkConcerns", "p1_pacifierNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_sleepPosOk", "p1_sleepPosOkConcerns", "p1_sleepPosNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_fallsOk", "p1_fallsOkConcerns", "p1_fallsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_cryingOk", "p1_cryingOkConcerns", "p1_cryingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_healthySleepOk", "p1_healthySleepOkConcerns", "p1_healthySleepNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_nightWakingOk", "p1_nightWakingOkConcerns", "p1_nightWakingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_soothabilityOk", "p1_soothabilityOkConcerns", "p1_soothabilityNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_bondingOk", "p1_bondingOkConcerns", "p1_bondingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_famConflictOk", "p1_famConflictOkConcerns", "p1_famConflictNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_siblingsOk", "p1_siblingsOkConcerns", "p1_siblingsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_pFatigueOk", "p1_pFatigueOkConcerns", "p1_pFatigueNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_homeVisitOk", "p1_homeVisitOkConcerns", "p1_homeVisitNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_makingEndsMeetInquiryOk", "p1_makingEndsMeetInquiryOkConcerns", "p1_makingEndsMeetInquiryNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_2ndSmokeOk", "p1_2ndSmokeOkConcerns", "p1_2ndSmokeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_sunExposureOk", "p1_sunExposureOkConcerns", "p1_sunExposureNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_noCoughMedOk", "p1_noCoughMedOkConcerns", "p1_noCoughMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_altMedOk", "p1_altMedOkConcerns", "p1_altMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_tmpControlOk", "p1_tmpControlOkConcerns", "p1_tmpControlNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_feverOk", "p1_feverOkConcerns", "p1_feverNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_tummyTimeOk", "p1_tummyTimeOkConcerns", "p1_tummyTimeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_sucks1wOk", "p1_sucks1wOkConcerns", "p1_sucks1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_sucks2wOk", "p1_sucks2wOkConcerns", "p1_sucks2wNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_noParentsConcerns2wOk", "p1_noParentsConcerns2wOkConcerns", "p1_noParentsConcerns2wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_focusGaze1mOk", "p1_focusGaze1mOkConcerns", "p1_focusGaze1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_startles1mOk", "p1_startles1mOkConcerns", "p1_startles1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_calms1mOk", "p1_calms1mOkConcerns", "p1_calms1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_sucks1mOk", "p1_sucks1mOkConcerns", "p1_sucks1mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_noParentsConcerns1mOk", "p1_noParentsConcerns1mOkConcerns", "p1_noParentsConcerns1mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p1_fontanelles1wOk", "p1_fontanelles1wOkConcerns", "p1_fontanelles1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_skin1wOk", "p1_skin1wOkConcerns", "p1_skin1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_eyes1wOk", "p1_eyes1wOkConcerns", "p1_eyes1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_ears1wOk", "p1_ears1wOkConcerns", "p1_ears1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_tongueMobility1wOk", "p1_tongueMobility1wOkConcerns", "p1_tongueMobility1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_neckTorticollis1wOk", "p1_neckTorticollis1wOkConcerns", "p1_neckTorticollis1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_heartLungs1wOk", "p1_heartLungs1wOkConcerns", "p1_heartLungs1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_femoralPulses1wOk", "p1_femoralPulses1wOkConcerns", "p1_femoralPulses1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_umbilicus1wOk", "p1_umbilicus1wOkConcerns", "p1_umbilicus1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_hips1wOk", "p1_hips1wOkConcerns", "p1_hips1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_genitalia1wOk", "p1_genitalia1wOkConcerns", "p1_genitalia1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_maleUrinary1wOk", "p1_maleUrinary1wOkConcerns", "p1_maleUrinary1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_patencyOfAnus1wOk", "p1_patencyOfAnus1wOkConcerns", "p1_patencyOfAnus1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_muscleTone1wOk", "p1_muscleTone1wOkConcerns", "p1_muscleTone1wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_fontanelles2wOk", "p1_fontanelles2wOkConcerns", "p1_fontanelles2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_skin2wOk", "p1_skin2wOkConcerns", "p1_skin2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_eyes2wOk", "p1_eyes2wOkConcerns", "p1_eyes2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_ears2wOk", "p1_ears2wOkConcerns", "p1_ears2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_tongueMobility2wOk", "p1_tongueMobility2wOkConcerns", "p1_tongueMobility2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_neckTorticollis2wOk", "p1_neckTorticollis2wOkConcerns", "p1_neckTorticollis2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_heartLungs2wOk", "p1_heartLungs2wOkConcerns", "p1_heartLungs2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_femoralPulses2wOk", "p1_femoralPulses2wOkConcerns", "p1_femoralPulses2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_umbilicus2wOk", "p1_umbilicus2wOkConcerns", "p1_umbilicus2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_hips2wOk", "p1_hips2wOkConcerns", "p1_hips2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_genitalia2wOk", "p1_genitalia2wOkConcerns", "p1_genitalia2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_maleUrinary2wOk", "p1_maleUrinary2wOkConcerns", "p1_maleUrinary2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_muscleTone2wOk", "p1_muscleTone2wOkConcerns", "p1_muscleTone2wNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_fontanelles1mOk", "p1_fontanelles1mOkConcerns", "p1_fontanelles1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_skin1mOk", "p1_skin1mOkConcerns", "p1_skin1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_eyes1mOk", "p1_eyes1mOkConcerns", "p1_eyes1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_corneal1mOk", "p1_corneal1mOkConcerns", "p1_corneal1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_ears1mOk", "p1_ears1mOkConcerns", "p1_ears1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_tongueMobility1mOk", "p1_tongueMobility1mOkConcerns", "p1_tongueMobility1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_heartAbdomen1mOk", "p1_heartAbdomen1mOkConcerns", "p1_heartAbdomen1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_neckTorticollis1mOk", "p1_neckTorticollis1mOkConcerns", "p1_neckTorticollis1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_hips1mOk", "p1_hips1mOkConcerns", "p1_hips1mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p1_muscleTone1mOk", "p1_muscleTone1mOkConcerns", "p1_muscleTone1mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p1_newbornScreening1wOk", "p1_newbornScreening1wOkConcerns", "p1_newbornScreening1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_hemoglobinopathyScreen1wOk", "p1_hemoglobinopathyScreen1wOkConcerns", "p1_hemoglobinopathyScreen1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_newbornHearingScreen1wOk", "p1_newbornHearingScreen1wOkConcerns", "p1_newbornHearingScreen1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_hepatitisVaccine1wOk", "p1_hepatitisVaccine1wOkConcerns", "p1_hepatitisVaccine1wNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p1_hepatitisVaccine1mOk", "p1_hepatitisVaccine1mOkConcerns", "p1_hepatitisVaccine1mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p2_breastFeeding2mOk", "p2_breastFeeding2mOkConcerns", "p2_breastFeeding2mNo", "p2_breastFeeding2mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_vitaminD2mOk", "p2_vitaminD2mOkConcerns", "p2_vitaminD2mNo", "p2_vitaminD2mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_formulaFeeding2mOk", "p2_formulaFeeding2mOkConcerns", "p2_formulaFeeding2mNo", "p2_formulaFeeding2mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationSolids2mOk",
+        "p2_supplementationSolids2mOkConcerns",
+        "p2_supplementationSolids2mNo",
+        "p2_supplementationSolids2mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationWater2mOk",
+        "p2_supplementationWater2mOkConcerns",
+        "p2_supplementationWater2mNo",
+        "p2_supplementationWater2mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationOtherFluids2mOk",
+        "p2_supplementationOtherFluids2mOkConcerns",
+        "p2_supplementationOtherFluids2mNo",
+        "p2_supplementationOtherFluids2mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p2_breastFeeding4mOk", "p2_breastFeeding4mOkConcerns", "p2_breastFeeding4mNo", "p2_breastFeeding4mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_vitaminD4mOk", "p2_vitaminD4mOkConcerns", "p2_vitaminD4mNo", "p2_vitaminD4mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_formulaFeeding4mOk", "p2_formulaFeeding4mOkConcerns", "p2_formulaFeeding4mNo", "p2_formulaFeeding4mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_futureIntroductionSolids4mOk",
+        "p2_futureIntroductionSolids4mOkConcerns",
+        "p2_futureIntroductionSolids4mNo",
+        "p2_futureIntroductionSolids4mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationSolids4mOk",
+        "p2_supplementationSolids4mOkConcerns",
+        "p2_supplementationSolids4mNo",
+        "p2_supplementationSolids4mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationWater4mOk",
+        "p2_supplementationWater4mOkConcerns",
+        "p2_supplementationWater4mNo",
+        "p2_supplementationWater4mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": [
+        "p2_supplementationOtherFluids4mOk",
+        "p2_supplementationOtherFluids4mOkConcerns",
+        "p2_supplementationOtherFluids4mNo",
+        "p2_supplementationOtherFluids4mNotDiscussed"
+      ],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p2_breastFeeding6mOk", "p2_breastFeeding6mOkConcerns", "p2_breastFeeding6mNo", "p2_breastFeeding6mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_vitaminD6mOk", "p2_vitaminD6mOkConcerns", "p2_vitaminD6mNo", "p2_vitaminD6mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_formulaFeeding6mOk", "p2_formulaFeeding6mOkConcerns", "p2_formulaFeeding6mNo", "p2_formulaFeeding6mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_iron6mOk", "p2_iron6mOkConcerns", "p2_iron6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_vegFruit6mOk", "p2_vegFruit6mOkConcerns", "p2_vegFruit6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_honey6mOk", "p2_honey6mOkConcerns", "p2_honey6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_choking6mOk", "p2_choking6mOkConcerns", "p2_choking6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_liquids6mOk", "p2_liquids6mOkConcerns", "p2_liquids6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_bottle6mOk", "p2_bottle6mOkConcerns", "p2_bottle6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_poisonsOk", "p2_poisonsOkConcerns", "p2_poisonsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_carSeatOk", "p2_carSeatOkConcerns", "p2_carSeatNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_smokeSafetyOk", "p2_smokeSafetyOkConcerns", "p2_smokeSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_firearmSafetyOk", "p2_firearmSafetyOkConcerns", "p2_firearmSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hotWaterOk", "p2_hotWaterOkConcerns", "p2_hotWaterNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_safeToysOk", "p2_safeToysOkConcerns", "p2_safeToysNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_pacifierOk", "p2_pacifierOkConcerns", "p2_pacifierNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_electricOk", "p2_electricOkConcerns", "p2_electricNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_sleepPosOk", "p2_sleepPosOkConcerns", "p2_sleepPosNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_fallsOk", "p2_fallsOkConcerns", "p2_fallsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_cryingOk", "p2_cryingOkConcerns", "p2_cryingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_healthySleepOk", "p2_healthySleepOkConcerns", "p2_healthySleepNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_nightWakingOk", "p2_nightWakingOkConcerns", "p2_nightWakingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_soothabilityOk", "p2_soothabilityOkConcerns", "p2_soothabilityNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_bondingOk", "p2_bondingOkConcerns", "p2_bondingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_famConflictOk", "p2_famConflictOkConcerns", "p2_famConflictNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_siblingsOk", "p2_siblingsOkConcerns", "p2_siblingsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_childCareOk", "p2_childCareOkConcerns", "p2_childCareNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_readingOk", "p2_readingOkConcerns", "p2_readingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_pFatigueOk", "p2_pFatigueOkConcerns", "p2_pFatigueNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_homeVisitOk", "p2_homeVisitOkConcerns", "p2_homeVisitNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_makingEndsMeetInquiryOk", "p2_makingEndsMeetInquiryOkConcerns", "p2_makingEndsMeetInquiryNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_activeOk", "p2_activeOkConcerns", "p2_activeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_2ndSmokeOk", "p2_2ndSmokeOkConcerns", "p2_2ndSmokeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_pesticidesOk", "p2_pesticidesOkConcerns", "p2_pesticidesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_sunExposureOk", "p2_sunExposureOkConcerns", "p2_sunExposureNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_altMedOk", "p2_altMedOkConcerns", "p2_altMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_noCoughMedOk", "p2_noCoughMedOkConcerns", "p2_noCoughMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_tmpControlOk", "p2_tmpControlOkConcerns", "p2_tmpControlNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_feverOk", "p2_feverOkConcerns", "p2_feverNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_teethingOk", "p2_teethingOkConcerns", "p2_teethingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_tummyTimeOk", "p2_tummyTimeOkConcerns", "p2_tummyTimeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_eyesOk", "p2_eyesOkConcerns", "p2_eyesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_coosOk", "p2_coosOkConcerns", "p2_coosNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_headUpTummyOk", "p2_headUpTummyOkConcerns", "p2_headUpTummyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_cuddledOk", "p2_cuddledOkConcerns", "p2_cuddledNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_2sucksOk", "p2_2sucksOkConcerns", "p2_2sucksNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_smilesOk", "p2_smilesOkConcerns", "p2_smilesNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_noParentsConcerns2mOk", "p2_noParentsConcerns2mOkConcerns", "p2_noParentsConcerns2mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_movingObjOk", "p2_movingObjOkConcerns", "p2_movingObjNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_respondsOk", "p2_respondsOkConcerns", "p2_respondsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_headSteadyOk", "p2_headSteadyOkConcerns", "p2_headSteadyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_holdsObjOk", "p2_holdsObjOkConcerns", "p2_holdsObjNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_laughsOk", "p2_laughsOkConcerns", "p2_laughsNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_noParentsConcerns4mOk", "p2_noParentsConcerns4mOkConcerns", "p2_noParentsConcerns4mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_turnsHeadOk", "p2_turnsHeadOkConcerns", "p2_turnsHeadNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_makesSoundOk", "p2_makesSoundOkConcerns", "p2_makesSoundNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_vocalizesOk", "p2_vocalizesOkConcerns", "p2_vocalizesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_rollsOk", "p2_rollsOkConcerns", "p2_rollsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_sitsOk", "p2_sitsOkConcerns", "p2_sitsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_reachesGraspsOk", "p2_reachesGraspsOkConcerns", "p2_reachesGraspsNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_noParentsConcerns6mOk", "p2_noParentsConcerns6mOkConcerns", "p2_noParentsConcerns6mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p2_fontanelles2mOk", "p2_fontanelles2mOkConcerns", "p2_fontanelles2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_eyes2mOk", "p2_eyes2mOkConcerns", "p2_eyes2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_corneal2mOk", "p2_corneal2mOkConcerns", "p2_corneal2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hearing2mOk", "p2_hearing2mOkConcerns", "p2_hearing2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_heart2mOk", "p2_heart2mOkConcerns", "p2_heart2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_neckTorticollis2mOk", "p2_neckTorticollis2mOkConcerns", "p2_neckTorticollis2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_muscleTone2mOk", "p2_muscleTone2mOkConcerns", "p2_muscleTone2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hips2mOk", "p2_hips2mOkConcerns", "p2_hips2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_skin2mOk", "p2_skin2mOkConcerns", "p2_skin2mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_fontanelles4mOk", "p2_fontanelles4mOkConcerns", "p2_fontanelles4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_eyes4mOk", "p2_eyes4mOkConcerns", "p2_eyes4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_corneal4mOk", "p2_corneal4mOkConcerns", "p2_corneal4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hearing4mOk", "p2_hearing4mOkConcerns", "p2_hearing4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_neckTorticollis4mOk", "p2_neckTorticollis4mOkConcerns", "p2_neckTorticollis4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hips4mOk", "p2_hips4mOkConcerns", "p2_hips4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_muscleTone4mOk", "p2_muscleTone4mOkConcerns", "p2_muscleTone4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_bruising4mOk", "p2_bruising4mOkConcerns", "p2_bruising4mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_fontanelles6mOk", "p2_fontanelles6mOkConcerns", "p2_fontanelles6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_eyes6mOk", "p2_eyes6mOkConcerns", "p2_eyes6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_corneal6mOk", "p2_corneal6mOkConcerns", "p2_corneal6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hearing6mOk", "p2_hearing6mOkConcerns", "p2_hearing6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hips6mOk", "p2_hips6mOkConcerns", "p2_hips6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_muscleTone6mOk", "p2_muscleTone6mOkConcerns", "p2_muscleTone6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_bruising6mOk", "p2_bruising6mOkConcerns", "p2_bruising6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_teeth6mOk", "p2_teeth6mOkConcerns", "p2_teeth6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_hemoglobin6mOk", "p2_hemoglobin6mOkConcerns", "p2_hemoglobin6mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p2_tb6mOk", "p2_tb6mOkConcerns", "p2_tb6mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p2_hepatitisVaccine6mOk", "p2_hepatitisVaccine6mOkConcerns", "p2_hepatitisVaccine6mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p3_breastFeeding9mOk", "p3_breastFeeding9mOkConcerns", "p3_breastFeeding9mNo", "p3_breastFeeding9mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p3_formulaFeeding9mOk", "p3_formulaFeeding9mOkConcerns", "p3_formulaFeeding9mNo", "p3_formulaFeeding9mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_ironFruitVeg9mOk", "p3_ironFruitVeg9mOkConcerns", "p3_ironFruitVeg9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_introCowMilk9mOk", "p3_introCowMilk9mOkConcerns", "p3_introCowMilk9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_cup9mOk", "p3_cup9mOkConcerns", "p3_cup9mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_eatsVarietyOfTextures9mOk", "p3_eatsVarietyOfTextures9mOkConcerns", "p3_eatsVarietyOfTextures9mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_honey9mOk", "p3_honey9mOkConcerns", "p3_honey9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_liquids9mOk", "p3_liquids9mOkConcerns", "p3_liquids9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_bottle9mOk", "p3_bottle9mOkConcerns", "p3_bottle9mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_independentSelfFeed9mOk", "p3_independentSelfFeed9mOkConcerns", "p3_independentSelfFeed9mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_choking9mOk", "p3_choking9mOkConcerns", "p3_choking9mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_breastFeeding12mOk", "p3_breastFeeding12mOkConcerns", "p3_breastFeeding12mNo", "p3_breastFeeding12mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_homoMilk12mOk", "p3_homoMilk12mOkConcerns", "p3_homoMilk12mNo", "p3_homoMilk12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_appetite12mOk", "p3_appetite12mOkConcerns", "p3_appetite12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_liquids12mOk", "p3_liquids12mOkConcerns", "p3_liquids12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_cup12mOk", "p3_cup12mOkConcerns", "p3_cup12mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_inquireVegetarian12mOk", "p3_inquireVegetarian12mOkConcerns", "p3_inquireVegetarian12mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p3_eatsVarietyOfTextures12mOk", "p3_eatsVarietyOfTextures12mOkConcerns", "p3_eatsVarietyOfTextures12mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p3_independentSelfFeed12mOk", "p3_independentSelfFeed12mOkConcerns", "p3_independentSelfFeed12mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_choking12mOk", "p3_choking12mOkConcerns", "p3_choking12mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_breastFeeding15mOk", "p3_breastFeeding15mOkConcerns", "p3_breastFeeding15mNo", "p3_breastFeeding15mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_homoMilk15mOk", "p3_homoMilk15mOkConcerns", "p3_homoMilk15mNo", "p3_homoMilk15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_liquids15mOk", "p3_liquids15mOkConcerns", "p3_liquids15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_cup15mOk", "p3_cup15mOkConcerns", "p3_cup15mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_inquireVegetarian15mOk", "p3_inquireVegetarian15mOkConcerns", "p3_inquireVegetarian15mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p3_independentSelfFeed15mOk", "p3_independentSelfFeed15mOkConcerns", "p3_independentSelfFeed15mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_choking15mOk", "p3_choking15mOkConcerns", "p3_choking15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_poisonsOk", "p3_poisonsOkConcerns", "p3_poisonsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_carSeatOk", "p3_carSeatOkConcerns", "p3_carSeatNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_smokeSafetyOk", "p3_smokeSafetyOkConcerns", "p3_smokeSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_firearmSafetyOk", "p3_firearmSafetyOkConcerns", "p3_firearmSafetyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hotWaterOk", "p3_hotWaterOkConcerns", "p3_hotWaterNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_safeToysOk", "p3_safeToysOkConcerns", "p3_safeToysNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_pacifierOk", "p3_pacifierOkConcerns", "p3_pacifierNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_electricOk", "p3_electricOkConcerns", "p3_electricNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_fallsOk", "p3_fallsOkConcerns", "p3_fallsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_cryingOk", "p3_cryingOkConcerns", "p3_cryingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_healthySleepOk", "p3_healthySleepOkConcerns", "p3_healthySleepNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_nightWakingOk", "p3_nightWakingOkConcerns", "p3_nightWakingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_soothabilityOk", "p3_soothabilityOkConcerns", "p3_soothabilityNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_parentingOk", "p3_parentingOkConcerns", "p3_parentingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_famConflictOk", "p3_famConflictOkConcerns", "p3_famConflictNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_siblingsOk", "p3_siblingsOkConcerns", "p3_siblingsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_childCareOk", "p3_childCareOkConcerns", "p3_childCareNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_pFatigueOk", "p3_pFatigueOkConcerns", "p3_pFatigueNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_readingOk", "p3_readingOkConcerns", "p3_readingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_homeVisitOk", "p3_homeVisitOkConcerns", "p3_homeVisitNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_makingEndsMeetInquiryOk", "p3_makingEndsMeetInquiryOkConcerns", "p3_makingEndsMeetInquiryNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_activeOk", "p3_activeOkConcerns", "p3_activeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_2ndSmokeOk", "p3_2ndSmokeOkConcerns", "p3_2ndSmokeNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_pesticidesOk", "p3_pesticidesOkConcerns", "p3_pesticidesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_feverOk", "p3_feverOkConcerns", "p3_feverNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_footwearOk", "p3_footwearOkConcerns", "p3_footwearNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_sunExposureOk", "p3_sunExposureOkConcerns", "p3_sunExposureNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_altMedOk", "p3_altMedOkConcerns", "p3_altMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_noCoughMedOk", "p3_noCoughMedOkConcerns", "p3_noCoughMedNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_teethingOk", "p3_teethingOkConcerns", "p3_teethingNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hiddenToyOk", "p3_hiddenToyOkConcerns", "p3_hiddenToyNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_soundsOk", "p3_soundsOkConcerns", "p3_soundsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_responds2peopleOk", "p3_responds2peopleOkConcerns", "p3_responds2peopleNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_makeSoundsOk", "p3_makeSoundsOkConcerns", "p3_makeSoundsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_sitsOk", "p3_sitsOkConcerns", "p3_sitsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_standsOk", "p3_standsOkConcerns", "p3_standsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_thumbOk", "p3_thumbOkConcerns", "p3_thumbNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_playGamesOk", "p3_playGamesOkConcerns", "p3_playGamesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_attention9mOk", "p3_attention9mOkConcerns", "p3_attention9mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_noParentsConcerns9mOk", "p3_noParentsConcerns9mOkConcerns", "p3_noParentsConcerns9mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_responds2nameOk", "p3_responds2nameOkConcerns", "p3_responds2nameNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_simpleRequestsOk", "p3_simpleRequestsOkConcerns", "p3_simpleRequestsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_consonantOk", "p3_consonantOkConcerns", "p3_consonantNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_says3wordsOk", "p3_says3wordsOkConcerns", "p3_says3wordsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_shufflesOk", "p3_shufflesOkConcerns", "p3_shufflesNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_pull2standOk", "p3_pull2standOkConcerns", "p3_pull2standNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hasPincerGraspOk", "p3_hasPincerGraspOkConcerns", "p3_hasPincerGraspNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_showDistressOk", "p3_showDistressOkConcerns", "p3_showDistressNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_followGazeOk", "p3_followGazeOkConcerns", "p3_followGazeNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_noParentsConcerns12mOk", "p3_noParentsConcerns12mOkConcerns", "p3_noParentsConcerns12mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_says5wordsOk", "p3_says5wordsOkConcerns", "p3_says5wordsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_walksSidewaysOk", "p3_walksSidewaysOkConcerns", "p3_walksSidewaysNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_showsFearStrangersOk", "p3_showsFearStrangersOkConcerns", "p3_showsFearStrangersNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_crawlsStairsOk", "p3_crawlsStairsOkConcerns", "p3_crawlsStairsNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_squatsOk", "p3_squatsOkConcerns", "p3_squatsNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p3_noParentsConcerns15mOk", "p3_noParentsConcerns15mOkConcerns", "p3_noParentsConcerns15mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p3_fontanelles9mOk", "p3_fontanelles9mOkConcerns", "p3_fontanelles9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_eyes9mOk", "p3_eyes9mOkConcerns", "p3_eyes9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_corneal9mOk", "p3_corneal9mOkConcerns", "p3_corneal9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hearing9mOk", "p3_hearing9mOkConcerns", "p3_hearing9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hips9mOk", "p3_hips9mOkConcerns", "p3_hips9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_teeth9mOk", "p3_teeth9mOkConcerns", "p3_teeth9mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_fontanelles12mOk", "p3_fontanelles12mOkConcerns", "p3_fontanelles12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_eyes12mOk", "p3_eyes12mOkConcerns", "p3_eyes12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_corneal12mOk", "p3_corneal12mOkConcerns", "p3_corneal12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hearing12mOk", "p3_hearing12mOkConcerns", "p3_hearing12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_tonsilSize12mOk", "p3_tonsilSize12mOkConcerns", "p3_tonsilSize12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hips12mOk", "p3_hips12mOkConcerns", "p3_hips12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_teeth12mOk", "p3_teeth12mOkConcerns", "p3_teeth12mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_fontanelles15mOk", "p3_fontanelles15mOkConcerns", "p3_fontanelles15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_eyes15mOk", "p3_eyes15mOkConcerns", "p3_eyes15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_corneal15mOk", "p3_corneal15mOkConcerns", "p3_corneal15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hearing15mOk", "p3_hearing15mOkConcerns", "p3_hearing15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_tonsilSize15mOk", "p3_tonsilSize15mOkConcerns", "p3_tonsilSize15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hips15mOk", "p3_hips15mOkConcerns", "p3_hips15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_teeth15mOk", "p3_teeth15mOkConcerns", "p3_teeth15mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_hemoglobinOk", "p3_hemoglobinOkConcerns", "p3_hemoglobinNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_BloodLeadOk", "p3_BloodLeadOkConcerns", "p3_BloodLeadNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p3_HbvAntibodiesOk", "p3_HbvAntibodiesOkConcerns", "p3_HbvAntibodiesNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_breastFeeding18mOk", "p4_breastFeeding18mOkConcerns", "p4_breastFeeding18mNo", "p4_breastFeeding18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_homoMilk18mOk", "p4_homoMilk18mOkConcerns", "p4_homoMilk18mNo", "p4_homoMilk18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_liquids18mOk", "p4_liquids18mOkConcerns", "p4_liquids18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_noBottle18mOk", "p4_noBottle18mOkConcerns", "p4_noBottle18mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_inquireVegetarian18mOk", "p4_inquireVegetarian18mOkConcerns", "p4_inquireVegetarian18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p4_independentSelfFeed18mOk", "p4_independentSelfFeed18mOkConcerns", "p4_independentSelfFeed18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p4_breastFeeding24mOk", "p4_breastFeeding24mOkConcerns", "p4_breastFeeding24mNo", "p4_breastFeeding24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_liquids24mOk", "p4_liquids24mOkConcerns", "p4_liquids24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_inquireVegetarian24mOk", "p4_inquireVegetarian24mOkConcerns", "p4_inquireVegetarian24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_lowerfatdiet24mOk", "p4_lowerfatdiet24mOkConcerns", "p4_lowerfatdiet24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_homo2percent24mOk", "p4_homo2percent24mOkConcerns", "p4_homo2percent24mNo", "p4_homo2percent24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_foodguide24mOk", "p4_foodguide24mOkConcerns", "p4_foodguide24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_liquids48mOk", "p4_liquids48mOkConcerns", "p4_liquids48mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_inquireVegetarian48mOk", "p4_inquireVegetarian48mOkConcerns", "p4_inquireVegetarian48mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p4_homo2percent48mOk", "p4_homo2percent48mOkConcerns", "p4_homo2percent48mNo", "p4_homo2percent48mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_foodguide48mOk", "p4_foodguide48mOkConcerns", "p4_foodguide48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_poisons18mOk", "p4_poisons18mOkConcerns", "p4_poisons18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_carSeat18mOk", "p4_carSeat18mOkConcerns", "p4_carSeat18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_bathSafety18mOk", "p4_bathSafety18mOkConcerns", "p4_bathSafety18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_safeToys18mOk", "p4_safeToys18mOkConcerns", "p4_safeToys18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_falls18mOk", "p4_falls18mOkConcerns", "p4_falls18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_weanPacifier18mOk", "p4_weanPacifier18mOkConcerns", "p4_weanPacifier18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_parentChild18mOk", "p4_parentChild18mOkConcerns", "p4_parentChild18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_discipline18mOk", "p4_discipline18mOkConcerns", "p4_discipline18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_healthySleep18mOk", "p4_healthySleep18mOkConcerns", "p4_healthySleep18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_highRisk18mOk", "p4_highRisk18mOkConcerns", "p4_highRisk18mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_encourageReading18mOk", "p4_encourageReading18mOkConcerns", "p4_encourageReading18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_pFatigue18mOk", "p4_pFatigue18mOkConcerns", "p4_pFatigue18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_socializing18mOk", "p4_socializing18mOkConcerns", "p4_socializing18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_activeLiving18mOk", "p4_activeLiving18mOkConcerns", "p4_activeLiving18mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_makingEndsMeetInquiry18mOk", "p4_makingEndsMeetInquiry18mOkConcerns", "p4_makingEndsMeetInquiry18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_2ndSmoke18mOk", "p4_2ndSmoke18mOkConcerns", "p4_2ndSmoke18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_pesticides18mOk", "p4_pesticides18mOkConcerns", "p4_pesticides18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_sunExposure18mOk", "p4_sunExposure18mOkConcerns", "p4_sunExposure18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_dentalCareOk18mOk", "p4_dentalCareOk18mOkConcerns", "p4_dentalCareOk18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_toiletLearning18mOk", "p4_toiletLearning18mOkConcerns", "p4_toiletLearning18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_bikeHelmets24mOk", "p4_bikeHelmets24mOkConcerns", "p4_bikeHelmets24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_firearmSafety24mOk", "p4_firearmSafety24mOkConcerns", "p4_firearmSafety24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_injuryMatches24mOk", "p4_injuryMatches24mOkConcerns", "p4_injuryMatches24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_poisons24mOk", "p4_poisons24mOkConcerns", "p4_poisons24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_smokeSafety24mOk", "p4_smokeSafety24mOkConcerns", "p4_smokeSafety24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_waterSafety24mOk", "p4_waterSafety24mOkConcerns", "p4_waterSafety24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_falls24mOk", "p4_falls24mOkConcerns", "p4_falls24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_carSeat24mOk", "p4_carSeat24mOkConcerns", "p4_carSeat24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_noPacifiers24mOk", "p4_noPacifiers24mOkConcerns", "p4_noPacifiers24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_highRisk24mOk", "p4_highRisk24mOkConcerns", "p4_highRisk24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_discipline24mOk", "p4_discipline24mOkConcerns", "p4_discipline24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_parentChild24mOk", "p4_parentChild24mOkConcerns", "p4_parentChild24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_pFatigue24mOk", "p4_pFatigue24mOkConcerns", "p4_pFatigue24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_famConflict24mOk", "p4_famConflict24mOkConcerns", "p4_famConflict24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_siblings24mOk", "p4_siblings24mOkConcerns", "p4_siblings24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_healthySleep24mOk", "p4_healthySleep24mOkConcerns", "p4_healthySleep24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_schoolReadiness24mOk", "p4_schoolReadiness24mOkConcerns", "p4_schoolReadiness24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {
+      "members": ["p4_encourageReading24mOk", "p4_encourageReading24mOkConcerns", "p4_encourageReading24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_activeLiving24mOk", "p4_activeLiving24mOkConcerns", "p4_activeLiving24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_socializing24mOk", "p4_socializing24mOkConcerns", "p4_socializing24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_makingEndsMeetInquiry24mOk", "p4_makingEndsMeetInquiry24mOkConcerns", "p4_makingEndsMeetInquiry24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_2ndSmoke24mOk", "p4_2ndSmoke24mOkConcerns", "p4_2ndSmoke24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_sunExposure24mOk", "p4_sunExposure24mOkConcerns", "p4_sunExposure24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_noCoughMed24mOk", "p4_noCoughMed24mOkConcerns", "p4_noCoughMed24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_dentalCareOk24mOk", "p4_dentalCareOk24mOkConcerns", "p4_dentalCareOk24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_pesticides24mOk", "p4_pesticides24mOkConcerns", "p4_pesticides24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_altMed24mOk", "p4_altMed24mOkConcerns", "p4_altMed24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_toiletLearning24mOk", "p4_toiletLearning24mOkConcerns", "p4_toiletLearning24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_manageable18mOk", "p4_manageable18mOkConcerns", "p4_manageable18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_otherChildren18mOk", "p4_otherChildren18mOkConcerns", "p4_otherChildren18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_soothability18mOk", "p4_soothability18mOkConcerns", "p4_soothability18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_comfort18mOk", "p4_comfort18mOkConcerns", "p4_comfort18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_points2body18mOk", "p4_points2body18mOkConcerns", "p4_points2body18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_getAttn18mOk", "p4_getAttn18mOkConcerns", "p4_getAttn18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_recsName18mOk", "p4_recsName18mOkConcerns", "p4_recsName18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_points2want18mOk", "p4_points2want18mOkConcerns", "p4_points2want18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_looks4toy18mOk", "p4_looks4toy18mOkConcerns", "p4_looks4toy18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_initSpeech18mOk", "p4_initSpeech18mOkConcerns", "p4_initSpeech18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_says20words18mOk", "p4_says20words18mOkConcerns", "p4_says20words18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_4consonants18mOk", "p4_4consonants18mOkConcerns", "p4_4consonants18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_walksbackAlone18mOk", "p4_walksbackAlone18mOkConcerns", "p4_walksbackAlone18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_feedsSelf18mOk", "p4_feedsSelf18mOkConcerns", "p4_feedsSelf18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_removesHat18mOk", "p4_removesHat18mOkConcerns", "p4_removesHat18mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_noParentsConcerns18mOk", "p4_noParentsConcerns18mOkConcerns", "p4_noParentsConcerns18mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_2wSentence24mOk", "p4_2wSentence24mOkConcerns", "p4_2wSentence24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_one2stepdirections24mOk", "p4_one2stepdirections24mOkConcerns", "p4_one2stepdirections24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_walksbackward24mOk", "p4_walksbackward24mOkConcerns", "p4_walksbackward24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_runse24mOk", "p4_runse24mOkConcerns", "p4_runse24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_smallContainer24mOk", "p4_smallContainer24mOkConcerns", "p4_smallContainer24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_pretendsPlay24mOk", "p4_pretendsPlay24mOkConcerns", "p4_pretendsPlay24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_newSkills24mOk", "p4_newSkills24mOkConcerns", "p4_newSkills24mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_noParentsConcerns24mOk", "p4_noParentsConcerns24mOkConcerns", "p4_noParentsConcerns24mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_3directions48mOk", "p4_3directions48mOkConcerns", "p4_3directions48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_asksQuestions48mOk", "p4_asksQuestions48mOkConcerns", "p4_asksQuestions48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_upDownStairs48mOk", "p4_upDownStairs48mOkConcerns", "p4_upDownStairs48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_undoesZippers48mOk", "p4_undoesZippers48mOkConcerns", "p4_undoesZippers48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_tries2comfort48mOk", "p4_tries2comfort48mOkConcerns", "p4_tries2comfort48mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_noParentsConcerns48mOk", "p4_noParentsConcerns48mOkConcerns", "p4_noParentsConcerns48mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_2directions36mOk", "p4_2directions36mOkConcerns", "p4_2directions36mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_5ormoreWords36mOk", "p4_5ormoreWords36mOkConcerns", "p4_5ormoreWords36mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_walksUpStairs36mOk", "p4_walksUpStairs36mOkConcerns", "p4_walksUpStairs36mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_twistsLids36mOk", "p4_twistsLids36mOkConcerns", "p4_twistsLids36mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_sharesSometime36mOk", "p4_sharesSometime36mOkConcerns", "p4_sharesSometime36mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_playMakeBelieve36mOk", "p4_playMakeBelieve36mOkConcerns", "p4_playMakeBelieve36mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_turnsPages36mOk", "p4_turnsPages36mOkConcerns", "p4_turnsPages36mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_listenMusic36mOk", "p4_listenMusic36mOkConcerns", "p4_listenMusic36mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_noParentsConcerns36mOk", "p4_noParentsConcerns36mOkConcerns", "p4_noParentsConcerns36mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_countsOutloud60mOk", "p4_countsOutloud60mOkConcerns", "p4_countsOutloud60mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_speaksClearly60mOk", "p4_speaksClearly60mOkConcerns", "p4_speaksClearly60mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_throwsCatches60mOk", "p4_throwsCatches60mOkConcerns", "p4_throwsCatches60mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_hops1foot60mOk", "p4_hops1foot60mOkConcerns", "p4_hops1foot60mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_dressesUndresses60mOk", "p4_dressesUndresses60mOkConcerns", "p4_dressesUndresses60mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_obeysAdult60mOk", "p4_obeysAdult60mOkConcerns", "p4_obeysAdult60mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_retellsStory60mOk", "p4_retellsStory60mOkConcerns", "p4_retellsStory60mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_separates60mOk", "p4_separates60mOkConcerns", "p4_separates60mNotDiscussed"], "relation": "exclusive"},
+    {
+      "members": ["p4_noParentsConcerns60mOk", "p4_noParentsConcerns60mOkConcerns", "p4_noParentsConcerns60mNotDiscussed"],
+      "relation": "exclusive"
+    },
+    {"members": ["p4_fontanelles18mOk", "p4_fontanelles18mOkConcerns", "p4_fontanelles18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_eyes18mOk", "p4_eyes18mOkConcerns", "p4_eyes18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_corneal18mOk", "p4_corneal18mOkConcerns", "p4_corneal18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_hearing18mOk", "p4_hearing18mOkConcerns", "p4_hearing18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_tonsilSize18mOk", "p4_tonsilSize18mOkConcerns", "p4_tonsilSize18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_teeth18mOk", "p4_teeth18mOkConcerns", "p4_teeth18mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_bloodPressure24mOk", "p4_bloodPressure24mOkConcerns", "p4_bloodPressure24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_eyes24mOk", "p4_eyes24mOkConcerns", "p4_eyes24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_corneal24mOk", "p4_corneal24mOkConcerns", "p4_corneal24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_hearing24mOk", "p4_hearing24mOkConcerns", "p4_hearing24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_tonsilSize24mOk", "p4_tonsilSize24mOkConcerns", "p4_tonsilSize24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_teeth24mOk", "p4_teeth24mOkConcerns", "p4_teeth24mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_bloodPressure48mOk", "p4_bloodPressure48mOkConcerns", "p4_bloodPressure48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_eyes48mOk", "p4_eyes48mOkConcerns", "p4_eyes48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_corneal48mOk", "p4_corneal48mOkConcerns", "p4_corneal48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_hearing48mOk", "p4_hearing48mOkConcerns", "p4_hearing48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_tonsilSize48mOk", "p4_tonsilSize48mOkConcerns", "p4_tonsilSize48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_teeth48mOk", "p4_teeth48mOkConcerns", "p4_teeth48mNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_hemoglobinOk", "p4_hemoglobinOkConcerns", "p4_hemoglobinNotDiscussed"], "relation": "exclusive"},
+    {"members": ["p4_BloodLeadOk", "p4_BloodLeadOkConcerns", "p4_BloodLeadNotDiscussed"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "visit-1",
+      "items": ["p1_date1w", "p1_ht1w", "p1_wt1w", "p1_hc1w"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht1w"}},
+              {"answered": {"number": {"item": "p1_ht1w"}}},
+              {"and": [{"ne": [{"item": "p1_ht1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt1w"}},
+              {"answered": {"number": {"item": "p1_wt1w"}}},
+              {"and": [{"ne": [{"item": "p1_wt1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc1w"}},
+              {"answered": {"number": {"item": "p1_hc1w"}}},
+              {"and": [{"ne": [{"item": "p1_hc1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date1w"}}, {"not": {"anyAnswered": [{"item": "p1_ht1w"}, {"item": "p1_wt1w"}, {"item": "p1_hc1w"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-2",
+      "items": ["p1_date2w", "p1_ht2w", "p1_wt2w", "p1_hc2w"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht2w"}},
+              {"answered": {"number": {"item": "p1_ht2w"}}},
+              {"and": [{"ne": [{"item": "p1_ht2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt2w"}},
+              {"answered": {"number": {"item": "p1_wt2w"}}},
+              {"and": [{"ne": [{"item": "p1_wt2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc2w"}},
+              {"answered": {"number": {"item": "p1_hc2w"}}},
+              {"and": [{"ne": [{"item": "p1_hc2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date2w"}}, {"not": {"anyAnswered": [{"item": "p1_ht2w"}, {"item": "p1_wt2w"}, {"item": "p1_hc2w"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-3",
+      "items": ["p1_date1m", "p1_ht1m", "p1_wt1m", "p1_hc1m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht1m"}},
+              {"answered": {"number": {"item": "p1_ht1m"}}},
+              {"and": [{"ne": [{"item": "p1_ht1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt1m"}},
+              {"answered": {"number": {"item": "p1_wt1m"}}},
+              {"and": [{"ne": [{"item": "p1_wt1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc1m"}},
+              {"answered": {"number": {"item": "p1_hc1m"}}},
+              {"and": [{"ne": [{"item": "p1_hc1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date1m"}}, {"not": {"anyAnswered": [{"item": "p1_ht1m"}, {"item": "p1_wt1m"}, {"item": "p1_hc1m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-4",
+      "items": ["p2_date2m", "p2_ht2m", "p2_wt2m", "p2_hc2m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht2m"}},
+              {"answered": {"number": {"item": "p2_ht2m"}}},
+              {"and": [{"ne": [{"item": "p2_ht2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt2m"}},
+              {"answered": {"number": {"item": "p2_wt2m"}}},
+              {"and": [{"ne": [{"item": "p2_wt2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc2m"}},
+              {"answered": {"number": {"item": "p2_hc2m"}}},
+              {"and": [{"ne": [{"item": "p2_hc2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date2m"}}, {"not": {"anyAnswered": [{"item": "p2_ht2m"}, {"item": "p2_wt2m"}, {"item": "p2_hc2m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-5",
+      "items": ["p2_date4m", "p2_ht4m", "p2_wt4m", "p2_hc4m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht4m"}},
+              {"answered": {"number": {"item": "p2_ht4m"}}},
+              {"and": [{"ne": [{"item": "p2_ht4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt4m"}},
+              {"answered": {"number": {"item": "p2_wt4m"}}},
+              {"and": [{"ne": [{"item": "p2_wt4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc4m"}},
+              {"answered": {"number": {"item": "p2_hc4m"}}},
+              {"and": [{"ne": [{"item": "p2_hc4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date4m"}}, {"not": {"anyAnswered": [{"item": "p2_ht4m"}, {"item": "p2_wt4m"}, {"item": "p2_hc4m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-6",
+      "items": ["p2_date6m", "p2_ht6m", "p2_wt6m", "p2_hc6m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht6m"}},
+              {"answered": {"number": {"item": "p2_ht6m"}}},
+              {"and": [{"ne": [{"item": "p2_ht6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt6m"}},
+              {"answered": {"number": {"item": "p2_wt6m"}}},
+              {"and": [{"ne": [{"item": "p2_wt6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc6m"}},
+              {"answered": {"number": {"item": "p2_hc6m"}}},
+              {"and": [{"ne": [{"item": "p2_hc6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date6m"}}, {"not": {"anyAnswered": [{"item": "p2_ht6m"}, {"item": "p2_wt6m"}, {"item": "p2_hc6m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-7",
+      "items": ["p3_date9m", "p3_ht9m", "p3_wt9m", "p3_hc9m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht9m"}},
+              {"answered": {"number": {"item": "p3_ht9m"}}},
+              {"and": [{"ne": [{"item": "p3_ht9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt9m"}},
+              {"answered": {"number": {"item": "p3_wt9m"}}},
+              {"and": [{"ne": [{"item": "p3_wt9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc9m"}},
+              {"answered": {"number": {"item": "p3_hc9m"}}},
+              {"and": [{"ne": [{"item": "p3_hc9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p3_date9m"}}, {"not": {"anyAnswered": [{"item": "p3_ht9m"}, {"item": "p3_wt9m"}, {"item": "p3_hc9m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-8",
+      "items": ["p3_date12m", "p3_ht12m", "p3_wt12m", "p3_hc12m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht12m"}},
+              {"answered": {"number": {"item": "p3_ht12m"}}},
+              {"and": [{"ne": [{"item": "p3_ht12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt12m"}},
+              {"answered": {"number": {"item": "p3_wt12m"}}},
+              {"and": [{"ne": [{"item": "p3_wt12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc12m"}},
+              {"answered": {"number": {"item": "p3_hc12m"}}},
+              {"and": [{"ne": [{"item": "p3_hc12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p3_date12m"}},
+              {"not": {"anyAnswered": [{"item": "p3_ht12m"}, {"item": "p3_wt12m"}, {"item": "p3_hc12m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-9",
+      "items": ["p3_date15m", "p3_ht15m", "p3_wt15m", "p3_hc15m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht15m"}},
+              {"answered": {"number": {"item": "p3_ht15m"}}},
+              {"and": [{"ne": [{"item": "p3_ht15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt15m"}},
+              {"answered": {"number": {"item": "p3_wt15m"}}},
+              {"and": [{"ne": [{"item": "p3_wt15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc15m"}},
+              {"answered": {"number": {"item": "p3_hc15m"}}},
+              {"and": [{"ne": [{"item": "p3_hc15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p3_date15m"}},
+              {"not": {"anyAnswered": [{"item": "p3_ht15m"}, {"item": "p3_wt15m"}, {"item": "p3_hc15m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-10",
+      "items": ["p4_date18m", "p4_ht18m", "p4_wt18m", "p4_hc18m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht18m"}},
+              {"answered": {"number": {"item": "p4_ht18m"}}},
+              {"and": [{"ne": [{"item": "p4_ht18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt18m"}},
+              {"answered": {"number": {"item": "p4_wt18m"}}},
+              {"and": [{"ne": [{"item": "p4_wt18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_hc18m"}},
+              {"answered": {"number": {"item": "p4_hc18m"}}},
+              {"and": [{"ne": [{"item": "p4_hc18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p4_date18m"}},
+              {"not": {"anyAnswered": [{"item": "p4_ht18m"}, {"item": "p4_wt18m"}, {"item": "p4_hc18m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-11",
+      "items": ["p4_date24m", "p4_ht24m", "p4_wt24m", "p4_hc24m", "p4_bmi24m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht24m"}},
+              {"answered": {"number": {"item": "p4_ht24m"}}},
+              {"and": [{"ne": [{"item": "p4_ht24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt24m"}},
+              {"answered": {"number": {"item": "p4_wt24m"}}},
+              {"and": [{"ne": [{"item": "p4_wt24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_hc24m"}},
+              {"answered": {"number": {"item": "p4_hc24m"}}},
+              {"and": [{"ne": [{"item": "p4_hc24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_bmi24m"}},
+              {"answered": {"number": {"item": "p4_bmi24m"}}},
+              {"and": [{"ne": [{"item": "p4_bmi24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_bmi24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p4_date24m"}},
+              {"not": {"anyAnswered": [{"item": "p4_ht24m"}, {"item": "p4_wt24m"}, {"item": "p4_hc24m"}, {"item": "p4_bmi24m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-12",
+      "items": ["p4_date48m", "p4_ht48m", "p4_wt48m", "p4_bmi48m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht48m"}},
+              {"answered": {"number": {"item": "p4_ht48m"}}},
+              {"and": [{"ne": [{"item": "p4_ht48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht48m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt48m"}},
+              {"answered": {"number": {"item": "p4_wt48m"}}},
+              {"and": [{"ne": [{"item": "p4_wt48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt48m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_bmi48m"}},
+              {"answered": {"number": {"item": "p4_bmi48m"}}},
+              {"and": [{"ne": [{"item": "p4_bmi48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_bmi48m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p4_date48m"}},
+              {"not": {"anyAnswered": [{"item": "p4_ht48m"}, {"item": "p4_wt48m"}, {"item": "p4_bmi48m"}]}}
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "commands": {
+    "printAll": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "all", "save": "never"}]},
+    "about": {"readOnly": true, "steps": [{"do": "alert", "message": "About Rourke: www.rourkebabyrecord.ca"}]},
+    "lengthWeight": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"derived": "measured"}},
+          "message": "Measurements must be numeric and observation dates for each measurement are required",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "print",
+          "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]},
+          "report": "print",
+          "selection": "lengthWeight",
+          "save": "never"
+        },
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "lengthWeightGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "lengthWeightBoys", "save": "never"}
+      ]
+    },
+    "head": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"derived": "measured"}},
+          "message": "Measurements must be numeric and observation dates for each measurement are required",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {"do": "print", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}, "report": "print", "selection": "head", "save": "never"},
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "headGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "headBoys", "save": "never"}
+      ]
+    },
+    "ageInWeeks": {
+      "readOnly": true,
+      "steps": [{"do": "toggle", "regions": ["age-days"], "show": false}, {"do": "toggle", "regions": ["age-weeks"], "show": true}]
+    },
+    "ageInMonths": {
+      "readOnly": true,
+      "steps": [{"do": "toggle", "regions": ["age-weeks"], "show": false}, {"do": "toggle", "regions": ["age-months"], "show": true}]
+    },
+    "ageInYears": {
+      "readOnly": true,
+      "steps": [{"do": "toggle", "regions": ["age-months"], "show": false}, {"do": "toggle", "regions": ["age-years"], "show": true}]
+    },
+    "ageInDays": {
+      "readOnly": true,
+      "steps": [{"do": "toggle", "regions": ["age-years"], "show": false}, {"do": "toggle", "regions": ["age-days"], "show": true}]
+    },
+    "openNotes": {"readOnly": true, "steps": [{"do": "open", "link": "notes"}]},
+    "toggleToday": {
+      "arguments": {"date": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"if": [{"answered": {"var": "date"}}, null, {"fact": "today"}]}}]}]
+    },
+    "toCentimetres": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "not": {
+              "and": [
+                {
+                  "or": [
+                    {"eq": [{"var": "answer"}, {"concat": [{"at": [{"split": [{"var": "answer"}, "'"]}, 0]}, "'"]}]},
+                    {
+                      "eq": [
+                        {"var": "answer"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            "'",
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {"var": "answer"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            "'",
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]},
+                            "\""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "answered": {
+                        "text": {
+                          "round": [
+                            {
+                              "add": [
+                                {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "consistsOf": [
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                          ]
+                        },
+                        "0123456789."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "You must enter height in feet'inches format for conversion",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                " feet ",
+                {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]},
+                " inch(es) to ",
+                {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                          {
+                            "mul": [
+                              {"number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}},
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                },
+                "cm?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "answer"},
+              "value": {
+                "text": {
+                  "round": [
+                    {
+                      "add": [
+                        {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                        {
+                          "mul": [
+                            {"number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}},
+                            2.54
+                          ]
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "toKilograms": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "not": {
+              "and": [
+                {"answered": {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}}},
+                {"consistsOf": [{"concat": [{"var": "answer"}]}, "0123456789."]}
+              ]
+            }
+          },
+          "message": "Enter a weight in pounds, such as 7.9.",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"var": "answer"},
+                " pounds to ",
+                {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}},
+                "kg?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "answer"}, "value": {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}}}]
+        }
+      ]
+    },
+    "measurement": {
+      "arguments": {"answer": "item", "kind": "text"},
+      "steps": [
+        {"do": "invoke", "operation": "measurements", "as": "found"},
+        {
+          "do": "choose",
+          "title": "What do you want to do?",
+          "as": "wish",
+          "options": [
+            {"label": "Use a measurement of the chart", "value": "take"},
+            {"label": "Save the value of the form in the chart", "value": "keep"}
+          ]
+        },
+        {
+          "do": "choose",
+          "when": {"eq": [{"var": "wish"}, "take"]},
+          "title": "Measurements",
+          "from": {"where": [{"var": "found"}, {"eq": [{"var": "row", "field": "type"}, {"var": "kind"}]}]},
+          "label": {
+            "join": [
+              " ",
+              {"var": "row", "field": "value"},
+              {"var": "row", "field": "instruction"},
+              {"concat": ["(", {"text": {"var": "row", "field": "date"}}, ")"]}
+            ]
+          },
+          "as": "chosen"
+        },
+        {
+          "do": "assign",
+          "when": {"eq": [{"var": "wish"}, "take"]},
+          "assign": [{"item": {"var": "answer"}, "value": {"var": "chosen", "field": "value"}}]
+        },
+        {"do": "stop", "when": {"eq": [{"var": "wish"}, "take"]}},
+        {"do": "alert", "when": {"missing": {"var": "answer"}}, "message": "Enter the value in the form first.", "stop": true},
+        {
+          "do": "confirm",
+          "message": {
+            "value": {"concat": ["Save ", {"var": "kind"}, " ", {"var": "answer"}, " in the chart of this patient, with the date of today?"]}
+          }
+        },
+        {
+          "do": "invoke",
+          "operation": "newMeasurement",
+          "input": {"type": {"var": "kind"}, "value": {"var": "answer"}, "date": {"fact": "today"}}
+        }
+      ]
+    },
+    "openGrowthChart": {"readOnly": true, "steps": [{"do": "open", "link": "growthChart"}]}
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["p1_date1w"], "command": {"name": "toggleToday", "with": {"date": "p1_date1w"}}},
+    {"on": "doubleClick", "items": ["p1_date2w"], "command": {"name": "toggleToday", "with": {"date": "p1_date2w"}}},
+    {"on": "doubleClick", "items": ["p1_date1m"], "command": {"name": "toggleToday", "with": {"date": "p1_date1m"}}},
+    {"on": "doubleClick", "items": ["p2_date2m"], "command": {"name": "toggleToday", "with": {"date": "p2_date2m"}}},
+    {"on": "doubleClick", "items": ["p2_date4m"], "command": {"name": "toggleToday", "with": {"date": "p2_date4m"}}},
+    {"on": "doubleClick", "items": ["p2_date6m"], "command": {"name": "toggleToday", "with": {"date": "p2_date6m"}}},
+    {"on": "doubleClick", "items": ["p3_date9m"], "command": {"name": "toggleToday", "with": {"date": "p3_date9m"}}},
+    {"on": "doubleClick", "items": ["p3_date12m"], "command": {"name": "toggleToday", "with": {"date": "p3_date12m"}}},
+    {"on": "doubleClick", "items": ["p3_date15m"], "command": {"name": "toggleToday", "with": {"date": "p3_date15m"}}},
+    {"on": "doubleClick", "items": ["p4_date18m"], "command": {"name": "toggleToday", "with": {"date": "p4_date18m"}}},
+    {"on": "doubleClick", "items": ["p4_date24m"], "command": {"name": "toggleToday", "with": {"date": "p4_date24m"}}},
+    {"on": "doubleClick", "items": ["p4_date48m"], "command": {"name": "toggleToday", "with": {"date": "p4_date48m"}}},
+    {
+      "on": "doubleClick",
+      "items": [
+        "c_length",
+        "c_headCirc",
+        "p1_ht1w",
+        "p1_hc1w",
+        "p1_ht2w",
+        "p1_hc2w",
+        "p1_ht1m",
+        "p1_hc1m",
+        "p2_ht2m",
+        "p2_hc2m",
+        "p2_ht4m",
+        "p2_hc4m",
+        "p2_ht6m",
+        "p2_hc6m",
+        "p3_ht9m",
+        "p3_hc9m",
+        "p3_ht12m",
+        "p3_hc12m",
+        "p3_ht15m",
+        "p3_hc15m",
+        "p4_ht18m",
+        "p4_hc18m",
+        "p4_ht24m",
+        "p4_hc24m",
+        "p4_ht48m"
+      ],
+      "command": {"name": "toCentimetres", "with": {"answer": {"var": "item"}}}
+    },
+    {
+      "on": "doubleClick",
+      "items": [
+        "c_birthWeight",
+        "c_dischargeWeight",
+        "p1_wt1w",
+        "p1_wt2w",
+        "p1_wt1m",
+        "p2_wt2m",
+        "p2_wt4m",
+        "p2_wt6m",
+        "p3_wt9m",
+        "p3_wt12m",
+        "p3_wt15m",
+        "p4_wt18m",
+        "p4_wt24m",
+        "p4_wt48m"
+      ],
+      "command": {"name": "toKilograms", "with": {"answer": {"var": "item"}}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date1w"], "command": {"name": "toggleToday", "with": {"date": "p1_date1w"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date2w"], "command": {"name": "toggleToday", "with": {"date": "p1_date2w"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date1m"], "command": {"name": "toggleToday", "with": {"date": "p1_date1m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date2m"], "command": {"name": "toggleToday", "with": {"date": "p2_date2m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date4m"], "command": {"name": "toggleToday", "with": {"date": "p2_date4m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date6m"], "command": {"name": "toggleToday", "with": {"date": "p2_date6m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date9m"], "command": {"name": "toggleToday", "with": {"date": "p3_date9m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date12m"], "command": {"name": "toggleToday", "with": {"date": "p3_date12m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date15m"], "command": {"name": "toggleToday", "with": {"date": "p3_date15m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date18m"], "command": {"name": "toggleToday", "with": {"date": "p4_date18m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date24m"], "command": {"name": "toggleToday", "with": {"date": "p4_date24m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date48m"], "command": {"name": "toggleToday", "with": {"date": "p4_date48m"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": [
+        "c_length",
+        "c_headCirc",
+        "p1_ht1w",
+        "p1_hc1w",
+        "p1_ht2w",
+        "p1_hc2w",
+        "p1_ht1m",
+        "p1_hc1m",
+        "p2_ht2m",
+        "p2_hc2m",
+        "p2_ht4m",
+        "p2_hc4m",
+        "p2_ht6m",
+        "p2_hc6m",
+        "p3_ht9m",
+        "p3_hc9m",
+        "p3_ht12m",
+        "p3_hc12m",
+        "p3_ht15m",
+        "p3_hc15m",
+        "p4_ht18m",
+        "p4_hc18m",
+        "p4_ht24m",
+        "p4_hc24m",
+        "p4_ht48m"
+      ],
+      "command": {"name": "toCentimetres", "with": {"answer": {"var": "item"}}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": [
+        "c_birthWeight",
+        "c_dischargeWeight",
+        "p1_wt1w",
+        "p1_wt2w",
+        "p1_wt1m",
+        "p2_wt2m",
+        "p2_wt4m",
+        "p2_wt6m",
+        "p3_wt9m",
+        "p3_wt12m",
+        "p3_wt15m",
+        "p4_wt18m",
+        "p4_wt24m",
+        "p4_wt48m"
+      ],
+      "command": {"name": "toKilograms", "with": {"answer": {"var": "item"}}}
+    }
+  ],
+  "operations": {
+    "growthRecord": {
+      "operation": "form.earlier@1",
+      "load": "open",
+      "input": {
+        "form": "growth-0-36m",
+        "fields": [
+          "date_1",
+          "date_2",
+          "date_3",
+          "date_4",
+          "date_5",
+          "date_6",
+          "date_7",
+          "date_8",
+          "date_9",
+          "date_10",
+          "date_11",
+          "date_12",
+          "date_13",
+          "date_14",
+          "date_15",
+          "date_16",
+          "date_17",
+          "date_18",
+          "date_19",
+          "date_20",
+          "weight_1",
+          "weight_2",
+          "weight_3",
+          "weight_4",
+          "weight_5",
+          "weight_6",
+          "weight_7",
+          "weight_8",
+          "weight_9",
+          "weight_10",
+          "weight_11",
+          "weight_12",
+          "weight_13",
+          "weight_14",
+          "weight_15",
+          "weight_16",
+          "weight_17",
+          "weight_18",
+          "weight_19",
+          "weight_20",
+          "length_1",
+          "length_2",
+          "length_3",
+          "length_4",
+          "length_5",
+          "length_6",
+          "length_7",
+          "length_8",
+          "length_9",
+          "length_10",
+          "length_11",
+          "length_12",
+          "length_13",
+          "length_14",
+          "length_15",
+          "length_16",
+          "length_17",
+          "length_18",
+          "length_19",
+          "length_20",
+          "headCirc_1",
+          "headCirc_2",
+          "headCirc_3",
+          "headCirc_4",
+          "headCirc_5",
+          "headCirc_6",
+          "headCirc_7",
+          "headCirc_8",
+          "headCirc_9",
+          "headCirc_10",
+          "headCirc_11",
+          "headCirc_12",
+          "headCirc_13",
+          "headCirc_14",
+          "headCirc_15",
+          "headCirc_16",
+          "headCirc_17",
+          "headCirc_18",
+          "headCirc_19",
+          "headCirc_20"
+        ]
+      },
+      "unavailable": "The last form “Growth 0-36 months” of this patient could not be read."
+    },
+    "growthMeasurements": {
+      "operation": "measurement.history@1",
+      "load": "open",
+      "input": {"types": ["HT", "Ht", "WT", "Wt"], "limit": 1000},
+      "unavailable": "The heights and weights of the chart could not be read."
+    },
+    "measurements": {
+      "operation": "measurement.history@1",
+      "load": "demand",
+      "input": {"types": ["HT", "WT"]},
+      "unavailable": "The measurements of the chart could not be read. Type the value."
+    },
+    "newMeasurement": {
+      "operation": "measurement.append@1",
+      "load": "demand",
+      "unavailable": "The measurement was not saved in the chart. The form keeps its value."
+    }
+  },
+  "lifecycle": {
+    "confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}},
+    "autosave": {"mode": "revision", "seconds": 20}
+  },
+  "links": {
+    "notes": {"to": "asset", "with": {"path": "assets/notes.pdf"}, "asset": "assets/notes.pdf"},
+    "growthChart": {"to": "form", "with": {"name": "Growth 0-36m"}}
+  }
+}

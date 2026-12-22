@@ -1,0 +1,22 @@
+{
+  "print/boyHeadCirc36m.jpg": {
+    "from": "carlos",
+    "path": "src/main/webapp/form/graphics/boyHeadCirc36m.jpg",
+    "sha256": "665e6a34b889cad6785200993003fa659936e44ea547cf11eea4ea7c29c30349"
+  },
+  "print/boyLength36m.jpg": {
+    "from": "carlos",
+    "path": "src/main/webapp/form/graphics/boyLength36m.jpg",
+    "sha256": "3f8f351be81a78a525656967bf60691d425f6c933326297fa7c550ccd6a95b47"
+  },
+  "print/girlHeadCirc36m.jpg": {
+    "from": "carlos",
+    "path": "src/main/webapp/form/graphics/girlHeadCirc36m.jpg",
+    "sha256": "4d8c8db6bc505187e900390c8eaf11a01e23d5d549924b9692445759b5689e0d"
+  },
+  "print/girlLength36m.jpg": {
+    "from": "carlos",
+    "path": "src/main/webapp/form/graphics/girlLength36m.jpg",
+    "sha256": "bd29c2aa46cfaa636673860fd4dc4096e4354f58221556ac1f464d5227f17370"
+  }
+}

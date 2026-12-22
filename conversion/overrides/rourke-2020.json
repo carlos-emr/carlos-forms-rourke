@@ -1,0 +1,64 @@
+{
+  "stored": {
+    "c_male": {
+      "label": "Sex: male",
+      "group": "details"
+    },
+    "c_female": {
+      "label": "Sex: female",
+      "group": "details"
+    },
+    "c_lastVisited": {
+      "label": "Page of the last visit",
+      "group": "details"
+    },
+    "archived": {
+      "label": "Archived",
+      "group": "details"
+    }
+  },
+  "endings": {
+    "OkConcerns": "concerns",
+    "NotDiscussed": "not discussed",
+    "(?<=[a-z0-9])Ok": "OK",
+    "(?<=[a-z0-9])Yes": "yes",
+    "(?<=[a-z0-9])No": "no",
+    "(?<=[A-Za-z])1w": "1 week",
+    "(?<=[A-Za-z])([2-9])w": "\\1 weeks",
+    "(?<=[A-Za-z])1m": "1 month",
+    "(?<=[A-Za-z])(\\d+)m": "\\1 months",
+    "(?<=[A-Za-z])(\\d+)y": "\\1 years"
+  },
+  "names": {
+    "ht": "Height or length",
+    "wt": "Weight",
+    "hc": "Head circumference",
+    "bmi": "Body mass index"
+  },
+  "columnNames": {
+    "p5_(\\d)GiveDt(\\w+)": "Page 5, \\2, row \\1: date given",
+    "p5_(\\d)ExpDt(\\w+)": "Page 5, \\2, row \\1: expiry date",
+    "p5_(\\d)Inje(\\w+)": "Page 5, \\2, row \\1: injection",
+    "p5_(\\d)LotN(\\w+)": "Page 5, \\2, row \\1: lot number",
+    "p5_(\\d)Initial(\\w+)": "Page 5, \\2, row \\1: initials",
+    "p5_(\\d)Comments(\\w+)": "Page 5, \\2, row \\1: comments",
+    "p5_(\\d)Naci(\\w+)": "Page 5, \\2, row \\1: NACI"
+  },
+  "relations": {
+    "flags": "form_boolean_value"
+  },
+  "addresses": {
+    "formRourke2020p1": {
+      "page": "page-1"
+    },
+    "formRourke2020p2": {
+      "page": "page-2"
+    },
+    "formRourke2020p3": {
+      "page": "page-3"
+    },
+    "formRourke2020p4": {
+      "page": "page-4"
+    }
+  }
+}

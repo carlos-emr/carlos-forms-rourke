@@ -10,10 +10,11 @@
       {"path": "/form/formrourkep1", "page": "page-1"},
       {"path": "/form/formrourkep2", "page": "page-2"},
       {"path": "/form/formrourkep3", "page": "page-3"},
-      {"path": "/form/formrourke1"},
-      {"path": "/form/formrourke2"},
-      {"path": "/form/formrourke3"}
+      {"path": "/form/formrourke1", "page": "page-1"},
+      {"path": "/form/formrourke2", "page": "page-2"},
+      {"path": "/form/formrourke3", "page": "page-3"}
     ]
   },
-  "history": {"sources": ["rourke-2000"]}
+  "history": {"sources": ["formRourke"]},
+  "presentations": [{"alternate": "numeric", "origins": ["carlos", "oscar19", "unknown"], "when": {"in": [{"item": "c_lastVisited"}, ["1", "2", "3"]]}}]
 }

@@ -1,0 +1,122 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "key": "formRourke",
+      "label": "Rourke",
+      "names": [
+        "Rourke"
+      ],
+      "relations": {
+        "record": {
+          "table": "formRourke",
+          "id": "ID",
+          "patient": "demographic_no",
+          "created": "formCreated",
+          "edited": "formEdited",
+          "author": "provider_no"
+        }
+      },
+      "listed": "listed",
+      "write": "append"
+    },
+    {
+      "key": "formRourke2006",
+      "label": "Rourke2006",
+      "names": [
+        "Rourke2006"
+      ],
+      "relations": {
+        "record": {
+          "table": "formRourke2006",
+          "id": "ID",
+          "patient": "demographic_no",
+          "created": "formCreated",
+          "edited": "formEdited",
+          "author": "provider_no"
+        }
+      },
+      "listed": "listed",
+      "write": "append"
+    },
+    {
+      "key": "formRourke2009",
+      "label": "Rourke2009",
+      "names": [
+        "Rourke2009"
+      ],
+      "relations": {
+        "record": {
+          "table": "formRourke2009",
+          "id": "ID",
+          "patient": "demographic_no",
+          "created": "formCreated",
+          "edited": "formEdited",
+          "author": "provider_no"
+        }
+      },
+      "listed": "listed",
+      "write": "frozen"
+    },
+    {
+      "key": "formRourke2017",
+      "label": "Rourke2017",
+      "names": [
+        "Rourke2017"
+      ],
+      "relations": {
+        "record": {
+          "table": "formRourke2017",
+          "id": "ID",
+          "patient": "demographic_no",
+          "created": "formCreated",
+          "edited": "formEdited",
+          "author": "provider_no"
+        },
+        "flags": {
+          "table": "form_boolean_value",
+          "owner": "form_id",
+          "match": {
+            "form_name": "formRourke2017"
+          }
+        },
+        "notes": {
+          "table": "native_form_note",
+          "owner": "form_id",
+          "patient": "demographic_no",
+          "match": {
+            "form_class": "Rourke2017"
+          }
+        }
+      },
+      "listed": "listed",
+      "write": "append"
+    },
+    {
+      "key": "formRourke2020",
+      "label": "Rourke2020",
+      "names": [
+        "Rourke2020"
+      ],
+      "relations": {
+        "record": {
+          "table": "formRourke2020",
+          "id": "ID",
+          "patient": "demographic_no",
+          "created": "formCreated",
+          "edited": "formEdited",
+          "author": "provider_no"
+        },
+        "flags": {
+          "table": "form_boolean_value",
+          "owner": "form_id",
+          "match": {
+            "form_name": "formRourke2020"
+          }
+        }
+      },
+      "listed": "listed",
+      "write": "append"
+    }
+  ]
+}

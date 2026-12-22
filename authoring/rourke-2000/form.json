@@ -160,7 +160,8 @@
         {"id": "p1_signature1w", "type": "string"},
         {"id": "p1_signature2w", "type": "string"},
         {"id": "p1_signature1m", "type": "string"},
-        {"id": "p1_signature2m", "type": "string"}
+        {"id": "p1_signature2m", "type": "string"},
+        {"id": "c_lastVisited", "type": "string", "text": "Last Visited", "readOnly": true, "maxLength": 3}
       ]
     },
     {
