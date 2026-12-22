@@ -41,6 +41,11 @@ Tested, with invented records:
 - No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
 - No package has been used with real records or in a real clinic.
 
+## Known faults of this publication
+
+- `rourke-2000`: the points of the four growth charts are printed in the wrong place. Do not use the printed charts. The answers in the record
+  are right. Corrected in the next publication.
+
 ## Rights
 
 Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to this repository grants no
