@@ -1963,6 +1963,30 @@
       "id": "page-1",
       "label": "Page I",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "when": {"gt": [{"countRows": [{"where": [{"result": "growthMeasurements"}, {"answered": {"var": "row", "field": "otherUnit"}}]}]}, 0]},
+          "style": {"border": "1px solid #b45309", "background-color": "#fffbeb", "padding": "4px 8px", "margin": "4px 0", "font-size": "12px"},
+          "items": [
+            "Some height or weight measurements in the chart are recorded in another unit (",
+            {
+              "kind": "value",
+              "value": {
+                "join": [
+                  ", ",
+                  {
+                    "each": [
+                      {"where": [{"result": "growthMeasurements"}, {"answered": {"var": "row", "field": "otherUnit"}}]},
+                      {"var": "row", "field": "otherUnit"}
+                    ]
+                  }
+                ]
+              }
+            },
+            ") and are not plotted on the metric growth charts."
+          ]
+        },
         {"kind": "image", "asset": "assets/banner.png", "alt": "rourke-2020"},
         {
           "kind": "element",

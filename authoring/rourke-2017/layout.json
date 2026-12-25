@@ -196,9 +196,9 @@
   "navigation": {"style": "tabs", "show": "one", "combined": "All", "alignRows": true},
   "actions": {"placement": "none", "items": []},
   "controls": {
-    "p1_birthRemarksr1": {"control": "radio", "label": "Birth remarks"},
-    "p1_birthRemarksr2": {"control": "radio", "label": "Birth Remarksr 2"},
-    "p1_birthRemarksr3": {"control": "radio", "label": "Birth Remarksr 3"},
+    "p1_birthRemarksr1": {"control": "radio", "label": {"text": "formRourke2009.formPremature"}},
+    "p1_birthRemarksr2": {"control": "radio", "label": {"text": "formRourke2009.formHighRisk"}},
+    "p1_birthRemarksr3": {"control": "radio", "label": {"text": "formRourke2009.formNoConcerns"}},
     "c_pName": {"size": 30, "label": {"text": "formRourke1.msgName"}},
     "c_birthDate": {"size": 10, "date": {"order": "day-first", "separator": "/"}, "label": "Birth Date (d/m/yyyy)"},
     "c_fsa": {"size": 3, "label": "Fsa"},
@@ -1829,6 +1829,30 @@
       "id": "page-1",
       "label": "Page I",
       "items": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "when": {"gt": [{"countRows": [{"where": [{"result": "growthMeasurements"}, {"answered": {"var": "row", "field": "otherUnit"}}]}]}, 0]},
+          "style": {"border": "1px solid #b45309", "background-color": "#fffbeb", "padding": "4px 8px", "margin": "4px 0", "font-size": "12px"},
+          "items": [
+            "Some height or weight measurements in the chart are recorded in another unit (",
+            {
+              "kind": "value",
+              "value": {
+                "join": [
+                  ", ",
+                  {
+                    "each": [
+                      {"where": [{"result": "growthMeasurements"}, {"answered": {"var": "row", "field": "otherUnit"}}]},
+                      {"var": "row", "field": "otherUnit"}
+                    ]
+                  }
+                ]
+              }
+            },
+            ") and are not plotted on the metric growth charts."
+          ]
+        },
         {"kind": "image", "asset": "assets/banner.png", "alt": "rourke-2017"},
         {
           "kind": "element",

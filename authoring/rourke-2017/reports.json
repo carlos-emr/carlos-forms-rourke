@@ -11590,9 +11590,9 @@
           "when": {"ge": [{"days": [{"item": "c_startOfGestation"}, {"item": "c_birthDate"}]}, 0]},
           "sheets": ["page1"]
         },
-        {"item": "p1_birthRemarksr1", "label": "Birth history classification", "sheets": ["page1"]},
-        {"item": "p1_birthRemarksr2", "label": "Birth history classification", "sheets": ["page1"]},
-        {"item": "p1_birthRemarksr3", "label": "Birth history classification", "sheets": ["page1"]},
+        {"item": "p1_birthRemarksr1", "label": "Birth history — Premature", "sheets": ["page1"]},
+        {"item": "p1_birthRemarksr2", "label": "Birth history — High risk", "sheets": ["page1"]},
+        {"item": "p1_birthRemarksr3", "label": "Birth history — No concerns", "sheets": ["page1"]},
         {"item": "p1_2ndhandsmoke", "label": "Second-hand smoke exposure", "sheets": ["page1"]},
         {"item": "p1_alcohol", "label": "Alcohol exposure", "sheets": ["page1"]},
         {"item": "p1_drugs", "label": "Drug exposure", "sheets": ["page1"]},
@@ -11610,7 +11610,7 @@
           "when": {"eq": [{"item": "c_APGAR5min"}, "-1"]},
           "sheets": ["page1"]
         },
-        {"item": "p1_breastFeeding1wNo", "label": "Breastfeeding (1 week)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding1wNo", "label": "Breastfeeding (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding1wNotDiscussed",
           "print": "omit",
@@ -11628,7 +11628,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_vitaminD1wNo", "label": "Vitamin D (1 week)", "sheets": ["page1"]},
+        {"item": "p1_vitaminD1wNo", "label": "Vitamin D (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_vitaminD1wNotDiscussed",
           "print": "omit",
@@ -11646,7 +11646,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding1wNo", "label": "Formula feeding (1 week)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding1wNo", "label": "Formula feeding (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding1wNotDiscussed",
           "print": "omit",
@@ -11671,7 +11671,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p1_stoolUrine1wOk"}, true]}, {"eq": [{"item": "p1_stoolUrine1wOkConcerns"}, true]}]}]},
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationWater1wNo", "label": "Supplementation with water (1 week)", "sheets": ["page1"]},
+        {"item": "p1_supplementationWater1wNo", "label": "Supplementation with water (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationWater1wNotDiscussed",
           "print": "omit",
@@ -11689,7 +11689,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationOtherFluids1wNo", "label": "Supplementation with other fluids (1 week)", "sheets": ["page1"]},
+        {"item": "p1_supplementationOtherFluids1wNo", "label": "Supplementation with other fluids (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationOtherFluids1wNotDiscussed",
           "print": "omit",
@@ -11708,7 +11708,7 @@
           "sheets": ["page1"]
         },
         {"item": "p1_pNutrition1w", "label": "1 week — Nutrition", "sheets": ["page1"]},
-        {"item": "p1_breastFeeding2wNo", "label": "Breastfeeding (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding2wNo", "label": "Breastfeeding (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding2wNotDiscussed",
           "print": "omit",
@@ -11726,7 +11726,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_vitaminD2wNo", "label": "Vitamin D (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_vitaminD2wNo", "label": "Vitamin D (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_vitaminD2wNotDiscussed",
           "print": "omit",
@@ -11744,7 +11744,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding2wNo", "label": "Formula feeding (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding2wNo", "label": "Formula feeding (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding2wNotDiscussed",
           "print": "omit",
@@ -11769,7 +11769,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p1_stoolUrine2wOk"}, true]}, {"eq": [{"item": "p1_stoolUrine2wOkConcerns"}, true]}]}]},
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationWater2wNo", "label": "Supplementation with water (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_supplementationWater2wNo", "label": "Supplementation with water (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationWater2wNotDiscussed",
           "print": "omit",
@@ -11787,7 +11787,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationOtherFluids2wNo", "label": "Supplementation with other fluids (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_supplementationOtherFluids2wNo", "label": "Supplementation with other fluids (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationOtherFluids2wNotDiscussed",
           "print": "omit",
@@ -11806,7 +11806,7 @@
           "sheets": ["page1"]
         },
         {"item": "p1_pNutrition2w", "label": "2 weeks — Nutrition", "sheets": ["page1"]},
-        {"item": "p1_breastFeeding1mNo", "label": "Breastfeeding (1 month)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding1mNo", "label": "Breastfeeding (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding1mNotDiscussed",
           "print": "omit",
@@ -11824,7 +11824,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_vitaminD1mNo", "label": "Vitamin D (1 month)", "sheets": ["page1"]},
+        {"item": "p1_vitaminD1mNo", "label": "Vitamin D (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_vitaminD1mNotDiscussed",
           "print": "omit",
@@ -11842,7 +11842,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding1mNo", "label": "Formula feeding (1 month)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding1mNo", "label": "Formula feeding (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding1mNotDiscussed",
           "print": "omit",
@@ -11867,7 +11867,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p1_stoolUrine1mOk"}, true]}, {"eq": [{"item": "p1_stoolUrine1mOkConcerns"}, true]}]}]},
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationSolids1mNo", "label": "Supplementation with solids (1 month)", "sheets": ["page1"]},
+        {"item": "p1_supplementationSolids1mNo", "label": "Supplementation with solids (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationSolids1mNotDiscussed",
           "print": "omit",
@@ -11885,7 +11885,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationWater1mNo", "label": "Supplementation with water (1 month)", "sheets": ["page1"]},
+        {"item": "p1_supplementationWater1mNo", "label": "Supplementation with water (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationWater1mNotDiscussed",
           "print": "omit",
@@ -11903,7 +11903,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_supplementationOtherFluids1mNo", "label": "Supplementation with other fluids (1 month)", "sheets": ["page1"]},
+        {"item": "p1_supplementationOtherFluids1mNo", "label": "Supplementation with other fluids (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_supplementationOtherFluids1mNotDiscussed",
           "print": "omit",
@@ -12496,7 +12496,7 @@
           "sheets": ["page1"]
         },
         {"item": "p1_immunization1m", "label": "1 month — Immunization", "sheets": ["page1"]},
-        {"item": "p2_breastFeeding2mNo", "label": "Breastfeeding (2 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding2mNo", "label": "Breastfeeding (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding2mNotDiscussed",
           "print": "omit",
@@ -12514,7 +12514,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_vitaminD2mNo", "label": "Vitamin D (2 months)", "sheets": ["page2"]},
+        {"item": "p2_vitaminD2mNo", "label": "Vitamin D (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_vitaminD2mNotDiscussed",
           "print": "omit",
@@ -12532,7 +12532,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding2mNo", "label": "Formula feeding (2 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding2mNo", "label": "Formula feeding (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding2mNotDiscussed",
           "print": "omit",
@@ -12550,7 +12550,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationSolids2mNo", "label": "Supplementation with solids (2 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationSolids2mNo", "label": "Supplementation with solids (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationSolids2mNotDiscussed",
           "print": "omit",
@@ -12568,7 +12568,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationWater2mNo", "label": "Supplementation with water (2 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationWater2mNo", "label": "Supplementation with water (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationWater2mNotDiscussed",
           "print": "omit",
@@ -12586,7 +12586,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationOtherFluids2mNo", "label": "Supplementation with other fluids (2 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationOtherFluids2mNo", "label": "Supplementation with other fluids (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationOtherFluids2mNotDiscussed",
           "print": "omit",
@@ -12605,7 +12605,7 @@
           "sheets": ["page2"]
         },
         {"item": "p2_nutrition2m", "label": "2 months — Nutrition", "sheets": ["page2"]},
-        {"item": "p2_breastFeeding4mNo", "label": "Breastfeeding (4 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding4mNo", "label": "Breastfeeding (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding4mNotDiscussed",
           "print": "omit",
@@ -12623,7 +12623,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_vitaminD4mNo", "label": "Vitamin D (4 months)", "sheets": ["page2"]},
+        {"item": "p2_vitaminD4mNo", "label": "Vitamin D (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_vitaminD4mNotDiscussed",
           "print": "omit",
@@ -12641,7 +12641,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding4mNo", "label": "Formula feeding (4 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding4mNo", "label": "Formula feeding (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding4mNotDiscussed",
           "print": "omit",
@@ -12659,7 +12659,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_futureIntroductionSolids4mNo", "label": "Future introduction of solids (4 months)", "sheets": ["page2"]},
+        {"item": "p2_futureIntroductionSolids4mNo", "label": "Future introduction of solids (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_futureIntroductionSolids4mNotDiscussed",
           "print": "omit",
@@ -12677,7 +12677,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationSolids4mNo", "label": "Supplementation with solids (4 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationSolids4mNo", "label": "Supplementation with solids (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationSolids4mNotDiscussed",
           "print": "omit",
@@ -12695,7 +12695,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationWater4mNo", "label": "Supplementation with water (4 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationWater4mNo", "label": "Supplementation with water (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationWater4mNotDiscussed",
           "print": "omit",
@@ -12713,7 +12713,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_supplementationOtherFluids4mNo", "label": "Supplementation with other fluids (4 months)", "sheets": ["page2"]},
+        {"item": "p2_supplementationOtherFluids4mNo", "label": "Supplementation with other fluids (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_supplementationOtherFluids4mNotDiscussed",
           "print": "omit",
@@ -12732,7 +12732,7 @@
           "sheets": ["page2"]
         },
         {"item": "p2_nutrition4m", "label": "4 months — Nutrition", "sheets": ["page2"]},
-        {"item": "p2_breastFeeding6mNo", "label": "Breastfeeding (6 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding6mNo", "label": "Breastfeeding (6 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding6mNotDiscussed",
           "print": "omit",
@@ -12750,7 +12750,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_vitaminD6mNo", "label": "Vitamin D (6 months)", "sheets": ["page2"]},
+        {"item": "p2_vitaminD6mNo", "label": "Vitamin D (6 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_vitaminD6mNotDiscussed",
           "print": "omit",
@@ -12768,7 +12768,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding6mNo", "label": "Formula feeding (6 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding6mNo", "label": "Formula feeding (6 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding6mNotDiscussed",
           "print": "omit",
@@ -13417,7 +13417,7 @@
           "sheets": ["page2"]
         },
         {"item": "p2_immunization6m", "label": "6 months — Immunization", "sheets": ["page2"]},
-        {"item": "p3_breastFeeding9mNo", "label": "Breastfeeding (9 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding9mNo", "label": "Breastfeeding (9 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding9mNotDiscussed",
           "print": "omit",
@@ -13435,7 +13435,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_formulaFeeding9mNo", "label": "Formula feeding (9 months)", "sheets": ["page3"]},
+        {"item": "p3_formulaFeeding9mNo", "label": "Formula feeding (9 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_formulaFeeding9mNotDiscussed",
           "print": "omit",
@@ -13529,7 +13529,7 @@
           "sheets": ["page3"]
         },
         {"item": "p3_nutrition9m", "label": "9 months — Nutrition", "sheets": ["page3"]},
-        {"item": "p3_breastFeeding12mNo", "label": "Breastfeeding (12 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding12mNo", "label": "Breastfeeding (12 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding12mNotDiscussed",
           "print": "omit",
@@ -13547,7 +13547,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_homoMilk12mNo", "label": "Homogenized milk (12 months)", "sheets": ["page3"]},
+        {"item": "p3_homoMilk12mNo", "label": "Homogenized milk (12 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_homoMilk12mNotDiscussed",
           "print": "omit",
@@ -13632,7 +13632,7 @@
           "sheets": ["page3"]
         },
         {"item": "p3_nutrition12m", "label": "12 months — Nutrition", "sheets": ["page3"]},
-        {"item": "p3_breastFeeding15mNo", "label": "Breastfeeding (15 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding15mNo", "label": "Breastfeeding (15 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding15mNotDiscussed",
           "print": "omit",
@@ -13650,7 +13650,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_homoMilk15mNo", "label": "Homogenized milk (15 months)", "sheets": ["page3"]},
+        {"item": "p3_homoMilk15mNo", "label": "Homogenized milk (15 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_homoMilk15mNotDiscussed",
           "print": "omit",
@@ -14288,7 +14288,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p3_HbvAntibodiesOk"}, true]}, {"eq": [{"item": "p3_HbvAntibodiesOkConcerns"}, true]}]}]},
           "sheets": ["page3"]
         },
-        {"item": "p4_breastFeeding18mNo", "label": "Breastfeeding (18 months)", "sheets": ["page4"]},
+        {"item": "p4_breastFeeding18mNo", "label": "Breastfeeding (18 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_breastFeeding18mNotDiscussed",
           "print": "omit",
@@ -14306,7 +14306,7 @@
           },
           "sheets": ["page4"]
         },
-        {"item": "p4_homoMilk18mNo", "label": "Homogenized milk (18 months)", "sheets": ["page4"]},
+        {"item": "p4_homoMilk18mNo", "label": "Homogenized milk (18 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_homoMilk18mNotDiscussed",
           "print": "omit",
@@ -14361,7 +14361,7 @@
           "sheets": ["page4"]
         },
         {"item": "p4_nutrition18m", "label": "18 months — Nutrition", "sheets": ["page4"]},
-        {"item": "p4_breastFeeding24mNo", "label": "Breastfeeding (2–3 years)", "sheets": ["page4"]},
+        {"item": "p4_breastFeeding24mNo", "label": "Breastfeeding (2–3 years) — No", "sheets": ["page4"]},
         {
           "item": "p4_breastFeeding24mNotDiscussed",
           "print": "omit",
@@ -14402,7 +14402,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p4_lowerfatdiet24mOk"}, true]}, {"eq": [{"item": "p4_lowerfatdiet24mOkConcerns"}, true]}]}]},
           "sheets": ["page4"]
         },
-        {"item": "p4_homo2percent24mNo", "label": "Milk type (2–3 years)", "sheets": ["page4"]},
+        {"item": "p4_homo2percent24mNo", "label": "Milk type (2–3 years) — No", "sheets": ["page4"]},
         {
           "item": "p4_homo2percent24mNotDiscussed",
           "print": "omit",
@@ -14444,7 +14444,7 @@
           },
           "sheets": ["page4"]
         },
-        {"item": "p4_homo2percent48mNo", "label": "Milk type (4–5 years)", "sheets": ["page4"]},
+        {"item": "p4_homo2percent48mNo", "label": "Milk type (4–5 years) — No", "sheets": ["page4"]},
         {
           "item": "p4_homo2percent48mNotDiscussed",
           "print": "omit",

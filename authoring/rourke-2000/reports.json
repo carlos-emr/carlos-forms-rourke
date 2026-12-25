@@ -1556,8 +1556,8 @@
   "plots": {
     "girl-length": {
       "title": "Length for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 1089.4, "to": 190.7},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 522.91, "to": 91.54},
       "series": [
         {
           "points": [
@@ -1614,15 +1614,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#ff0000"
         }
       ]
     },
     "girl-weight": {
       "title": "Weight for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 1501.5, "to": 464.5},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 720.72, "to": 222.96},
       "series": [
         {
           "points": [
@@ -1679,15 +1679,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#0000ff"
         }
       ]
     },
     "girl-head": {
       "title": "Head circumference for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 973, "to": 186.5},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 467.04, "to": 89.52},
       "series": [
         {
           "points": [
@@ -1739,15 +1739,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#ff0000"
         }
       ]
     },
     "girl-pair": {
       "title": "Weight for length",
-      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 230, "to": 1028.2},
-      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 1432.3, "to": 597.7},
+      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 110.4, "to": 493.54},
+      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 687.5, "to": 286.9},
       "series": [
         {
           "points": [
@@ -1764,15 +1764,15 @@
             {"x": {"number": {"item": "p3_ht2y"}}, "y": {"number": {"item": "p3_wt2y"}}, "label": "2 years"}
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#0000ff"
         }
       ]
     },
     "boy-length": {
       "title": "Length for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 1089.4, "to": 190.7},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 522.91, "to": 91.54},
       "series": [
         {
           "points": [
@@ -1829,15 +1829,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#ff0000"
         }
       ]
     },
     "boy-weight": {
       "title": "Weight for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 1501.5, "to": 464.5},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 720.72, "to": 222.96},
       "series": [
         {
           "points": [
@@ -1894,15 +1894,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#0000ff"
         }
       ]
     },
     "boy-head": {
       "title": "Head circumference for age",
-      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 229, "to": 1027},
-      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 973, "to": 186.5},
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 467.04, "to": 89.52},
       "series": [
         {
           "points": [
@@ -1954,15 +1954,15 @@
             }
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#ff0000"
         }
       ]
     },
     "boy-pair": {
       "title": "Weight for length",
-      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 230, "to": 1028.2},
-      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 1432.3, "to": 597.7},
+      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 110.4, "to": 493.54},
+      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 687.5, "to": 286.9},
       "series": [
         {
           "points": [
@@ -1979,7 +1979,7 @@
             {"x": {"number": {"item": "p3_ht2y"}}, "y": {"number": {"item": "p3_wt2y"}}, "label": "2 years"}
           ],
           "symbol": "circle",
-          "size": 9,
+          "size": 4,
           "colour": "#0000ff"
         }
       ]

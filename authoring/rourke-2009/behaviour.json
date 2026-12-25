@@ -3203,7 +3203,7 @@
     "growthMeasurements": {
       "operation": "measurement.history@1",
       "load": "open",
-      "input": {"types": ["HT", "Ht", "WT", "Wt"], "limit": 1000},
+      "input": {"types": ["HT", "Ht", "WT", "Wt"], "limit": 1000, "instructions": ["any", "any", "any", "any"], "units": ["cm", "cm", "kg", "kg"]},
       "unavailable": "The heights and weights of the chart could not be read."
     }
   },

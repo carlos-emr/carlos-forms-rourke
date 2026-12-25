@@ -2495,7 +2495,7 @@
           "when": {"eq": [{"item": "c_APGAR5min"}, "-1"]},
           "sheets": ["page1"]
         },
-        {"item": "p1_breastFeeding1wNo", "label": "Guide 1, Breastfeeding (1 week)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding1wNo", "label": "Guide 1, Breastfeeding (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding1wNotDiscussed",
           "print": "omit",
@@ -2513,7 +2513,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding1wNo", "label": "Guide 1, Formula feeding (1 week)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding1wNo", "label": "Guide 1, Formula feeding (1 week) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding1wNotDiscussed",
           "print": "omit",
@@ -2539,7 +2539,7 @@
           "sheets": ["page1"]
         },
         {"item": "p1_pNutrition1w", "label": "Guide 1, Nutrition (1 week)", "sheets": ["page1"]},
-        {"item": "p1_breastFeeding2wNo", "label": "Guide 1, Breastfeeding (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding2wNo", "label": "Guide 1, Breastfeeding (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding2wNotDiscussed",
           "print": "omit",
@@ -2557,7 +2557,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding2wNo", "label": "Guide 1, Formula feeding (2 weeks)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding2wNo", "label": "Guide 1, Formula feeding (2 weeks) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding2wNotDiscussed",
           "print": "omit",
@@ -2583,7 +2583,7 @@
           "sheets": ["page1"]
         },
         {"item": "p1_pNutrition2w", "label": "Guide 1, Nutrition (2 weeks)", "sheets": ["page1"]},
-        {"item": "p1_breastFeeding1mNo", "label": "Guide 1, Breastfeeding (1 month)", "sheets": ["page1"]},
+        {"item": "p1_breastFeeding1mNo", "label": "Guide 1, Breastfeeding (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_breastFeeding1mNotDiscussed",
           "print": "omit",
@@ -2601,7 +2601,7 @@
           },
           "sheets": ["page1"]
         },
-        {"item": "p1_formulaFeeding1mNo", "label": "Guide 1, Formula feeding (1 month)", "sheets": ["page1"]},
+        {"item": "p1_formulaFeeding1mNo", "label": "Guide 1, Formula feeding (1 month) — No", "sheets": ["page1"]},
         {
           "item": "p1_formulaFeeding1mNotDiscussed",
           "print": "omit",
@@ -3054,7 +3054,7 @@
         {"item": "p1_immunization1w", "label": "Guide 1, Immunization (1 week)", "sheets": ["page1"]},
         {"item": "p1_immunization2w", "label": "Guide 1, Immunization (2 weeks)", "sheets": ["page1"]},
         {"item": "p1_immunization1m", "label": "Guide 1, Immunization (1 month)", "sheets": ["page1"]},
-        {"item": "p2_breastFeeding2mNo", "label": "Guide 2, Breastfeeding (2 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding2mNo", "label": "Guide 2, Breastfeeding (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding2mNotDiscussed",
           "print": "omit",
@@ -3072,7 +3072,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding2mNo", "label": "Guide 2, Formula feeding (2 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding2mNo", "label": "Guide 2, Formula feeding (2 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding2mNotDiscussed",
           "print": "omit",
@@ -3090,7 +3090,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_breastFeeding4mNo", "label": "Guide 2, Breastfeeding (4 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding4mNo", "label": "Guide 2, Breastfeeding (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding4mNotDiscussed",
           "print": "omit",
@@ -3108,7 +3108,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding4mNo", "label": "Guide 2, Formula feeding (4 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding4mNo", "label": "Guide 2, Formula feeding (4 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding4mNotDiscussed",
           "print": "omit",
@@ -3126,7 +3126,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_breastFeeding6mNo", "label": "Guide 2, Breastfeeding (6 months)", "sheets": ["page2"]},
+        {"item": "p2_breastFeeding6mNo", "label": "Guide 2, Breastfeeding (6 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_breastFeeding6mNotDiscussed",
           "print": "omit",
@@ -3144,7 +3144,7 @@
           },
           "sheets": ["page2"]
         },
-        {"item": "p2_formulaFeeding6mNo", "label": "Guide 2, Formula feeding (6 months)", "sheets": ["page2"]},
+        {"item": "p2_formulaFeeding6mNo", "label": "Guide 2, Formula feeding (6 months) — No", "sheets": ["page2"]},
         {
           "item": "p2_formulaFeeding6mNotDiscussed",
           "print": "omit",
@@ -3685,7 +3685,7 @@
           "sheets": ["page2"]
         },
         {"item": "p2_immunization6m", "label": "Guide 2, Immunization (6 months)", "sheets": ["page2"]},
-        {"item": "p3_breastFeeding9mNo", "label": "Guide 3, Breastfeeding (9 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding9mNo", "label": "Guide 3, Breastfeeding (9 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding9mNotDiscussed",
           "print": "omit",
@@ -3703,7 +3703,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_formulaFeeding9mNo", "label": "Guide 3, Formula feeding (9 months)", "sheets": ["page3"]},
+        {"item": "p3_formulaFeeding9mNo", "label": "Guide 3, Formula feeding (9 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_formulaFeeding9mNotDiscussed",
           "print": "omit",
@@ -3764,7 +3764,7 @@
           "sheets": ["page3"]
         },
         {"item": "p3_nutrition9m", "label": "Guide 3, Nutrition (9 months)", "sheets": ["page3"]},
-        {"item": "p3_breastFeeding12mNo", "label": "Guide 3, Breastfeeding (12 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding12mNo", "label": "Guide 3, Breastfeeding (12 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding12mNotDiscussed",
           "print": "omit",
@@ -3782,7 +3782,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_homoMilk12mNo", "label": "Guide 3, Homogenized milk (12 months)", "sheets": ["page3"]},
+        {"item": "p3_homoMilk12mNo", "label": "Guide 3, Homogenized milk (12 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_homoMilk12mNotDiscussed",
           "print": "omit",
@@ -3821,7 +3821,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p3_choking12mOk"}, true]}, {"eq": [{"item": "p3_choking12mOkConcerns"}, true]}]}]},
           "sheets": ["page3"]
         },
-        {"item": "p3_breastFeeding15mNo", "label": "Guide 3, Breastfeeding (15 months)", "sheets": ["page3"]},
+        {"item": "p3_breastFeeding15mNo", "label": "Guide 3, Breastfeeding (15 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_breastFeeding15mNotDiscussed",
           "print": "omit",
@@ -3839,7 +3839,7 @@
           },
           "sheets": ["page3"]
         },
-        {"item": "p3_homoMilk15mNo", "label": "Guide 3, Homogenized milk (15 months)", "sheets": ["page3"]},
+        {"item": "p3_homoMilk15mNo", "label": "Guide 3, Homogenized milk (15 months) — No", "sheets": ["page3"]},
         {
           "item": "p3_homoMilk15mNotDiscussed",
           "print": "omit",
@@ -4401,7 +4401,7 @@
           "when": {"not": [{"or": [{"eq": [{"item": "p3_hemoglobin12mOk"}, true]}, {"eq": [{"item": "p3_hemoglobin12mOkConcerns"}, true]}]}]},
           "sheets": ["page3"]
         },
-        {"item": "p4_breastFeeding18mNo", "label": "Guide 4, Breastfeeding (18 months)", "sheets": ["page4"]},
+        {"item": "p4_breastFeeding18mNo", "label": "Guide 4, Breastfeeding (18 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_breastFeeding18mNotDiscussed",
           "print": "omit",
@@ -4419,7 +4419,7 @@
           },
           "sheets": ["page4"]
         },
-        {"item": "p4_homoMilk18mNo", "label": "Guide 4, Homogenized Milk (18 months)", "sheets": ["page4"]},
+        {"item": "p4_homoMilk18mNo", "label": "Guide 4, Homogenized Milk (18 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_homoMilk18mNotDiscussed",
           "print": "omit",
@@ -4445,7 +4445,7 @@
           "sheets": ["page4"]
         },
         {"item": "p4_nutrition18m", "label": "Guide 4, Nutrition (18 months)", "sheets": ["page4"]},
-        {"item": "p4_homo2percent24mNo", "label": "Guide 4, 1% to 2% milk (24 months)", "sheets": ["page4"]},
+        {"item": "p4_homo2percent24mNo", "label": "Guide 4, 1% to 2% milk (24 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_homo2percent24mNotDiscussed",
           "print": "omit",
@@ -4478,7 +4478,7 @@
           "sheets": ["page4"]
         },
         {"item": "p4_nutrition24m", "label": "Guide 4, Nutrition (24 months)", "sheets": ["page4"]},
-        {"item": "p4_2pMilk48mNo", "label": "Guide 4, 1% to 2% milk (48 months)", "sheets": ["page4"]},
+        {"item": "p4_2pMilk48mNo", "label": "Guide 4, 1% to 2% milk (48 months) — No", "sheets": ["page4"]},
         {
           "item": "p4_2pMilk48mNotDiscussed",
           "print": "omit",

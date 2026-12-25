@@ -79,5 +79,13 @@
     "wt": "Weight",
     "hc": "Head circumference",
     "bmi": "Body mass index"
+  },
+  "labels": {
+    "c_birthWeight": "Birth Wt",
+    "p2_teething4m": "Siblings, 4 months",
+    "p2_sleeping4m": "Night waking/crying, 4 months",
+    "p2_sleeping6m": "Night waking/crying, 6 months",
+    "p2_sleeping9m": "Night waking/crying, 9 months",
+    "p2_sleeping12m": "Night waking/crying, 12 months"
   }
 }

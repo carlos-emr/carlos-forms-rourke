@@ -41,19 +41,11 @@ Tested, with invented records:
 - No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
 - No package has been used with real records or in a real clinic.
 
-## Known faults of this publication
+## Known limitations of this publication
 
-The answers in the records are right. The prints named here must not be used. All of this is corrected in the next publication.
+The answers in the records are right.
 
-- `rourke-2000`: the points of the four growth charts are printed in the wrong place.
-- `rourke-2000`: the paper is a list of the questions instead of the page. It prints "No" for every box that nobody ticked, about 260 lines, also
-  for visits that have not taken place. Some names of the list are wrong: the box "Siblings" at 4 months is called "Teething", the boxes "Night
-  waking/crying" are called "Sleeping", and the weight at birth is called "cm Birth Wt". The same wrong names stand in the history and in messages.
-  On the page itself the words are right.
-- `rourke-2009`, `rourke-2017` and `rourke-2020`: the added page "Recorded answers that the form itself does not show" prints a recorded "No" of the
-  feeding questions as the topic followed by "Yes".
-- `rourke-2017` and `rourke-2020`: on the same page the three answers about the birth history have one and the same name, so that nobody can tell
-  which of them was recorded.
+- `rourke-2000`: the "All answers" sheet prints a list of questions rather than page art (the four growth charts print on their original chart art).
 
 ## Rights
 
