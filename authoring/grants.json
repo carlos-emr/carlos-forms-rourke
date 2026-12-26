@@ -42,7 +42,7 @@
     {
       "id": "rourke-2017",
       "release": "3.0.0",
-      "manifest": "225937162f6facd2b90ed22cff9a4c4fe46295a8c51b97f93857e1d514b46bf7",
+      "manifest": "616827b4af62b5861c56bf957f5ac137b255b190a3548af7d351a8745d895d19",
       "sources": ["formRourke2017"],
       "addresses": [
         "/form/formrourke2017complete",
@@ -56,7 +56,7 @@
     {
       "id": "rourke-2020",
       "release": "3.0.0",
-      "manifest": "142a71f7e9a99acc4ca6b137f0b7f6b85d0eaa04909ea993bf5478e6e4d33cd3",
+      "manifest": "66d6010c08a5aba2e6a45ee832969013965781f902f63c8e1c6ce67b67354a71",
       "sources": ["formRourke2020"],
       "addresses": [
         "/form/formRourke2020p1",
