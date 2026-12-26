@@ -1,0 +1,32 @@
+{
+  "banner.png": {
+    "from": "packages",
+    "path": "rourke-2017/assets/banner.png",
+    "sha256": "78f9c4e7009d51a788c9a67f71a30da752f0f332abef5febb3c0d937fffcff31"
+  },
+  "notes.pdf": {"from": "packages", "path": "rourke-2017/assets/notes.pdf", "sha256": "035765714965c0abd66bcab5053ae68c3abc132289059f9fb3498ba0c805a5b0"},
+  "print/growth-boys.pdf": {
+    "from": "carlos",
+    "path": "src/main/resources/oscar/form/prop/GrowthChartRourke2009Boys.pdf",
+    "sha256": "1e574adcdc244de1ac7764ccb87ce7b40763340c323b1e0f5df8be891f32ee2a"
+  },
+  "print/growth-boyspg2.pdf": {
+    "from": "carlos",
+    "path": "src/main/resources/oscar/form/prop/GrowthChartRourke2009Boyspg2.pdf",
+    "sha256": "966ff59d2dde8f5aa14042612ac79e94b1c9ea419ee08598805661ea13865932"
+  },
+  "print/growth-girls.pdf": {
+    "from": "carlos",
+    "path": "src/main/resources/oscar/form/prop/GrowthChartRourke2009Girls.pdf",
+    "sha256": "a10a8a1da7bff8bee8afeef6983eddd414516a9aeab904c6c451bad824fef47e"
+  },
+  "print/growth-girlspg2.pdf": {
+    "from": "carlos",
+    "path": "src/main/resources/oscar/form/prop/GrowthChartRourke2009Girlspg2.pdf",
+    "sha256": "ff23fa80930ef146beb2716892d54204e24daec021bebc3be822b6d46b76929c"
+  },
+  "print/page1.png": {"from": "packages", "path": "rourke-2017/assets/page1.png", "sha256": "ef439b971d3cb8a86ec9e631a14d4085824b79b7f20f3d880a181108a2da1cfd"},
+  "print/page2.png": {"from": "packages", "path": "rourke-2017/assets/page2.png", "sha256": "271619256f37c332378aa5b52edbad3b1eb9c76d4addfa1ce0bf4149830d7f54"},
+  "print/page3.png": {"from": "packages", "path": "rourke-2017/assets/page3.png", "sha256": "f72a5dc343c43d419dbf8554fd18d0f3ef1c647a9386312e9368e22e71466b0e"},
+  "print/page4.png": {"from": "packages", "path": "rourke-2017/assets/page4.png", "sha256": "f9045906d8b5a1f86bfad0288c9d4d6629d16435b84642cf3f416ed770ece77e"}
+}

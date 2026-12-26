@@ -1,0 +1,35 @@
+{
+  "stored": {
+    "c_lastVisited": {
+      "label": "Page of the last visit",
+      "group": "details"
+    },
+    "p1_nutrition1w": {
+      "label": "Nutrition at 1 week"
+    },
+    "p1_nutrition2w": {
+      "label": "Nutrition at 2 weeks"
+    },
+    "p1_nutrition1m": {
+      "label": "Nutrition at 1 month"
+    }
+  },
+  "endings": {
+    "OkConcerns": "concerns",
+    "NotDiscussed": "not discussed",
+    "(?<=[a-z0-9])Ok": "OK",
+    "(?<=[a-z0-9])Yes": "yes",
+    "(?<=[a-z0-9])No": "no",
+    "(?<=[A-Za-z])1w": "1 week",
+    "(?<=[A-Za-z])([2-9])w": "\\1 weeks",
+    "(?<=[A-Za-z])1m": "1 month",
+    "(?<=[A-Za-z])(\\d+)m": "\\1 months",
+    "(?<=[A-Za-z])(\\d+)y": "\\1 years"
+  },
+  "names": {
+    "ht": "Height or length",
+    "wt": "Weight",
+    "hc": "Head circumference",
+    "bmi": "Body mass index"
+  }
+}

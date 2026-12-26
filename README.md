@@ -1,41 +1,53 @@
 # Rourke Baby Record editions for CARLOS
 
-**Review packages only.** These directories are a migration inventory and a set of testable layouts. Clinical parity has yet to be established. Do not use this repository as a production installation or retire existing form code on the basis of a passing schema check.
+**For review and for test sites with invented records only.** Nothing here has had a clinical review, and no form has been proved equal to the
+original page. This repository contains no eForms, no records of patients and no credentials.
 
-This repository contains data for native CARLOS forms. It contains no eForms, executable templates, user records or deployment credentials.
+## What is where
 
-## Rights and identity
+| Directory | Content |
+|---|---|
+| [`authoring/`](authoring/) | **The forms in the declarative format of CARLOS (specification v1).** Five directories: the editions of 2000, 2006, 2009, 2017 and 2020, each with readable JSON files. This is what the present engine installs. [`authoring/README.md`](authoring/README.md) lists them |
+| `conversion/` | What belongs to these editions only: their rules, tests, corrections and reviews. The tools themselves are in [carlos-forms](https://github.com/carlos-emr/carlos-forms), in `conversion/` |
+| All other directories | Packages of the first native form engine, releases 1.2.x and 2.x. The present engine does not install them. They stay unchanged as the source of the conversion; [FIRST-ENGINE.md](FIRST-ENGINE.md) describes them |
 
-Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to the repository grants no additional rights to reproduce, distribute, modify or use an edition. Review the per-edition `LICENSE.md` and [the authors’ EMR guidance](https://www.rourkebabyrecord.ca/fair-use-authorization). The licence on the CARLOS renderer does not cover Rourke content.
+The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). All other forms are in carlos-forms.
 
-The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`. The directory suffix identifies the 2000 content for packaging. Preserve the numeric and p-prefixed historical page choices. Rourke 2009 has a separate OSCAR 19 historical page III background. OSCAR 19 build 5036 has no native Rourke 2020 route. No claim of OSCAR 2020 parity is made.
+## Build and install
 
-## Package contract
+The directories in `authoring/` hold no pictures and no paper forms. One command fetches these from this repository and from a checkout of CARLOS,
+checks every digest and packs the forms (5 packages):
 
-- `form.json` describes one schema 2 layout and the controls it can display. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
-- `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
-- `assets/storage.json` inventories candidate column and relation mappings for five database profiles. A null variant indicates an absent table. An inventory cannot authorize SQL or prove import safety.
-- `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
-- `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
+    python3 <carlos-forms>/conversion/tools/assemble.py . <CARLOS checkout> <empty output directory>
 
-## Installed candidate
+Then, on a test site:
 
-The 2017 package is the first Rourke edition connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms). The other four remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
+    carlos-ctl forms install --grants authoring/grants.json <output directory>/*
 
-The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to this edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
+`grants.json` names each package with the digest of its manifest, and what a site has to allow for it: tables, settings and parts of the chart.
+`authoring/inventory.json` lists the same for a person who decides about it. A package that differs from the digest is refused.
 
-| Directory | Release | Screens | Bindings |
-|---|---|---:|---:|
-| [rourke-2017](rourke-2017/) | 2.0.4 | 4 | 1505 |
+## What has been tested, and what has not
 
-## Directory index
+Tested, with invented records:
 
-Counts refer to the primary configured layout. Multiple appearances, alternative historical layouts, hidden protocol fields and dynamically generated content can make the live control count different.
+- The engine check of CARLOS accepts every package in `grants.json`: questions, expressions, columns of Ontario and British Columbia, paper forms.
+- The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
+- Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
 
-| Chart name | Directory | Pages | Layout bindings | Legacy table |
-|---|---|---:|---:|---|
-| Rourke | [rourke-2000](rourke-2000/) | 3 | 400 | `formRourke` |
-| Rourke2006 | [rourke-2006](rourke-2006/) | 4 | 618 | `formRourke2006` |
-| Rourke2009 | [rourke-2009](rourke-2009/) | 4 | 1217 | `formRourke2009` |
-| Rourke2017 | [rourke-2017](rourke-2017/) | 4 | 1505 | `formRourke2017` |
-| Rourke2020 | [rourke-2020](rourke-2020/) | 4 | 1551 | `formRourke2020` |
+**Not** tested or not finished:
+
+- The comparison with the original application is not finished for any form. This is the proof that counts.
+- No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
+- No package has been used with real records or in a real clinic.
+
+## Known limitations of this publication
+
+The answers in the records are right.
+
+- `rourke-2000`: the "All answers" sheet prints a list of questions rather than page art (the four growth charts print on their original chart art).
+
+## Rights
+
+Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to this repository grants no
+additional right to reproduce, distribute, modify or use an edition. Read the `LICENSE.md` of each edition first.

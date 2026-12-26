@@ -1,0 +1,2088 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_pName", "value": {"fact": "patient.fullName"}, "overflow": "cut"},
+    {
+      "item": "c_birthDate",
+      "value": {"if": [{"le": [{"fact": "patient.birthDate"}, {"fact": "today"}]}, {"fact": "patient.birthDate"}, null]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    }
+  ],
+  "chartRefresh": {
+    "items": [
+      {
+        "item": "c_pName",
+        "value": {"if": [{"allAnswered": [{"fact": "patient.lastName"}, {"fact": "patient.firstName"}]}, {"fact": "patient.fullName"}, null]},
+        "label": "Name"
+      },
+      {
+        "item": "c_birthDate",
+        "value": {"if": [{"le": [{"fact": "patient.birthDate"}, {"fact": "today"}]}, {"fact": "patient.birthDate"}, null]},
+        "label": "Birth Date"
+      }
+    ]
+  },
+  "derived": {
+    "growthStart": {
+      "value": {
+        "add": [
+          {"mul": [{"year": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}}, 12]},
+          {"month": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}},
+          {
+            "div": [
+              {"day": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}},
+              {
+                "day": {
+                  "addDays": [
+                    {
+                      "addMonths": [
+                        {
+                          "addDays": [
+                            {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]},
+                            {"sub": [1, {"day": {"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}}]}
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    -1
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "growthAge1w": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date1w"}}, 12]},
+              {"month": {"item": "p1_date1w"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date1w"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date1w"}, {"sub": [1, {"day": {"item": "p1_date1w"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge2w": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date2w"}}, 12]},
+              {"month": {"item": "p1_date2w"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date2w"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date2w"}, {"sub": [1, {"day": {"item": "p1_date2w"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge1m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p1_date1m"}}, 12]},
+              {"month": {"item": "p1_date1m"}},
+              {
+                "div": [
+                  {"day": {"item": "p1_date1m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p1_date1m"}, {"sub": [1, {"day": {"item": "p1_date1m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge2m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date2m"}}, 12]},
+              {"month": {"item": "p2_date2m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date2m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date2m"}, {"sub": [1, {"day": {"item": "p2_date2m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge4m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date4m"}}, 12]},
+              {"month": {"item": "p2_date4m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date4m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date4m"}, {"sub": [1, {"day": {"item": "p2_date4m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge6m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p2_date6m"}}, 12]},
+              {"month": {"item": "p2_date6m"}},
+              {
+                "div": [
+                  {"day": {"item": "p2_date6m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p2_date6m"}, {"sub": [1, {"day": {"item": "p2_date6m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge9m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date9m"}}, 12]},
+              {"month": {"item": "p3_date9m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date9m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date9m"}, {"sub": [1, {"day": {"item": "p3_date9m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge12m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date12m"}}, 12]},
+              {"month": {"item": "p3_date12m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date12m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date12m"}, {"sub": [1, {"day": {"item": "p3_date12m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge15m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p3_date15m"}}, 12]},
+              {"month": {"item": "p3_date15m"}},
+              {
+                "div": [
+                  {"day": {"item": "p3_date15m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p3_date15m"}, {"sub": [1, {"day": {"item": "p3_date15m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge18m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date18m"}}, 12]},
+              {"month": {"item": "p4_date18m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date18m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date18m"}, {"sub": [1, {"day": {"item": "p4_date18m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge24m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date24m"}}, 12]},
+              {"month": {"item": "p4_date24m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date24m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date24m"}, {"sub": [1, {"day": {"item": "p4_date24m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "growthAge48m": {
+      "value": {
+        "sub": [
+          {
+            "add": [
+              {"mul": [{"year": {"item": "p4_date48m"}}, 12]},
+              {"month": {"item": "p4_date48m"}},
+              {
+                "div": [
+                  {"day": {"item": "p4_date48m"}},
+                  {
+                    "day": {
+                      "addDays": [{"addMonths": [{"addDays": [{"item": "p4_date48m"}, {"sub": [1, {"day": {"item": "p4_date48m"}}]}]}, 1]}, -1]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {"derived": "growthStart"}
+        ]
+      }
+    },
+    "measured": {
+      "value": {
+        "and": [
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht1w"}},
+                  {"answered": {"number": {"item": "p1_ht1w"}}},
+                  {"and": [{"ne": [{"item": "p1_ht1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt1w"}},
+                  {"answered": {"number": {"item": "p1_wt1w"}}},
+                  {"and": [{"ne": [{"item": "p1_wt1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc1w"}},
+                  {"answered": {"number": {"item": "p1_hc1w"}}},
+                  {"and": [{"ne": [{"item": "p1_hc1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date1w"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht1w"}, {"item": "p1_wt1w"}, {"item": "p1_hc1w"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht2w"}},
+                  {"answered": {"number": {"item": "p1_ht2w"}}},
+                  {"and": [{"ne": [{"item": "p1_ht2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt2w"}},
+                  {"answered": {"number": {"item": "p1_wt2w"}}},
+                  {"and": [{"ne": [{"item": "p1_wt2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc2w"}},
+                  {"answered": {"number": {"item": "p1_hc2w"}}},
+                  {"and": [{"ne": [{"item": "p1_hc2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc2w"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date2w"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht2w"}, {"item": "p1_wt2w"}, {"item": "p1_hc2w"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p1_ht1m"}},
+                  {"answered": {"number": {"item": "p1_ht1m"}}},
+                  {"and": [{"ne": [{"item": "p1_ht1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_wt1m"}},
+                  {"answered": {"number": {"item": "p1_wt1m"}}},
+                  {"and": [{"ne": [{"item": "p1_wt1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p1_hc1m"}},
+                  {"answered": {"number": {"item": "p1_hc1m"}}},
+                  {"and": [{"ne": [{"item": "p1_hc1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p1_date1m"}},
+                  {"not": {"anyAnswered": [{"item": "p1_ht1m"}, {"item": "p1_wt1m"}, {"item": "p1_hc1m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht2m"}},
+                  {"answered": {"number": {"item": "p2_ht2m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt2m"}},
+                  {"answered": {"number": {"item": "p2_wt2m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc2m"}},
+                  {"answered": {"number": {"item": "p2_hc2m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc2m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date2m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht2m"}, {"item": "p2_wt2m"}, {"item": "p2_hc2m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht4m"}},
+                  {"answered": {"number": {"item": "p2_ht4m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt4m"}},
+                  {"answered": {"number": {"item": "p2_wt4m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc4m"}},
+                  {"answered": {"number": {"item": "p2_hc4m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc4m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date4m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht4m"}, {"item": "p2_wt4m"}, {"item": "p2_hc4m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p2_ht6m"}},
+                  {"answered": {"number": {"item": "p2_ht6m"}}},
+                  {"and": [{"ne": [{"item": "p2_ht6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_wt6m"}},
+                  {"answered": {"number": {"item": "p2_wt6m"}}},
+                  {"and": [{"ne": [{"item": "p2_wt6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p2_hc6m"}},
+                  {"answered": {"number": {"item": "p2_hc6m"}}},
+                  {"and": [{"ne": [{"item": "p2_hc6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc6m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p2_date6m"}},
+                  {"not": {"anyAnswered": [{"item": "p2_ht6m"}, {"item": "p2_wt6m"}, {"item": "p2_hc6m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht9m"}},
+                  {"answered": {"number": {"item": "p3_ht9m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt9m"}},
+                  {"answered": {"number": {"item": "p3_wt9m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc9m"}},
+                  {"answered": {"number": {"item": "p3_hc9m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc9m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date9m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht9m"}, {"item": "p3_wt9m"}, {"item": "p3_hc9m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht12m"}},
+                  {"answered": {"number": {"item": "p3_ht12m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt12m"}},
+                  {"answered": {"number": {"item": "p3_wt12m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc12m"}},
+                  {"answered": {"number": {"item": "p3_hc12m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc12m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date12m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht12m"}, {"item": "p3_wt12m"}, {"item": "p3_hc12m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p3_ht15m"}},
+                  {"answered": {"number": {"item": "p3_ht15m"}}},
+                  {"and": [{"ne": [{"item": "p3_ht15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_wt15m"}},
+                  {"answered": {"number": {"item": "p3_wt15m"}}},
+                  {"and": [{"ne": [{"item": "p3_wt15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p3_hc15m"}},
+                  {"answered": {"number": {"item": "p3_hc15m"}}},
+                  {"and": [{"ne": [{"item": "p3_hc15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc15m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p3_date15m"}},
+                  {"not": {"anyAnswered": [{"item": "p3_ht15m"}, {"item": "p3_wt15m"}, {"item": "p3_hc15m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht18m"}},
+                  {"answered": {"number": {"item": "p4_ht18m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt18m"}},
+                  {"answered": {"number": {"item": "p4_wt18m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_hc18m"}},
+                  {"answered": {"number": {"item": "p4_hc18m"}}},
+                  {"and": [{"ne": [{"item": "p4_hc18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc18m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p4_date18m"}},
+                  {"not": {"anyAnswered": [{"item": "p4_ht18m"}, {"item": "p4_wt18m"}, {"item": "p4_hc18m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht24m"}},
+                  {"answered": {"number": {"item": "p4_ht24m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt24m"}},
+                  {"answered": {"number": {"item": "p4_wt24m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_hc24m"}},
+                  {"answered": {"number": {"item": "p4_hc24m"}}},
+                  {"and": [{"ne": [{"item": "p4_hc24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc24m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"answered": {"item": "p4_date24m"}},
+                  {"not": {"anyAnswered": [{"item": "p4_ht24m"}, {"item": "p4_wt24m"}, {"item": "p4_hc24m"}]}}
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {"missing": {"item": "p4_ht48m"}},
+                  {"answered": {"number": {"item": "p4_ht48m"}}},
+                  {"and": [{"ne": [{"item": "p4_ht48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht48m"}, "0"]}}}]}
+                ]
+              },
+              {
+                "or": [
+                  {"missing": {"item": "p4_wt48m"}},
+                  {"answered": {"number": {"item": "p4_wt48m"}}},
+                  {"and": [{"ne": [{"item": "p4_wt48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt48m"}, "0"]}}}]}
+                ]
+              },
+              {"or": [{"answered": {"item": "p4_date48m"}}, {"not": {"anyAnswered": [{"item": "p4_ht48m"}, {"item": "p4_wt48m"}]}}]}
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "choices": [
+    {"members": ["p1_carSeatOk", "p1_carSeatNo"], "relation": "exclusive"},
+    {"members": ["p1_sleepPosOk", "p1_sleepPosNo"], "relation": "exclusive"},
+    {"members": ["p1_cribSafetyOk", "p1_cribSafetyNo"], "relation": "exclusive"},
+    {"members": ["p1_firearmSafetyOk", "p1_firearmSafetyNo"], "relation": "exclusive"},
+    {"members": ["p1_smokeSafetyOk", "p1_smokeSafetyNo"], "relation": "exclusive"},
+    {"members": ["p1_hotWaterOk", "p1_hotWaterNo"], "relation": "exclusive"},
+    {"members": ["p1_safeToysOk", "p1_safeToysNo"], "relation": "exclusive"},
+    {"members": ["p1_sleepCryOk", "p1_sleepCryNo"], "relation": "exclusive"},
+    {"members": ["p1_soothabilityOk", "p1_soothabilityNo"], "relation": "exclusive"},
+    {"members": ["p1_homeVisitOk", "p1_homeVisitNo"], "relation": "exclusive"},
+    {"members": ["p1_bondingOk", "p1_bondingNo"], "relation": "exclusive"},
+    {"members": ["p1_pFatigueOk", "p1_pFatigueNo"], "relation": "exclusive"},
+    {"members": ["p1_famConflictOk", "p1_famConflictNo"], "relation": "exclusive"},
+    {"members": ["p1_siblingsOk", "p1_siblingsNo"], "relation": "exclusive"},
+    {"members": ["p1_2ndSmokeOk", "p1_2ndSmokeNo"], "relation": "exclusive"},
+    {"members": ["p1_altMedOk", "p1_altMedNo"], "relation": "exclusive"},
+    {"members": ["p1_pacifierOk", "p1_pacifierNo"], "relation": "exclusive"},
+    {"members": ["p1_feverOk", "p1_feverNo"], "relation": "exclusive"},
+    {"members": ["p1_tmpControlOk", "p1_tmpControlNo"], "relation": "exclusive"},
+    {"members": ["p1_sunExposureOk", "p1_sunExposureNo"], "relation": "exclusive"},
+    {"members": ["p1_focusGaze1mOk", "p1_focusGaze1mNo"], "relation": "exclusive"},
+    {"members": ["p1_startles1mOk", "p1_startles1mNo"], "relation": "exclusive"},
+    {"members": ["p1_sucks1mOk", "p1_sucks1mNo"], "relation": "exclusive"},
+    {"members": ["p1_noParentsConcerns1mOk", "p1_noParentsConcerns1mNo"], "relation": "exclusive"},
+    {"members": ["p2_carSeatOk", "p2_carSeatNo"], "relation": "exclusive"},
+    {"members": ["p2_sleepPosOk", "p2_sleepPosNo"], "relation": "exclusive"},
+    {"members": ["p2_poisonsOk", "p2_poisonsNo"], "relation": "exclusive"},
+    {"members": ["p2_firearmSafetyOk", "p2_firearmSafetyNo"], "relation": "exclusive"},
+    {"members": ["p2_electricOk", "p2_electricNo"], "relation": "exclusive"},
+    {"members": ["p2_smokeSafetyOk", "p2_smokeSafetyNo"], "relation": "exclusive"},
+    {"members": ["p2_hotWaterOk", "p2_hotWaterNo"], "relation": "exclusive"},
+    {"members": ["p2_fallsOk", "p2_fallsNo"], "relation": "exclusive"},
+    {"members": ["p2_safeToysOk", "p2_safeToysNo"], "relation": "exclusive"},
+    {"members": ["p2_sleepCryOk", "p2_sleepCryNo"], "relation": "exclusive"},
+    {"members": ["p2_soothabilityOk", "p2_soothabilityNo"], "relation": "exclusive"},
+    {"members": ["p2_homeVisitOk", "p2_homeVisitNo"], "relation": "exclusive"},
+    {"members": ["p2_bondingOk", "p2_bondingNo"], "relation": "exclusive"},
+    {"members": ["p2_pFatigueOk", "p2_pFatigueNo"], "relation": "exclusive"},
+    {"members": ["p2_famConflictOk", "p2_famConflictNo"], "relation": "exclusive"},
+    {"members": ["p2_siblingsOk", "p2_siblingsNo"], "relation": "exclusive"},
+    {"members": ["p2_childCareOk", "p2_childCareNo"], "relation": "exclusive"},
+    {"members": ["p2_2ndSmokeOk", "p2_2ndSmokeNo"], "relation": "exclusive"},
+    {"members": ["p2_teethingOk", "p2_teethingNo"], "relation": "exclusive"},
+    {"members": ["p2_altMedOk", "p2_altMedNo"], "relation": "exclusive"},
+    {"members": ["p2_pacifierOk", "p2_pacifierNo"], "relation": "exclusive"},
+    {"members": ["p2_tmpControlOk", "p2_tmpControlNo"], "relation": "exclusive"},
+    {"members": ["p2_feverOk", "p2_feverNo"], "relation": "exclusive"},
+    {"members": ["p2_sunExposureOk", "p2_sunExposureNo"], "relation": "exclusive"},
+    {"members": ["p2_pesticidesOk", "p2_pesticidesNo"], "relation": "exclusive"},
+    {"members": ["p2_eyesOk", "p2_eyesNo"], "relation": "exclusive"},
+    {"members": ["p2_soundsOk", "p2_soundsNo"], "relation": "exclusive"},
+    {"members": ["p2_headUpOk", "p2_headUpNo"], "relation": "exclusive"},
+    {"members": ["p2_cuddledOk", "p2_cuddledNo"], "relation": "exclusive"},
+    {"members": ["p2_smilesOk", "p2_smilesNo"], "relation": "exclusive"},
+    {"members": ["p2_noParentsConcerns2mOk", "p2_noParentsConcerns2mNo"], "relation": "exclusive"},
+    {"members": ["p2_turnsHeadOk", "p2_turnsHeadNo"], "relation": "exclusive"},
+    {"members": ["p2_laughsOk", "p2_laughsNo"], "relation": "exclusive"},
+    {"members": ["p2_headSteadyOk", "p2_headSteadyNo"], "relation": "exclusive"},
+    {"members": ["p2_graspOk", "p2_graspNo"], "relation": "exclusive"},
+    {"members": ["p2_noParentsConcerns4mOk", "p2_noParentsConcerns4mNo"], "relation": "exclusive"},
+    {"members": ["p2_movingObjOk", "p2_movingObjNo"], "relation": "exclusive"},
+    {"members": ["p2_looksOk", "p2_looksNo"], "relation": "exclusive"},
+    {"members": ["p2_babblesOk", "p2_babblesNo"], "relation": "exclusive"},
+    {"members": ["p2_rollsOk", "p2_rollsNo"], "relation": "exclusive"},
+    {"members": ["p2_sitsOk", "p2_sitsNo"], "relation": "exclusive"},
+    {"members": ["p2_handToMouthOk", "p2_handToMouthNo"], "relation": "exclusive"},
+    {"members": ["p2_noParentsConcerns6mOk", "p2_noParentsConcerns6mNo"], "relation": "exclusive"},
+    {"members": ["p3_carSeatOk", "p3_carSeatNo"], "relation": "exclusive"},
+    {"members": ["p3_poisonsOk", "p3_poisonsNo"], "relation": "exclusive"},
+    {"members": ["p3_firearmSafetyOk", "p3_firearmSafetyNo"], "relation": "exclusive"},
+    {"members": ["p3_smokeSafetyOk", "p3_smokeSafetyNo"], "relation": "exclusive"},
+    {"members": ["p3_hotWaterOk", "p3_hotWaterNo"], "relation": "exclusive"},
+    {"members": ["p3_electricOk", "p3_electricNo"], "relation": "exclusive"},
+    {"members": ["p3_fallsOk", "p3_fallsNo"], "relation": "exclusive"},
+    {"members": ["p3_safeToysOk", "p3_safeToysNo"], "relation": "exclusive"},
+    {"members": ["p3_sleepCryOk", "p3_sleepCryNo"], "relation": "exclusive"},
+    {"members": ["p3_soothabilityOk", "p3_soothabilityNo"], "relation": "exclusive"},
+    {"members": ["p3_homeVisitOk", "p3_homeVisitNo"], "relation": "exclusive"},
+    {"members": ["p3_parentingOk", "p3_parentingNo"], "relation": "exclusive"},
+    {"members": ["p3_pFatigueOk", "p3_pFatigueNo"], "relation": "exclusive"},
+    {"members": ["p3_famConflictOk", "p3_famConflictNo"], "relation": "exclusive"},
+    {"members": ["p3_siblingsOk", "p3_siblingsNo"], "relation": "exclusive"},
+    {"members": ["p3_childCareOk", "p3_childCareNo"], "relation": "exclusive"},
+    {"members": ["p3_2ndSmokeOk", "p3_2ndSmokeNo"], "relation": "exclusive"},
+    {"members": ["p3_teethingOk", "p3_teethingNo"], "relation": "exclusive"},
+    {"members": ["p3_altMedOk", "p3_altMedNo"], "relation": "exclusive"},
+    {"members": ["p3_pacifierOk", "p3_pacifierNo"], "relation": "exclusive"},
+    {"members": ["p3_feverOk", "p3_feverNo"], "relation": "exclusive"},
+    {"members": ["p3_activeOk", "p3_activeNo"], "relation": "exclusive"},
+    {"members": ["p3_readingOk", "p3_readingNo"], "relation": "exclusive"},
+    {"members": ["p3_footwearOk", "p3_footwearNo"], "relation": "exclusive"},
+    {"members": ["p3_sunExposureOk", "p3_sunExposureNo"], "relation": "exclusive"},
+    {"members": ["p3_checkSerumOk", "p3_checkSerumNo"], "relation": "exclusive"},
+    {"members": ["p3_pesticidesOk", "p3_pesticidesNo"], "relation": "exclusive"},
+    {"members": ["p3_hiddenToyOk", "p3_hiddenToyNo"], "relation": "exclusive"},
+    {"members": ["p3_soundsOk", "p3_soundsNo"], "relation": "exclusive"},
+    {"members": ["p3_makeSoundsOk", "p3_makeSoundsNo"], "relation": "exclusive"},
+    {"members": ["p3_sitsOk", "p3_sitsNo"], "relation": "exclusive"},
+    {"members": ["p3_standsOk", "p3_standsNo"], "relation": "exclusive"},
+    {"members": ["p3_thumbOk", "p3_thumbNo"], "relation": "exclusive"},
+    {"members": ["p3_pickedupOk", "p3_pickedupNo"], "relation": "exclusive"},
+    {"members": ["p3_noParentsConcerns9mOk", "p3_noParentsConcerns9mNo"], "relation": "exclusive"},
+    {"members": ["p3_respondsOk", "p3_respondsNo"], "relation": "exclusive"},
+    {"members": ["p3_simpleRequestsOk", "p3_simpleRequestsNo"], "relation": "exclusive"},
+    {"members": ["p3_chattersOk", "p3_chattersNo"], "relation": "exclusive"},
+    {"members": ["p3_shufflesOk", "p3_shufflesNo"], "relation": "exclusive"},
+    {"members": ["p3_pull2standOk", "p3_pull2standNo"], "relation": "exclusive"},
+    {"members": ["p3_emotionsOk", "p3_emotionsNo"], "relation": "exclusive"},
+    {"members": ["p3_noParentsConcerns12mOk", "p3_noParentsConcerns12mNo"], "relation": "exclusive"},
+    {"members": ["p3_says2wordsOk", "p3_says2wordsNo"], "relation": "exclusive"},
+    {"members": ["p3_reachesOk", "p3_reachesNo"], "relation": "exclusive"},
+    {"members": ["p3_fingerFoodsOk", "p3_fingerFoodsNo"], "relation": "exclusive"},
+    {"members": ["p3_crawlsStairsOk", "p3_crawlsStairsNo"], "relation": "exclusive"},
+    {"members": ["p3_squatsOk", "p3_squatsNo"], "relation": "exclusive"},
+    {"members": ["p3_tieShoesOk", "p3_tieShoesNo"], "relation": "exclusive"},
+    {"members": ["p3_stacks2blocksOk", "p3_stacks2blocksNo"], "relation": "exclusive"},
+    {"members": ["p3_howToReactOk", "p3_howToReactNo"], "relation": "exclusive"},
+    {"members": ["p3_noParentsConcerns15mOk", "p3_noParentsConcerns15mNo"], "relation": "exclusive"},
+    {"members": ["p4_carSeat18mOk", "p4_carSeat18mNo"], "relation": "exclusive"},
+    {"members": ["p4_bathSafetyOk", "p4_bathSafetyNo"], "relation": "exclusive"},
+    {"members": ["p4_safeToysOk", "p4_safeToysNo"], "relation": "exclusive"},
+    {"members": ["p4_parentChild18mOk", "p4_parentChild18mNo"], "relation": "exclusive"},
+    {"members": ["p4_discipline18mOk", "p4_discipline18mNo"], "relation": "exclusive"},
+    {"members": ["p4_pFatigue18mOk", "p4_pFatigue18mNo"], "relation": "exclusive"},
+    {"members": ["p4_highRisk18mOk", "p4_highRisk18mNo"], "relation": "exclusive"},
+    {"members": ["p4_socializing18mOk", "p4_socializing18mNo"], "relation": "exclusive"},
+    {"members": ["p4_dentalCareOk", "p4_dentalCareNo"], "relation": "exclusive"},
+    {"members": ["p4_toiletLearning18mOk", "p4_toiletLearning18mNo"], "relation": "exclusive"},
+    {"members": ["p4_carSeat24mOk", "p4_carSeat24mNo"], "relation": "exclusive"},
+    {"members": ["p4_bikeHelmetsOk", "p4_bikeHelmetsNo"], "relation": "exclusive"},
+    {"members": ["p4_firearmSafetyOk", "p4_firearmSafetyNo"], "relation": "exclusive"},
+    {"members": ["p4_smokeSafetyOk", "p4_smokeSafetyNo"], "relation": "exclusive"},
+    {"members": ["p4_matchesOk", "p4_matchesNo"], "relation": "exclusive"},
+    {"members": ["p4_waterSafetyOk", "p4_waterSafetyNo"], "relation": "exclusive"},
+    {"members": ["p4_parentChild24mOk", "p4_parentChild24mNo"], "relation": "exclusive"},
+    {"members": ["p4_discipline24mOk", "p4_discipline24mNo"], "relation": "exclusive"},
+    {"members": ["p4_highRisk24mOk", "p4_highRisk24mNo"], "relation": "exclusive"},
+    {"members": ["p4_pFatigue24mOk", "p4_pFatigue24mNo"], "relation": "exclusive"},
+    {"members": ["p4_famConflictOk", "p4_famConflictNo"], "relation": "exclusive"},
+    {"members": ["p4_siblingsOk", "p4_siblingsNo"], "relation": "exclusive"},
+    {"members": ["p4_2ndSmokeOk", "p4_2ndSmokeNo"], "relation": "exclusive"},
+    {"members": ["p4_dentalCleaningOk", "p4_dentalCleaningNo"], "relation": "exclusive"},
+    {"members": ["p4_altMedOk", "p4_altMedNo"], "relation": "exclusive"},
+    {"members": ["p4_toiletLearning24mOk", "p4_toiletLearning24mNo"], "relation": "exclusive"},
+    {"members": ["p4_activeOk", "p4_activeNo"], "relation": "exclusive"},
+    {"members": ["p4_socializing24mOk", "p4_socializing24mNo"], "relation": "exclusive"},
+    {"members": ["p4_readingOk", "p4_readingNo"], "relation": "exclusive"},
+    {"members": ["p4_dayCareOk", "p4_dayCareNo"], "relation": "exclusive"},
+    {"members": ["p4_sunExposureOk", "p4_sunExposureNo"], "relation": "exclusive"},
+    {"members": ["p4_pesticidesOk", "p4_pesticidesNo"], "relation": "exclusive"},
+    {"members": ["p4_checkSerumOk", "p4_checkSerumNo"], "relation": "exclusive"},
+    {"members": ["p4_manageableOk", "p4_manageableNo"], "relation": "exclusive"},
+    {"members": ["p4_soothabilityOk", "p4_soothabilityNo"], "relation": "exclusive"},
+    {"members": ["p4_comfortOk", "p4_comfortNo"], "relation": "exclusive"},
+    {"members": ["p4_pointsOk", "p4_pointsNo"], "relation": "exclusive"},
+    {"members": ["p4_getAttnOk", "p4_getAttnNo"], "relation": "exclusive"},
+    {"members": ["p4_pretendPlayOk", "p4_pretendPlayNo"], "relation": "exclusive"},
+    {"members": ["p4_recsNameOk", "p4_recsNameNo"], "relation": "exclusive"},
+    {"members": ["p4_initSpeechOk", "p4_initSpeechNo"], "relation": "exclusive"},
+    {"members": ["p4_3consonantsOk", "p4_3consonantsNo"], "relation": "exclusive"},
+    {"members": ["p4_walksbackOk", "p4_walksbackNo"], "relation": "exclusive"},
+    {"members": ["p4_feedsSelfOk", "p4_feedsSelfNo"], "relation": "exclusive"},
+    {"members": ["p4_removesHatOk", "p4_removesHatNo"], "relation": "exclusive"},
+    {"members": ["p4_noParentsConcerns18mOk", "p4_noParentsConcerns18mNo"], "relation": "exclusive"},
+    {"members": ["p4_newWordsOk", "p4_newWordsNo"], "relation": "exclusive"},
+    {"members": ["p4_2wSentenceOk", "p4_2wSentenceNo"], "relation": "exclusive"},
+    {"members": ["p4_runsOk", "p4_runsNo"], "relation": "exclusive"},
+    {"members": ["p4_smallContainerOk", "p4_smallContainerNo"], "relation": "exclusive"},
+    {"members": ["p4_copiesActionsOk", "p4_copiesActionsNo"], "relation": "exclusive"},
+    {"members": ["p4_newSkillsOk", "p4_newSkillsNo"], "relation": "exclusive"},
+    {"members": ["p4_noParentsConcerns24mOk", "p4_noParentsConcerns24mNo"], "relation": "exclusive"},
+    {"members": ["p4_3directionsOk", "p4_3directionsNo"], "relation": "exclusive"},
+    {"members": ["p4_asksQuestionsOk", "p4_asksQuestionsNo"], "relation": "exclusive"},
+    {"members": ["p4_stands1footOk", "p4_stands1footNo"], "relation": "exclusive"},
+    {"members": ["p4_drawsOk", "p4_drawsNo"], "relation": "exclusive"},
+    {"members": ["p4_toiletTrainedOk", "p4_toiletTrainedNo"], "relation": "exclusive"},
+    {"members": ["p4_tries2comfortOk", "p4_tries2comfortNo"], "relation": "exclusive"},
+    {"members": ["p4_noParentsConcerns48mOk", "p4_noParentsConcerns48mNo"], "relation": "exclusive"},
+    {"members": ["p4_2directionsOk", "p4_2directionsNo"], "relation": "exclusive"},
+    {"members": ["p4_twistslidsOk", "p4_twistslidsNo"], "relation": "exclusive"},
+    {"members": ["p4_turnsPagesOk", "p4_turnsPagesNo"], "relation": "exclusive"},
+    {"members": ["p4_sharesSometimeOk", "p4_sharesSometimeNo"], "relation": "exclusive"},
+    {"members": ["p4_listenMusikOk", "p4_listenMusikNo"], "relation": "exclusive"},
+    {"members": ["p4_noParentsConcerns36mOk", "p4_noParentsConcerns36mNo"], "relation": "exclusive"},
+    {"members": ["p4_counts2tenOk", "p4_counts2tenNo"], "relation": "exclusive"},
+    {"members": ["p4_speaksClearlyOk", "p4_speaksClearlyNo"], "relation": "exclusive"},
+    {"members": ["p4_throwsCatchesOk", "p4_throwsCatchesNo"], "relation": "exclusive"},
+    {"members": ["p4_hops1footOk", "p4_hops1footNo"], "relation": "exclusive"},
+    {"members": ["p4_sharesWillinglyOk", "p4_sharesWillinglyNo"], "relation": "exclusive"},
+    {"members": ["p4_worksAloneOk", "p4_worksAloneNo"], "relation": "exclusive"},
+    {"members": ["p4_separatesOk", "p4_separatesNo"], "relation": "exclusive"},
+    {"members": ["p4_noParentsConcerns60mOk", "p4_noParentsConcerns60mNo"], "relation": "exclusive"}
+  ],
+  "checks": [
+    {
+      "id": "visit-1",
+      "items": ["p1_date1w", "p1_ht1w", "p1_wt1w", "p1_hc1w"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht1w"}},
+              {"answered": {"number": {"item": "p1_ht1w"}}},
+              {"and": [{"ne": [{"item": "p1_ht1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt1w"}},
+              {"answered": {"number": {"item": "p1_wt1w"}}},
+              {"and": [{"ne": [{"item": "p1_wt1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc1w"}},
+              {"answered": {"number": {"item": "p1_hc1w"}}},
+              {"and": [{"ne": [{"item": "p1_hc1w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date1w"}}, {"not": {"anyAnswered": [{"item": "p1_ht1w"}, {"item": "p1_wt1w"}, {"item": "p1_hc1w"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-2",
+      "items": ["p1_date2w", "p1_ht2w", "p1_wt2w", "p1_hc2w"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht2w"}},
+              {"answered": {"number": {"item": "p1_ht2w"}}},
+              {"and": [{"ne": [{"item": "p1_ht2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt2w"}},
+              {"answered": {"number": {"item": "p1_wt2w"}}},
+              {"and": [{"ne": [{"item": "p1_wt2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc2w"}},
+              {"answered": {"number": {"item": "p1_hc2w"}}},
+              {"and": [{"ne": [{"item": "p1_hc2w"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc2w"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date2w"}}, {"not": {"anyAnswered": [{"item": "p1_ht2w"}, {"item": "p1_wt2w"}, {"item": "p1_hc2w"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-3",
+      "items": ["p1_date1m", "p1_ht1m", "p1_wt1m", "p1_hc1m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p1_ht1m"}},
+              {"answered": {"number": {"item": "p1_ht1m"}}},
+              {"and": [{"ne": [{"item": "p1_ht1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_ht1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_wt1m"}},
+              {"answered": {"number": {"item": "p1_wt1m"}}},
+              {"and": [{"ne": [{"item": "p1_wt1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_wt1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p1_hc1m"}},
+              {"answered": {"number": {"item": "p1_hc1m"}}},
+              {"and": [{"ne": [{"item": "p1_hc1m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p1_hc1m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p1_date1m"}}, {"not": {"anyAnswered": [{"item": "p1_ht1m"}, {"item": "p1_wt1m"}, {"item": "p1_hc1m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-4",
+      "items": ["p2_date2m", "p2_ht2m", "p2_wt2m", "p2_hc2m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht2m"}},
+              {"answered": {"number": {"item": "p2_ht2m"}}},
+              {"and": [{"ne": [{"item": "p2_ht2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt2m"}},
+              {"answered": {"number": {"item": "p2_wt2m"}}},
+              {"and": [{"ne": [{"item": "p2_wt2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc2m"}},
+              {"answered": {"number": {"item": "p2_hc2m"}}},
+              {"and": [{"ne": [{"item": "p2_hc2m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc2m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date2m"}}, {"not": {"anyAnswered": [{"item": "p2_ht2m"}, {"item": "p2_wt2m"}, {"item": "p2_hc2m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-5",
+      "items": ["p2_date4m", "p2_ht4m", "p2_wt4m", "p2_hc4m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht4m"}},
+              {"answered": {"number": {"item": "p2_ht4m"}}},
+              {"and": [{"ne": [{"item": "p2_ht4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt4m"}},
+              {"answered": {"number": {"item": "p2_wt4m"}}},
+              {"and": [{"ne": [{"item": "p2_wt4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc4m"}},
+              {"answered": {"number": {"item": "p2_hc4m"}}},
+              {"and": [{"ne": [{"item": "p2_hc4m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc4m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date4m"}}, {"not": {"anyAnswered": [{"item": "p2_ht4m"}, {"item": "p2_wt4m"}, {"item": "p2_hc4m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-6",
+      "items": ["p2_date6m", "p2_ht6m", "p2_wt6m", "p2_hc6m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p2_ht6m"}},
+              {"answered": {"number": {"item": "p2_ht6m"}}},
+              {"and": [{"ne": [{"item": "p2_ht6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_ht6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_wt6m"}},
+              {"answered": {"number": {"item": "p2_wt6m"}}},
+              {"and": [{"ne": [{"item": "p2_wt6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_wt6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p2_hc6m"}},
+              {"answered": {"number": {"item": "p2_hc6m"}}},
+              {"and": [{"ne": [{"item": "p2_hc6m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p2_hc6m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p2_date6m"}}, {"not": {"anyAnswered": [{"item": "p2_ht6m"}, {"item": "p2_wt6m"}, {"item": "p2_hc6m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-7",
+      "items": ["p3_date9m", "p3_ht9m", "p3_wt9m", "p3_hc9m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht9m"}},
+              {"answered": {"number": {"item": "p3_ht9m"}}},
+              {"and": [{"ne": [{"item": "p3_ht9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt9m"}},
+              {"answered": {"number": {"item": "p3_wt9m"}}},
+              {"and": [{"ne": [{"item": "p3_wt9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc9m"}},
+              {"answered": {"number": {"item": "p3_hc9m"}}},
+              {"and": [{"ne": [{"item": "p3_hc9m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc9m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [{"answered": {"item": "p3_date9m"}}, {"not": {"anyAnswered": [{"item": "p3_ht9m"}, {"item": "p3_wt9m"}, {"item": "p3_hc9m"}]}}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-8",
+      "items": ["p3_date12m", "p3_ht12m", "p3_wt12m", "p3_hc12m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht12m"}},
+              {"answered": {"number": {"item": "p3_ht12m"}}},
+              {"and": [{"ne": [{"item": "p3_ht12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt12m"}},
+              {"answered": {"number": {"item": "p3_wt12m"}}},
+              {"and": [{"ne": [{"item": "p3_wt12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc12m"}},
+              {"answered": {"number": {"item": "p3_hc12m"}}},
+              {"and": [{"ne": [{"item": "p3_hc12m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc12m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p3_date12m"}},
+              {"not": {"anyAnswered": [{"item": "p3_ht12m"}, {"item": "p3_wt12m"}, {"item": "p3_hc12m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-9",
+      "items": ["p3_date15m", "p3_ht15m", "p3_wt15m", "p3_hc15m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p3_ht15m"}},
+              {"answered": {"number": {"item": "p3_ht15m"}}},
+              {"and": [{"ne": [{"item": "p3_ht15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_ht15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_wt15m"}},
+              {"answered": {"number": {"item": "p3_wt15m"}}},
+              {"and": [{"ne": [{"item": "p3_wt15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_wt15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p3_hc15m"}},
+              {"answered": {"number": {"item": "p3_hc15m"}}},
+              {"and": [{"ne": [{"item": "p3_hc15m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p3_hc15m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p3_date15m"}},
+              {"not": {"anyAnswered": [{"item": "p3_ht15m"}, {"item": "p3_wt15m"}, {"item": "p3_hc15m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-10",
+      "items": ["p4_date18m", "p4_ht18m", "p4_wt18m", "p4_hc18m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht18m"}},
+              {"answered": {"number": {"item": "p4_ht18m"}}},
+              {"and": [{"ne": [{"item": "p4_ht18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt18m"}},
+              {"answered": {"number": {"item": "p4_wt18m"}}},
+              {"and": [{"ne": [{"item": "p4_wt18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_hc18m"}},
+              {"answered": {"number": {"item": "p4_hc18m"}}},
+              {"and": [{"ne": [{"item": "p4_hc18m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc18m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p4_date18m"}},
+              {"not": {"anyAnswered": [{"item": "p4_ht18m"}, {"item": "p4_wt18m"}, {"item": "p4_hc18m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-11",
+      "items": ["p4_date24m", "p4_ht24m", "p4_wt24m", "p4_hc24m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht24m"}},
+              {"answered": {"number": {"item": "p4_ht24m"}}},
+              {"and": [{"ne": [{"item": "p4_ht24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt24m"}},
+              {"answered": {"number": {"item": "p4_wt24m"}}},
+              {"and": [{"ne": [{"item": "p4_wt24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_hc24m"}},
+              {"answered": {"number": {"item": "p4_hc24m"}}},
+              {"and": [{"ne": [{"item": "p4_hc24m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_hc24m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"answered": {"item": "p4_date24m"}},
+              {"not": {"anyAnswered": [{"item": "p4_ht24m"}, {"item": "p4_wt24m"}, {"item": "p4_hc24m"}]}}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit-12",
+      "items": ["p4_date48m", "p4_ht48m", "p4_wt48m"],
+      "severity": "error",
+      "scope": "edited",
+      "message": "Measurements must be numeric and observation dates for each measurement are required",
+      "valid": {
+        "and": [
+          {
+            "or": [
+              {"missing": {"item": "p4_ht48m"}},
+              {"answered": {"number": {"item": "p4_ht48m"}}},
+              {"and": [{"ne": [{"item": "p4_ht48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_ht48m"}, "0"]}}}]}
+            ]
+          },
+          {
+            "or": [
+              {"missing": {"item": "p4_wt48m"}},
+              {"answered": {"number": {"item": "p4_wt48m"}}},
+              {"and": [{"ne": [{"item": "p4_wt48m"}, "."]}, {"answered": {"number": {"concat": ["0", {"item": "p4_wt48m"}, "0"]}}}]}
+            ]
+          },
+          {"or": [{"answered": {"item": "p4_date48m"}}, {"not": {"anyAnswered": [{"item": "p4_ht48m"}, {"item": "p4_wt48m"}]}}]}
+        ]
+      }
+    }
+  ],
+  "commands": {
+    "printPage1": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page1", "save": "never"}]},
+    "printAll": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "all", "save": "never"}]},
+    "about": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "help",
+          "title": "About Rourke",
+          "items": [
+            {"kind": "element", "tag": "h2", "items": ["The Rourke Baby Record (RBR)"]},
+            {
+              "kind": "element",
+              "tag": "p",
+              "items": [
+                "The Rourke Baby Record (RBR) is an evidence-based health supervision guide for physicians caring for children in the first five years of life. Originally developed in 1979 by Drs. Leslie and James Rourke of Goderich ON and more recently St. John's NL, the newest revision in May 2006 is in collaboration with Dr. Denis Leduc of Montreal, PQ. The RBR is endorsed by the College of Family Physicians of Canada and the Canadian Paediatric Society."
+              ]
+            },
+            {"kind": "element", "tag": "p", "items": ["The major format changes from the previous version of September 2000 are:"]},
+            {
+              "kind": "element",
+              "tag": "ul",
+              "items": [
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": [
+                    "Expansion of visits on 3 guides to 4 to allow more writing space and to add a new optional visit at 15 months to accommodate some immunization preferences/schedules;"
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": ["Major emphasis on the 18-month visit as a critical time for assessment of development."]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": ["Use of the CDC full page growth charts rather than small growth charts on the reverse of the RBR;"]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": [
+                    "Creation of an immunization chart to more easily document immunization rather than trying to record them directly on the RBR."
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": ["Reorganization of the Education & Advice section to avoid omission of issues if a visit is missed."]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": [
+                    "Incorporation of selected evidence-based environmental, literacy, and healthy active living issues as well as updating previous items if indicated;"
+                  ]
+                },
+                {
+                  "kind": "element",
+                  "tag": "li",
+                  "items": ["More detail regarding child development including new evidence-based information on the reverse of Guide 4;"]
+                },
+                {"kind": "element", "tag": "li", "items": ["Incorporation of web-based resources for further information."]}
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "p",
+              "items": [
+                "The May 2006 RBR may be downloaded from this site, or a paper copy obtained by phoning McNeil Consumer Healthcare at 1-800-265-7323."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "lengthWeight": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"derived": "measured"}},
+          "message": "Measurements must be numeric and observation dates for each measurement are required",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "print",
+          "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]},
+          "report": "print",
+          "selection": "lengthWeight",
+          "save": "never"
+        },
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "lengthWeightGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "lengthWeightBoys", "save": "never"}
+      ]
+    },
+    "head": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "alert",
+          "when": {"not": {"derived": "measured"}},
+          "message": "Measurements must be numeric and observation dates for each measurement are required",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {"do": "print", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}, "report": "print", "selection": "head", "save": "never"},
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "headGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "headBoys", "save": "never"}
+      ]
+    },
+    "openNotes": {"readOnly": true, "steps": [{"do": "open", "link": "notes"}]},
+    "clearp1carSeatOk-p1carSeatNo": {"steps": [{"do": "clear", "items": ["p1_carSeatOk", "p1_carSeatNo", "p1_smokeSafetyOk", "p1_smokeSafetyNo"]}]},
+    "clearp1sleepPosOk-p1sleepPosNo": {"steps": [{"do": "clear", "items": ["p1_sleepPosOk", "p1_sleepPosNo"]}]},
+    "clearp1cribSafetyOk-p1cribSafetyNo": {"steps": [{"do": "clear", "items": ["p1_cribSafetyOk", "p1_cribSafetyNo", "p1_hotWaterOk", "p1_hotWaterNo"]}]},
+    "clearp1firearmSafetyOk-p1firearmSafetyNo": {"steps": [{"do": "clear", "items": ["p1_firearmSafetyOk", "p1_firearmSafetyNo", "p1_safeToysOk", "p1_safeToysNo"]}]},
+    "clearp1sleepCryOk-p1sleepCryNo": {"steps": [{"do": "clear", "items": ["p1_sleepCryOk", "p1_sleepCryNo", "p1_bondingOk", "p1_bondingNo"]}]},
+    "clearp1soothabilityOk-p1soothabilityNo": {"steps": [{"do": "clear", "items": ["p1_soothabilityOk", "p1_soothabilityNo", "p1_pFatigueOk", "p1_pFatigueNo"]}]},
+    "clearp1homeVisitOk-p1homeVisitNo": {"steps": [{"do": "clear", "items": ["p1_homeVisitOk", "p1_homeVisitNo", "p1_famConflictOk", "p1_famConflictNo"]}]},
+    "clearp1siblingsOk-p1siblingsNo": {"steps": [{"do": "clear", "items": ["p1_siblingsOk", "p1_siblingsNo"]}]},
+    "clearp12ndSmokeOk-p12ndSmokeNo": {"steps": [{"do": "clear", "items": ["p1_2ndSmokeOk", "p1_2ndSmokeNo", "p1_feverOk", "p1_feverNo"]}]},
+    "clearp1altMedOk-p1altMedNo": {"steps": [{"do": "clear", "items": ["p1_altMedOk", "p1_altMedNo", "p1_tmpControlOk", "p1_tmpControlNo"]}]},
+    "clearp1pacifierOk-p1pacifierNo": {"steps": [{"do": "clear", "items": ["p1_pacifierOk", "p1_pacifierNo", "p1_sunExposureOk", "p1_sunExposureNo"]}]},
+    "clearp1focusGaze1mOk-p1focusGaze1mNo": {"steps": [{"do": "clear", "items": ["p1_focusGaze1mOk", "p1_focusGaze1mNo"]}]},
+    "clearp1startles1mOk-p1startles1mNo": {"steps": [{"do": "clear", "items": ["p1_startles1mOk", "p1_startles1mNo"]}]},
+    "clearp1sucks1mOk-p1sucks1mNo": {"steps": [{"do": "clear", "items": ["p1_sucks1mOk", "p1_sucks1mNo"]}]},
+    "clearp1noParentsConcerns1mOk-p1noParentsConcerns1mNo": {"steps": [{"do": "clear", "items": ["p1_noParentsConcerns1mOk", "p1_noParentsConcerns1mNo"]}]},
+    "printPage2": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page2", "save": "never"}]},
+    "clearp2carSeatOk-p2carSeatNo": {"steps": [{"do": "clear", "items": ["p2_carSeatOk", "p2_carSeatNo", "p2_electricOk", "p2_electricNo", "p2_fallsOk", "p2_fallsNo"]}]},
+    "clearp2sleepPosOk-p2sleepPosNo": {"steps": [{"do": "clear", "items": ["p2_sleepPosOk", "p2_sleepPosNo", "p2_smokeSafetyOk", "p2_smokeSafetyNo"]}]},
+    "clearp2poisonsOk-p2poisonsNo": {
+      "steps": [{"do": "clear", "items": ["p2_poisonsOk", "p2_poisonsNo", "p2_hotWaterOk", "p2_hotWaterNo", "p2_safeToysOk", "p2_safeToysNo"]}]
+    },
+    "clearp2firearmSafetyOk-p2firearmSafetyNo": {"steps": [{"do": "clear", "items": ["p2_firearmSafetyOk", "p2_firearmSafetyNo"]}]},
+    "clearp2sleepCryOk-p2sleepCryNo": {"steps": [{"do": "clear", "items": ["p2_sleepCryOk", "p2_sleepCryNo", "p2_bondingOk", "p2_bondingNo"]}]},
+    "clearp2soothabilityOk-p2soothabilityNo": {"steps": [{"do": "clear", "items": ["p2_soothabilityOk", "p2_soothabilityNo", "p2_pFatigueOk", "p2_pFatigueNo"]}]},
+    "clearp2homeVisitOk-p2homeVisitNo": {"steps": [{"do": "clear", "items": ["p2_homeVisitOk", "p2_homeVisitNo", "p2_famConflictOk", "p2_famConflictNo"]}]},
+    "clearp2siblingsOk-p2siblingsNo": {"steps": [{"do": "clear", "items": ["p2_siblingsOk", "p2_siblingsNo"]}]},
+    "clearp2childCareOk-p2childCareNo": {"steps": [{"do": "clear", "items": ["p2_childCareOk", "p2_childCareNo"]}]},
+    "clearp22ndSmokeOk-p22ndSmokeNo": {"steps": [{"do": "clear", "items": ["p2_2ndSmokeOk", "p2_2ndSmokeNo", "p2_tmpControlOk", "p2_tmpControlNo"]}]},
+    "clearp2teethingOk-p2teethingNo": {"steps": [{"do": "clear", "items": ["p2_teethingOk", "p2_teethingNo", "p2_feverOk", "p2_feverNo"]}]},
+    "clearp2altMedOk-p2altMedNo": {"steps": [{"do": "clear", "items": ["p2_altMedOk", "p2_altMedNo", "p2_sunExposureOk", "p2_sunExposureNo"]}]},
+    "clearp2pacifierOk-p2pacifierNo": {"steps": [{"do": "clear", "items": ["p2_pacifierOk", "p2_pacifierNo", "p2_pesticidesOk", "p2_pesticidesNo"]}]},
+    "clearp2eyesOk-p2eyesNo": {"steps": [{"do": "clear", "items": ["p2_eyesOk", "p2_eyesNo"]}]},
+    "clearp2soundsOk-p2soundsNo": {"steps": [{"do": "clear", "items": ["p2_soundsOk", "p2_soundsNo"]}]},
+    "clearp2headUpOk-p2headUpNo": {"steps": [{"do": "clear", "items": ["p2_headUpOk", "p2_headUpNo"]}]},
+    "clearp2cuddledOk-p2cuddledNo": {"steps": [{"do": "clear", "items": ["p2_cuddledOk", "p2_cuddledNo"]}]},
+    "clearp2smilesOk-p2smilesNo": {"steps": [{"do": "clear", "items": ["p2_smilesOk", "p2_smilesNo"]}]},
+    "clearp2noParentsConcerns2mOk-p2noParentsConcerns2mNo": {"steps": [{"do": "clear", "items": ["p2_noParentsConcerns2mOk", "p2_noParentsConcerns2mNo"]}]},
+    "clearp2turnsHeadOk-p2turnsHeadNo": {"steps": [{"do": "clear", "items": ["p2_turnsHeadOk", "p2_turnsHeadNo"]}]},
+    "clearp2laughsOk-p2laughsNo": {"steps": [{"do": "clear", "items": ["p2_laughsOk", "p2_laughsNo"]}]},
+    "clearp2headSteadyOk-p2headSteadyNo": {"steps": [{"do": "clear", "items": ["p2_headSteadyOk", "p2_headSteadyNo"]}]},
+    "clearp2graspOk-p2graspNo": {"steps": [{"do": "clear", "items": ["p2_graspOk", "p2_graspNo"]}]},
+    "clearp2noParentsConcerns4mOk-p2noParentsConcerns4mNo": {"steps": [{"do": "clear", "items": ["p2_noParentsConcerns4mOk", "p2_noParentsConcerns4mNo"]}]},
+    "clearp2movingObjOk-p2movingObjNo": {"steps": [{"do": "clear", "items": ["p2_movingObjOk", "p2_movingObjNo"]}]},
+    "clearp2looksOk-p2looksNo": {"steps": [{"do": "clear", "items": ["p2_looksOk", "p2_looksNo"]}]},
+    "clearp2babblesOk-p2babblesNo": {"steps": [{"do": "clear", "items": ["p2_babblesOk", "p2_babblesNo"]}]},
+    "clearp2rollsOk-p2rollsNo": {"steps": [{"do": "clear", "items": ["p2_rollsOk", "p2_rollsNo"]}]},
+    "clearp2sitsOk-p2sitsNo": {"steps": [{"do": "clear", "items": ["p2_sitsOk", "p2_sitsNo"]}]},
+    "clearp2handToMouthOk-p2handToMouthNo": {"steps": [{"do": "clear", "items": ["p2_handToMouthOk", "p2_handToMouthNo"]}]},
+    "clearp2noParentsConcerns6mOk-p2noParentsConcerns6mNo": {"steps": [{"do": "clear", "items": ["p2_noParentsConcerns6mOk", "p2_noParentsConcerns6mNo"]}]},
+    "printPage3": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page3", "save": "never"}]},
+    "clearp3carSeatOk-p3carSeatNo": {"steps": [{"do": "clear", "items": ["p3_carSeatOk", "p3_carSeatNo", "p3_smokeSafetyOk", "p3_smokeSafetyNo"]}]},
+    "clearp3electricOk-p3electricNo": {"steps": [{"do": "clear", "items": ["p3_electricOk", "p3_electricNo"]}]},
+    "clearp3poisonsOk-p3poisonsNo": {"steps": [{"do": "clear", "items": ["p3_poisonsOk", "p3_poisonsNo", "p3_hotWaterOk", "p3_hotWaterNo", "p3_fallsOk", "p3_fallsNo"]}]},
+    "clearp3firearmSafetyOk-p3firearmSafetyNo": {"steps": [{"do": "clear", "items": ["p3_firearmSafetyOk", "p3_firearmSafetyNo", "p3_safeToysOk", "p3_safeToysNo"]}]},
+    "clearp3sleepCryOk-p3sleepCryNo": {"steps": [{"do": "clear", "items": ["p3_sleepCryOk", "p3_sleepCryNo", "p3_parentingOk", "p3_parentingNo"]}]},
+    "clearp3pFatigueOk-p3pFatigueNo": {"steps": [{"do": "clear", "items": ["p3_pFatigueOk", "p3_pFatigueNo"]}]},
+    "clearp3soothabilityOk-p3soothabilityNo": {"steps": [{"do": "clear", "items": ["p3_soothabilityOk", "p3_soothabilityNo", "p3_famConflictOk", "p3_famConflictNo"]}]},
+    "clearp3homeVisitOk-p3homeVisitNo": {"steps": [{"do": "clear", "items": ["p3_homeVisitOk", "p3_homeVisitNo", "p3_siblingsOk", "p3_siblingsNo"]}]},
+    "clearp3childCareOk-p3childCareNo": {"steps": [{"do": "clear", "items": ["p3_childCareOk", "p3_childCareNo"]}]},
+    "clearp32ndSmokeOk-p32ndSmokeNo": {"steps": [{"do": "clear", "items": ["p3_2ndSmokeOk", "p3_2ndSmokeNo", "p3_feverOk", "p3_feverNo"]}]},
+    "clearp3teethingOk-p3teethingNo": {
+      "steps": [{"do": "clear", "items": ["p3_teethingOk", "p3_teethingNo", "p3_activeOk", "p3_activeNo", "p3_sunExposureOk", "p3_sunExposureNo"]}]
+    },
+    "clearp3altMedOk-p3altMedNo": {
+      "steps": [{"do": "clear", "items": ["p3_altMedOk", "p3_altMedNo", "p3_readingOk", "p3_readingNo", "p3_checkSerumOk", "p3_checkSerumNo"]}]
+    },
+    "clearp3pacifierOk-p3pacifierNo": {
+      "steps": [{"do": "clear", "items": ["p3_pacifierOk", "p3_pacifierNo", "p3_footwearOk", "p3_footwearNo", "p3_pesticidesOk", "p3_pesticidesNo"]}]
+    },
+    "clearp3hiddenToyOk-p3hiddenToyNo": {"steps": [{"do": "clear", "items": ["p3_hiddenToyOk", "p3_hiddenToyNo"]}]},
+    "clearp3soundsOk-p3soundsNo": {"steps": [{"do": "clear", "items": ["p3_soundsOk", "p3_soundsNo"]}]},
+    "clearp3makeSoundsOk-p3makeSoundsNo": {"steps": [{"do": "clear", "items": ["p3_makeSoundsOk", "p3_makeSoundsNo"]}]},
+    "clearp3sitsOk-p3sitsNo": {"steps": [{"do": "clear", "items": ["p3_sitsOk", "p3_sitsNo"]}]},
+    "clearp3standsOk-p3standsNo": {"steps": [{"do": "clear", "items": ["p3_standsOk", "p3_standsNo"]}]},
+    "clearp3thumbOk-p3thumbNo": {"steps": [{"do": "clear", "items": ["p3_thumbOk", "p3_thumbNo"]}]},
+    "clearp3pickedupOk-p3pickedupNo": {"steps": [{"do": "clear", "items": ["p3_pickedupOk", "p3_pickedupNo"]}]},
+    "clearp3noParentsConcerns9mOk-p3noParentsConcerns9mNo": {"steps": [{"do": "clear", "items": ["p3_noParentsConcerns9mOk", "p3_noParentsConcerns9mNo"]}]},
+    "clearp3respondsOk-p3respondsNo": {"steps": [{"do": "clear", "items": ["p3_respondsOk", "p3_respondsNo"]}]},
+    "clearp3simpleRequestsOk-p3simpleRequestsNo": {"steps": [{"do": "clear", "items": ["p3_simpleRequestsOk", "p3_simpleRequestsNo"]}]},
+    "clearp3chattersOk-p3chattersNo": {"steps": [{"do": "clear", "items": ["p3_chattersOk", "p3_chattersNo"]}]},
+    "clearp3shufflesOk-p3shufflesNo": {"steps": [{"do": "clear", "items": ["p3_shufflesOk", "p3_shufflesNo"]}]},
+    "clearp3pull2standOk-p3pull2standNo": {"steps": [{"do": "clear", "items": ["p3_pull2standOk", "p3_pull2standNo"]}]},
+    "clearp3emotionsOk-p3emotionsNo": {"steps": [{"do": "clear", "items": ["p3_emotionsOk", "p3_emotionsNo"]}]},
+    "clearp3noParentsConcerns12mOk-p3noParentsConcerns12mNo": {"steps": [{"do": "clear", "items": ["p3_noParentsConcerns12mOk", "p3_noParentsConcerns12mNo"]}]},
+    "clearp3says2wordsOk-p3says2wordsNo": {"steps": [{"do": "clear", "items": ["p3_says2wordsOk", "p3_says2wordsNo"]}]},
+    "clearp3reachesOk-p3reachesNo": {"steps": [{"do": "clear", "items": ["p3_reachesOk", "p3_reachesNo"]}]},
+    "clearp3fingerFoodsOk-p3fingerFoodsNo": {"steps": [{"do": "clear", "items": ["p3_fingerFoodsOk", "p3_fingerFoodsNo"]}]},
+    "clearp3crawlsStairsOk-p3crawlsStairsNo": {"steps": [{"do": "clear", "items": ["p3_crawlsStairsOk", "p3_crawlsStairsNo"]}]},
+    "clearp3squatsOk-p3squatsNo": {"steps": [{"do": "clear", "items": ["p3_squatsOk", "p3_squatsNo"]}]},
+    "clearp3tieShoesOk-p3tieShoesNo": {"steps": [{"do": "clear", "items": ["p3_tieShoesOk", "p3_tieShoesNo"]}]},
+    "clearp3stacks2blocksOk-p3stacks2blocksNo": {"steps": [{"do": "clear", "items": ["p3_stacks2blocksOk", "p3_stacks2blocksNo"]}]},
+    "clearp3howToReactOk-p3howToReactNo": {"steps": [{"do": "clear", "items": ["p3_howToReactOk", "p3_howToReactNo"]}]},
+    "clearp3noParentsConcerns15mOk-p3noParentsConcerns15mNo": {"steps": [{"do": "clear", "items": ["p3_noParentsConcerns15mOk", "p3_noParentsConcerns15mNo"]}]},
+    "printPage4": {"readOnly": true, "steps": [{"do": "print", "report": "print", "selection": "page4", "save": "never"}]},
+    "clearp4carSeat18mOk-p4carSeat18mNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": ["p4_carSeat18mOk", "p4_carSeat18mNo", "p4_bathSafetyOk", "p4_bathSafetyNo", "p4_safeToysOk", "p4_safeToysNo"]
+        }
+      ]
+    },
+    "clearp4parentChild18mOk-p4parentChild18mNo": {"steps": [{"do": "clear", "items": ["p4_parentChild18mOk", "p4_parentChild18mNo", "p4_discipline18mOk", "p4_discipline18mNo"]}]},
+    "clearp4pFatigue18mOk-p4pFatigue18mNo": {"steps": [{"do": "clear", "items": ["p4_pFatigue18mOk", "p4_pFatigue18mNo", "p4_highRisk18mOk", "p4_highRisk18mNo"]}]},
+    "clearp4socializing18mOk-p4socializing18mNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_socializing18mOk",
+            "p4_socializing18mNo",
+            "p4_dentalCareOk",
+            "p4_dentalCareNo",
+            "p4_toiletLearning18mOk",
+            "p4_toiletLearning18mNo"
+          ]
+        }
+      ]
+    },
+    "clearp4carSeat24mOk-p4carSeat24mNo": {"steps": [{"do": "clear", "items": ["p4_carSeat24mOk", "p4_carSeat24mNo", "p4_smokeSafetyOk", "p4_smokeSafetyNo"]}]},
+    "clearp4bikeHelmetsOk-p4bikeHelmetsNo": {"steps": [{"do": "clear", "items": ["p4_bikeHelmetsOk", "p4_bikeHelmetsNo", "p4_matchesOk", "p4_matchesNo"]}]},
+    "clearp4firearmSafetyOk-p4firearmSafetyNo": {"steps": [{"do": "clear", "items": ["p4_firearmSafetyOk", "p4_firearmSafetyNo", "p4_waterSafetyOk", "p4_waterSafetyNo"]}]},
+    "clearp4parentChild24mOk-p4parentChild24mNo": {"steps": [{"do": "clear", "items": ["p4_parentChild24mOk", "p4_parentChild24mNo", "p4_pFatigue24mOk", "p4_pFatigue24mNo"]}]},
+    "clearp4discipline24mOk-p4discipline24mNo": {"steps": [{"do": "clear", "items": ["p4_discipline24mOk", "p4_discipline24mNo", "p4_famConflictOk", "p4_famConflictNo"]}]},
+    "clearp4highRisk24mOk-p4highRisk24mNo": {"steps": [{"do": "clear", "items": ["p4_highRisk24mOk", "p4_highRisk24mNo", "p4_siblingsOk", "p4_siblingsNo"]}]},
+    "clearp42ndSmokeOk-p42ndSmokeNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": ["p4_2ndSmokeOk", "p4_2ndSmokeNo", "p4_altMedOk", "p4_altMedNo", "p4_activeOk", "p4_activeNo", "p4_dayCareOk", "p4_dayCareNo"]
+        }
+      ]
+    },
+    "clearp4dentalCleaningOk-p4dentalCleaningNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_dentalCleaningOk",
+            "p4_dentalCleaningNo",
+            "p4_toiletLearning24mOk",
+            "p4_toiletLearning24mNo",
+            "p4_socializing24mOk",
+            "p4_socializing24mNo"
+          ]
+        }
+      ]
+    },
+    "clearp4readingOk-p4readingNo": {"steps": [{"do": "clear", "items": ["p4_readingOk", "p4_readingNo"]}]},
+    "clearp4sunExposureOk-p4sunExposureNo": {"steps": [{"do": "clear", "items": ["p4_sunExposureOk", "p4_sunExposureNo", "p4_checkSerumOk", "p4_checkSerumNo"]}]},
+    "clearp4pesticidesOk-p4pesticidesNo": {"steps": [{"do": "clear", "items": ["p4_pesticidesOk", "p4_pesticidesNo"]}]},
+    "clearp4manageableOk-p4manageableNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": ["p4_manageableOk", "p4_manageableNo", "p4_soothabilityOk", "p4_soothabilityNo", "p4_comfortOk", "p4_comfortNo"]
+        }
+      ]
+    },
+    "clearp4pointsOk-p4pointsNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_pointsOk",
+            "p4_pointsNo",
+            "p4_getAttnOk",
+            "p4_getAttnNo",
+            "p4_pretendPlayOk",
+            "p4_pretendPlayNo",
+            "p4_recsNameOk",
+            "p4_recsNameNo",
+            "p4_initSpeechOk",
+            "p4_initSpeechNo",
+            "p4_3consonantsOk",
+            "p4_3consonantsNo"
+          ]
+        }
+      ]
+    },
+    "clearp4walksbackOk-p4walksbackNo": {"steps": [{"do": "clear", "items": ["p4_walksbackOk", "p4_walksbackNo", "p4_feedsSelfOk", "p4_feedsSelfNo"]}]},
+    "clearp4removesHatOk-p4removesHatNo": {"steps": [{"do": "clear", "items": ["p4_removesHatOk", "p4_removesHatNo", "p4_noParentsConcerns18mOk", "p4_noParentsConcerns18mNo"]}]},
+    "clearp4newWordsOk-p4newWordsNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_newWordsOk",
+            "p4_newWordsNo",
+            "p4_2wSentenceOk",
+            "p4_2wSentenceNo",
+            "p4_runsOk",
+            "p4_runsNo",
+            "p4_smallContainerOk",
+            "p4_smallContainerNo",
+            "p4_copiesActionsOk",
+            "p4_copiesActionsNo",
+            "p4_newSkillsOk",
+            "p4_newSkillsNo",
+            "p4_noParentsConcerns24mOk",
+            "p4_noParentsConcerns24mNo"
+          ]
+        }
+      ]
+    },
+    "clearp43directionsOk-p43directionsNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_3directionsOk",
+            "p4_3directionsNo",
+            "p4_asksQuestionsOk",
+            "p4_asksQuestionsNo",
+            "p4_stands1footOk",
+            "p4_stands1footNo",
+            "p4_drawsOk",
+            "p4_drawsNo",
+            "p4_toiletTrainedOk",
+            "p4_toiletTrainedNo",
+            "p4_tries2comfortOk",
+            "p4_tries2comfortNo",
+            "p4_noParentsConcerns48mOk",
+            "p4_noParentsConcerns48mNo"
+          ]
+        }
+      ]
+    },
+    "clearp42directionsOk-p42directionsNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_2directionsOk",
+            "p4_2directionsNo",
+            "p4_twistslidsOk",
+            "p4_twistslidsNo",
+            "p4_turnsPagesOk",
+            "p4_turnsPagesNo",
+            "p4_sharesSometimeOk",
+            "p4_sharesSometimeNo",
+            "p4_listenMusikOk",
+            "p4_listenMusikNo",
+            "p4_noParentsConcerns36mOk",
+            "p4_noParentsConcerns36mNo"
+          ]
+        }
+      ]
+    },
+    "clearp4counts2tenOk-p4counts2tenNo": {
+      "steps": [
+        {
+          "do": "clear",
+          "items": [
+            "p4_counts2tenOk",
+            "p4_counts2tenNo",
+            "p4_speaksClearlyOk",
+            "p4_speaksClearlyNo",
+            "p4_throwsCatchesOk",
+            "p4_throwsCatchesNo",
+            "p4_hops1footOk",
+            "p4_hops1footNo",
+            "p4_sharesWillinglyOk",
+            "p4_sharesWillinglyNo",
+            "p4_worksAloneOk",
+            "p4_worksAloneNo",
+            "p4_separatesOk",
+            "p4_separatesNo",
+            "p4_noParentsConcerns60mOk",
+            "p4_noParentsConcerns60mNo"
+          ]
+        }
+      ]
+    },
+    "toggleToday": {
+      "arguments": {"date": "item"},
+      "steps": [{"do": "assign", "assign": [{"item": {"var": "date"}, "value": {"if": [{"answered": {"var": "date"}}, null, {"fact": "today"}]}}]}]
+    },
+    "toCentimetres": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "not": {
+              "and": [
+                {
+                  "or": [
+                    {"eq": [{"var": "answer"}, {"concat": [{"at": [{"split": [{"var": "answer"}, "'"]}, 0]}, "'"]}]},
+                    {
+                      "eq": [
+                        {"var": "answer"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            "'",
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {"var": "answer"},
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            "'",
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]},
+                            "\""
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "answered": {
+                        "text": {
+                          "round": [
+                            {
+                              "add": [
+                                {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                                {
+                                  "mul": [
+                                    {
+                                      "number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                                    },
+                                    2.54
+                                  ]
+                                }
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "consistsOf": [
+                        {
+                          "concat": [
+                            {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                            {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}
+                          ]
+                        },
+                        "0123456789."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "message": "You must enter height in feet'inches format for conversion",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"at": [{"split": [{"var": "answer"}, "'"]}, 0]},
+                " feet ",
+                {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]},
+                " inch(es) to ",
+                {
+                  "text": {
+                    "round": [
+                      {
+                        "add": [
+                          {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                          {
+                            "mul": [
+                              {"number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}},
+                              2.54
+                            ]
+                          }
+                        ]
+                      },
+                      1
+                    ]
+                  }
+                },
+                "cm?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [
+            {
+              "item": {"var": "answer"},
+              "value": {
+                "text": {
+                  "round": [
+                    {
+                      "add": [
+                        {"mul": [{"number": {"at": [{"split": [{"var": "answer"}, "'"]}, 0]}}, 30.48]},
+                        {
+                          "mul": [
+                            {"number": {"first": [{"at": [{"split": [{"at": [{"split": [{"var": "answer"}, "'"]}, 1]}, "\""]}, 0]}, "0"]}},
+                            2.54
+                          ]
+                        }
+                      ]
+                    },
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "toKilograms": {
+      "arguments": {"answer": "item"},
+      "steps": [
+        {
+          "do": "alert",
+          "when": {
+            "not": {
+              "and": [
+                {"answered": {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}}},
+                {"consistsOf": [{"concat": [{"var": "answer"}]}, "0123456789."]}
+              ]
+            }
+          },
+          "message": "Enter a weight in pounds, such as 7.9.",
+          "stop": true
+        },
+        {
+          "do": "confirm",
+          "message": {
+            "value": {
+              "concat": [
+                "Are you sure you want to change ",
+                {"var": "answer"},
+                " pounds to ",
+                {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}},
+                "kg?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "assign",
+          "assign": [{"item": {"var": "answer"}, "value": {"text": {"round": [{"mul": [{"number": {"var": "answer"}}, 0.4536]}, 1]}}}]
+        }
+      ]
+    }
+  },
+  "events": [
+    {"on": "doubleClick", "items": ["p1_date1w"], "command": {"name": "toggleToday", "with": {"date": "p1_date1w"}}},
+    {"on": "doubleClick", "items": ["p1_date2w"], "command": {"name": "toggleToday", "with": {"date": "p1_date2w"}}},
+    {"on": "doubleClick", "items": ["p1_date1m"], "command": {"name": "toggleToday", "with": {"date": "p1_date1m"}}},
+    {"on": "doubleClick", "items": ["p2_date2m"], "command": {"name": "toggleToday", "with": {"date": "p2_date2m"}}},
+    {"on": "doubleClick", "items": ["p2_date4m"], "command": {"name": "toggleToday", "with": {"date": "p2_date4m"}}},
+    {"on": "doubleClick", "items": ["p2_date6m"], "command": {"name": "toggleToday", "with": {"date": "p2_date6m"}}},
+    {"on": "doubleClick", "items": ["p3_date9m"], "command": {"name": "toggleToday", "with": {"date": "p3_date9m"}}},
+    {"on": "doubleClick", "items": ["p3_date12m"], "command": {"name": "toggleToday", "with": {"date": "p3_date12m"}}},
+    {"on": "doubleClick", "items": ["p3_date15m"], "command": {"name": "toggleToday", "with": {"date": "p3_date15m"}}},
+    {"on": "doubleClick", "items": ["p4_date18m"], "command": {"name": "toggleToday", "with": {"date": "p4_date18m"}}},
+    {"on": "doubleClick", "items": ["p4_date24m"], "command": {"name": "toggleToday", "with": {"date": "p4_date24m"}}},
+    {"on": "doubleClick", "items": ["p4_date48m"], "command": {"name": "toggleToday", "with": {"date": "p4_date48m"}}},
+    {
+      "on": "doubleClick",
+      "items": [
+        "c_length",
+        "c_headCirc",
+        "p1_ht1w",
+        "p1_hc1w",
+        "p1_ht2w",
+        "p1_hc2w",
+        "p1_ht1m",
+        "p1_hc1m",
+        "p2_ht2m",
+        "p2_hc2m",
+        "p2_ht4m",
+        "p2_hc4m",
+        "p2_ht6m",
+        "p2_hc6m",
+        "p3_ht9m",
+        "p3_hc9m",
+        "p3_ht12m",
+        "p3_hc12m",
+        "p3_ht15m",
+        "p3_hc15m",
+        "p4_ht18m",
+        "p4_hc18m",
+        "p4_ht24m",
+        "p4_hc24m",
+        "p4_ht48m"
+      ],
+      "command": {"name": "toCentimetres", "with": {"answer": {"var": "item"}}}
+    },
+    {
+      "on": "doubleClick",
+      "items": [
+        "c_birthWeight",
+        "c_dischargeWeight",
+        "p1_wt1w",
+        "p1_wt2w",
+        "p1_wt1m",
+        "p2_wt2m",
+        "p2_wt4m",
+        "p2_wt6m",
+        "p3_wt9m",
+        "p3_wt12m",
+        "p3_wt15m",
+        "p4_wt18m",
+        "p4_wt24m",
+        "p4_wt48m"
+      ],
+      "command": {"name": "toKilograms", "with": {"answer": {"var": "item"}}}
+    },
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date1w"], "command": {"name": "toggleToday", "with": {"date": "p1_date1w"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date2w"], "command": {"name": "toggleToday", "with": {"date": "p1_date2w"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p1_date1m"], "command": {"name": "toggleToday", "with": {"date": "p1_date1m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date2m"], "command": {"name": "toggleToday", "with": {"date": "p2_date2m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date4m"], "command": {"name": "toggleToday", "with": {"date": "p2_date4m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p2_date6m"], "command": {"name": "toggleToday", "with": {"date": "p2_date6m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date9m"], "command": {"name": "toggleToday", "with": {"date": "p3_date9m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date12m"], "command": {"name": "toggleToday", "with": {"date": "p3_date12m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p3_date15m"], "command": {"name": "toggleToday", "with": {"date": "p3_date15m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date18m"], "command": {"name": "toggleToday", "with": {"date": "p4_date18m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date24m"], "command": {"name": "toggleToday", "with": {"date": "p4_date24m"}}},
+    {"on": "key", "key": "Alt+Enter", "items": ["p4_date48m"], "command": {"name": "toggleToday", "with": {"date": "p4_date48m"}}},
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": [
+        "c_length",
+        "c_headCirc",
+        "p1_ht1w",
+        "p1_hc1w",
+        "p1_ht2w",
+        "p1_hc2w",
+        "p1_ht1m",
+        "p1_hc1m",
+        "p2_ht2m",
+        "p2_hc2m",
+        "p2_ht4m",
+        "p2_hc4m",
+        "p2_ht6m",
+        "p2_hc6m",
+        "p3_ht9m",
+        "p3_hc9m",
+        "p3_ht12m",
+        "p3_hc12m",
+        "p3_ht15m",
+        "p3_hc15m",
+        "p4_ht18m",
+        "p4_hc18m",
+        "p4_ht24m",
+        "p4_hc24m",
+        "p4_ht48m"
+      ],
+      "command": {"name": "toCentimetres", "with": {"answer": {"var": "item"}}}
+    },
+    {
+      "on": "key",
+      "key": "Alt+Enter",
+      "items": [
+        "c_birthWeight",
+        "c_dischargeWeight",
+        "p1_wt1w",
+        "p1_wt2w",
+        "p1_wt1m",
+        "p2_wt2m",
+        "p2_wt4m",
+        "p2_wt6m",
+        "p3_wt9m",
+        "p3_wt12m",
+        "p3_wt15m",
+        "p4_wt18m",
+        "p4_wt24m",
+        "p4_wt48m"
+      ],
+      "command": {"name": "toKilograms", "with": {"answer": {"var": "item"}}}
+    }
+  ],
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {"notes": {"to": "asset", "with": {"path": "assets/notes.pdf"}, "asset": "assets/notes.pdf"}}
+}

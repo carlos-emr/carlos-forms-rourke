@@ -4470,7 +4470,7 @@
               {
                "kind": "cell",
                "items": [
-                "Sucks card card-body bg-body-tertiary on nipple"
+                "Sucks well on nipple"
                ]
               }
              ]
@@ -13919,5 +13919,11 @@
     }
    ]
   }
+ ],
+ "actions": [
+  "save",
+  "saveExit",
+  "exit",
+  "browserPrint"
  ]
 }
