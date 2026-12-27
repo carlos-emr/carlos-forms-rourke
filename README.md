@@ -15,7 +15,7 @@ The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). Al
 
 ## Build and install
 
-Release 3.0.1 declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
+Rourke 2009 version 3.0.2 retains 288 historical BC fields under their original names. It displays stored numbers including zero separately from current questions. The nine flags without a confirmed meaning use their raw identifiers. The remaining editions are at 3.0.1. Each ZIP declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
 translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
 payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 

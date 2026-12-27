@@ -28,7 +28,7 @@
     }
   },
   "earlier": {
-    "why": "The original table of April 2011 has these check boxes. Its change of 26 May 2011 renamed each of them to the column beside it, but a table made by the original installation for British Columbia still has the old names. Today's \"concerns\" does not have to mean what \"no\" meant then, so an old answer is shown with its old word and never becomes an answer of today. Nine columns have no counterpart and nothing says what a tick in them meant (RQ-01): they are shown as topic, age and \"ticked\", never as OK, concerns or done.",
+    "why": "The older BC table has 288 flags with no current question. Retain each original column and show its stored number, including zero. A missing value stays missing. A historical No does not establish a current concern. The nine fields without an established interpretation use their original identifiers only.",
     "columns": {
       "p1_stoolUrine1wNo": "p1_stoolUrine1wOkConcerns",
       "p1_stoolUrine2wNo": "p1_stoolUrine2wOkConcerns",
