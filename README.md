@@ -16,42 +16,45 @@ The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). Al
 
 ## Build and install
 
-Rourke 2009 is at 3.0.4 and the other four editions are at 3.0.3. These packages require CARLOS with
+Rourke 2009 is at 3.0.5 and the other four editions are at 3.0.3. These packages require CARLOS with
 `registration.chartExport` support. The chart export uses the existing four-guide selection for 2006, 2009,
 2017 and 2020, and the answers sheet for 2000. It excludes growth charts. Install the updated engine first.
 
 ### 2009 XML review
 
-The 2009 draft also needs an engine supporting `exports.json`, `wholeText`, `birthMonth`,
-patient code translations and `ifUnticked`. It describes one `cdsrourke` patient document per current
-record. It is for synthetic comparison only. Keep the legacy export available.
+**Synthetic review only.** Keep the legacy export available. Install the engine in
+[CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676) before testing this draft.
+The 2009 format exports one `cdsrourke` document per current record. It uses the 2011
+schema and data types and this edition’s own questions and labels. No schema, Java
+mapping or runtime code is included here.
 
-The mapping was written from the 2011 schema, its type definitions and this edition’s own item IDs
-and labels. No schema, Java mapping or runtime code is included here. Of the 472 possible XML
-destinations, 432 have rules. These include 344 groups with an explicit default defined by
-the receiving schema. The other 40 lack an unambiguous match, including earlier developmental
-milestones and five separate screening numbers. One free-text response cannot reliably identify
-five independent numeric values. Do not assign those results from a similar question.
+There are 468 rules for all 472 destinations. Of these, 344 tick groups declare a default.
+Thirty-five further destinations lack a corresponding assessment. They use the receiving
+schema’s explicit unassessed code. Five screening slots share a single free-text question.
+Only an explicit list of distinct numbers from 1 through 17 populates them. A short list
+leaves unused slots absent. Prose, ranges, duplicates or more than five numbers leave the
+entire answer in reconciliation. The schema requires every slot.
 
-One synthetic comparison ran the unchanged legacy action and the installed package writer against
-the same saved answers. The table compares leaf names and text before normalizing dates. Each
-test uses the indicated tick when present in a group, along with scalar values. The sparse case has
-only the first birth-remarks tick.
+The following comparisons ran the unchanged legacy action and package writer over the
+same invented answers. They compare exact element names, text and nil markers. The sparse
+case contains only the first birth-remarks tick. The next four cases select the specified
+tick wherever present, with identical scalar inputs. The last three add the visible history,
+a decimal birth weight and a screening response to the first-tick case.
 
-| Fixture | Equal fields | Different values | Legacy only | Package only |
-|---|---:|---:|---:|---:|
-| Sparse | 324 | 24 | 60 | 2 |
-| First | 416 | 14 | 35 | 2 |
-| Second | 414 | 16 | 35 | 2 |
-| Third | 389 | 38 | 35 | 2 |
-| Fourth | 388 | 37 | 35 | 2 |
+| Fixture | Equal fields | Different values | Legacy only | Package only | Package passes 2011 schema |
+|---|---:|---:|---:|---:|---|
+| Sparse | 371 | 37 | 0 | 2 | No |
+| First | 443 | 22 | 0 | 2 | No |
+| Second | 441 | 24 | 0 | 2 | No |
+| Third | 434 | 28 | 0 | 2 | No |
+| Fourth | 433 | 27 | 0 | 2 | No |
+| Five screening items | 443 | 22 | 0 | 7 | Yes |
+| Two screening items | 443 | 22 | 0 | 4 | No |
+| Free-text range | 443 | 22 | 0 | 2 | No |
 
-The comparison found differences in risk and nutrition codes, family history, the spelling of
-dates (the old output adds a time-zone suffix), empty elements and older developmental defaults.
-The package writes `FONT2M` and `WSHF15M` where the comparison export produced neither.
-A first-ticked field can represent only one response. Check the accompanying omitted-answer list
-and the complete chart summary. Do not infer a clinical result from an omitted field. Review the
-disagreements with the receiving party and rerun comparisons before considering a clinic release.
+None of the eight legacy documents passed the schema. None of the eight pairs matched
+field for field. See the [review worksheet](docs/2009-clinical-review.md) for the 65 distinct
+differences, reproduction steps and decisions required before a clinic release.
 
 The previous releases correct translated labels and units and identify
 the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for

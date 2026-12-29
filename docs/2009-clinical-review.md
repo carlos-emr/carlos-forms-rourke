@@ -1,0 +1,114 @@
+<!--
+Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+# Rourke 2009 XML clinical review
+
+**Open for review. Use invented records only.** For each decision, record the reviewer,
+date, rationale, package version, schema revision and test evidence. This worksheet
+covers the [draft XML rules](../authoring/rourke-2009/exports.json). The four printed
+guides and chart data summary are separate from this XML.
+
+## Which questions did the 2009 edition ask?
+
+Compare the [displayed wording](../authoring/rourke-2009/locale/en.json) and
+[visit layout](../authoring/rourke-2009/layout.json) with the **2011** patient schema
+and data types. A similar question at a different age cannot establish an assessment.
+For each of the 35 destinations below, can the recipient accept the schema's activity
+default `2` (not discussed) when the edition lacks an equivalent question? The proposed
+`unassessed` rule makes that distinction explicit in the package. The XML code alone
+cannot tell the recipient why an assessment is absent.
+
+| Visit | Proposed unassessed destinations | Evidence to check |
+| --- | --- | --- |
+| 1 week to 1 month | `ABPO1W1M` | Family conflict does not establish abuse potential. |
+| 2 months | `VASC2M`, `HHU2M`, `ETC2M` | Coos, prone head lift and calming by touch differ from varied cries, head control at the shoulder and enjoying cuddles. |
+| 4 months | `THTS4M`, `LSAP4M`, `GRRE4M` | Turning to sound and reaching appear at 6 months. Responsive laughter has no specified audience. Holding an object placed in the hand does not establish reaching. |
+| 6 months | `FMVO6M`, `LDNS6M`, `BBLS6M`, `ROLL6M`, `HTTM6M` | Tracking appears earlier and babbling later. Head turning, a side roll and reaching leave gaze at a new sound, a full roll and mouthing unconfirmed. |
+| 9 months | `RPUH9M` | No displayed question specifies reaching to be picked up. |
+| 12 months | `CHAT12M`, `SHOEM12M` | Does `p3_says3words` establish conversational use? Separation distress alone gives no range of emotions. |
+| 15 months | `TMW15M`, `GSMS15M`, `RESOK15M`, `STAC2B15M`, `LORX15M` | A child below the five-word threshold may still attempt two words. Hat or sock removal and gaze following occur at other ages. No sound with pointing or block stacking item here. |
+| 18 months | `P3BP18M`, `PRPL18M`, `IMI18M`, `TCON18M`, `WABA18M` | The body parts question has no count. Sound and gesture imitation has no frequency. The consonant threshold is four instead of three. Pretend play and backward steps appear at two years. |
+| 2 years | `ONWW2Y`, `CPAA2Y` | No weekly word count or item for copying adult actions. |
+| 3 years | `U2SD3Y` | A combined two- and three-step assessment does not give a separate two-step result. |
+| 4 years | `ASKQ4Y`, `SF1T3S4Y`, `DP3P4Y`, `TOILD4Y` | Asking and answering are combined. Hopping at five and toilet learning discussions cannot establish balance duration or daytime continence. No drawing task here. |
+| 5 years | `COTEN5Y`, `SHARW5Y`, `WALON5Y` | Counting objects gives no limit or colour and shape assessment. Sharing appears at three. No timed independent activity item here. |
+
+For `CBC2M`, confirm the three `p2_cuddled…` controls against
+`formRourke2009_2.formCuddled`. The question asks whether touch or rocking can calm
+the child. Inferring enjoyment of cuddling from the short identifier would change its meaning.
+
+## How should missing or ambiguous answers reach the recipient?
+
+- **Screening.** Guide IV, `formRourke2009_4.msgNippissing`, asks for NDDS items
+  not yet attained. The single `p4_nippisingattained` answer supplies `NNA18M1`
+  through `NNA18M5` in entered order. Try `1, 3, 6, 12, 17`, a short list, an empty
+  answer, duplicates, a range, prose, an out-of-range number and six items. Confirm
+  handling of each exception with the recipient. Never invent, repeat or truncate
+  items to fit.
+- **Risk and history.** How should multiple marks be represented in the single `RFAC`
+  field? The updated codes are 0 for no exposure, 1 for smoke, 2 for alcohol and 3 for
+  drugs. A blank record does not establish zero exposure. Confirm whether `FAMH`
+  should include both `c_riskFactors` and older `c_famHistory` text in guide order (RCOR-09).
+- **Measurements.** `WTB` and `WTD` require grams. Which entries have reliable units?
+  Check plain numbers, unit suffixes and ambiguous historical values against
+  [RCOR-08](../authoring/rourke-2009/review/changes.md). How should the
+  recipient handle unset APGAR scores (`-1` falls outside 0–10) and fractional measurements?
+- **Wording.** Does the recipient accept the 1% to 2% milk question for `HM2P2T3Y`
+  and `M2P4T5Y`? Review answers saved before the caption corrections in RCOR-10 and RCOR-11.
+
+## Why the exports differ
+
+Across the eight [paired synthetic checks](../README.md#2009-xml-review), 65 distinct
+destinations differed at least once. All twelve visit dates now agree in the UTC test.
+The package writes the saved calendar day with a UTC suffix. Confirm that convention
+with the recipient.
+
+| Count | Destinations | Decision to review |
+|---:|---|---|
+| 24 | CANF2T3Y, CANF4T5Y, CMV9M, COW9M, CUP12M, CUP15M, FNV6M, GRF2T3Y, IRN6M, NBIB6M, NBIB9M, NENH6M, NENH9M, NOBO18M, NSL6M, NSL9M, RA12M, SF12M, SF15M, SF6M, SF9M, SU1M, SU1W, SU2W | Use the specific nutrition type's 0–2 range and default. The old output sometimes uses 3 or a different code for the food guide. |
+| 18 | ASKQ4Y, BBLS6M, ETC2M, FMVO6M, GRRE4M, HHU2M, HTTM6M, LDNS6M, LSAP4M, ROLL6M, RPUH9M, SHOEM12M, TCON18M, THTS4M, TMW15M, U2SD3Y, VASC2M, WABA18M | Earlier output reports an assessment on some fixtures. The questionnaire provides no direct match. See the trace above. |
+| 12 | All PCON visits | The legacy sparse document marks these strings nil. The schema requires strings and disallows nil. Emit empty strings for missing text. |
+| 1 | FAMH | Include both recorded history lines in display order, even when the earlier answer is the only one. Use an empty string if neither is present. |
+| 1 | RFAC | Apply the revised exposure codes. For several positive exposures the first is sent, and the others remain in reconciliation. |
+| 2 | WTB, WTD | Convert plain positive values below 100 from kilograms to grams before rounding. Leave unclear units for review. The old output rounds the original magnitude. |
+| 2 | FONT2M, WSHF15M | Emit the corresponding questions and their schema defaults. The legacy documents lack both destinations. |
+| 5 | NNA18M1 through NNA18M5 | Use only explicit screening items. The legacy documents lack all five slots. |
+
+Also test the historical conflicting vaccination marks in RCOR-03. An exclusive group
+with multiple marks must omit its result and reconcile both answers. No tick is a
+substitute for a confirmed negative assessment.
+
+Compare two synthetic documents with the same local schemas. A nonzero exit means
+the pair differs, validation failed or the files could not be compared. The tool
+reports destination names and counts only.
+
+```sh
+python3 conversion/tools/compare_2009_xml.py "$OLD_XML" "$NEW_XML" "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA"
+```
+
+## Verify the schema and record the release decision
+
+All 472 elements are required, including **five** screening integers from 1 through 17.
+Omitting an element fails validation even if it has a default. An incomplete screening
+list cannot produce a valid file by leaving slots blank or inserting zero. Obtain the
+recipient's decision on incomplete records before any clinical use.
+
+Use Python 3 with `lxml` and local copies of both 2011 schema files. Run from the repository root.
+
+```sh
+python3 conversion/tools/check_2009_schema.py "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA"
+```
+
+The check compares declared destinations, validates an invented complete document and
+tests missing elements and invalid screening values. It does not run the exporter.
+Validate actual synthetic exports separately and attach the evidence to the review.
+
+- [ ] Clinician and recipient have resolved the questions above and documented the agreed interpretation of each difference.
+- [ ] The new and old XML exports match field for field on the same invented records. Record any remaining mismatches as blockers.
+- [ ] A clinic release of the 2009 package is available. Record its version and release link.
+
+Keep the legacy XML export until the comparison and clinic release requirements in
+[CARLOS #7672](https://github.com/carlos-emr/carlos/issues/7672) are met. The separate
+legacy chart comparisons still require their own evidence.

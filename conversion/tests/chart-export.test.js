@@ -46,7 +46,24 @@ it('binds the draft outside format only to existing scalar answers in the 2009 e
     assert.equal(spec.element, 'patient');
     const fields = new Map(spec.fields.map(field => [field.name, field]));
     assert.equal(fields.size, spec.fields.length);
-    assert.equal(fields.size, 432);
+    const slots = spec.fields.flatMap(field => [field.name, ...(field.integerList?.following || [])]);
+    assert.equal(fields.size, 468);
+    assert.equal(slots.length, 472);
+    assert.equal(new Set(slots).size, slots.length);
+    assert.equal(spec.fields.filter(field => field.unassessed === '2').length, 35);
+    assert.equal(spec.fields.filter(field => field.ifUnticked !== undefined).length, 344);
+    assert.deepEqual(fields.get('NNA18M1'), {
+        name: 'NNA18M1', answer: 'p4_nippisingattained',
+        integerList: {following: ['NNA18M2', 'NNA18M3', 'NNA18M4', 'NNA18M5'], minimum: 1, maximum: 17}
+    });
+    assert.deepEqual(fields.get('FAMH').textLines, ['c_riskFactors', 'c_famHistory']);
+    for (const id of fields.get('FAMH').textLines) assert.equal(questions.get(id), 'text');
+    for (const id of ['WTB', 'WTD']) assert.deepEqual(fields.get(id).scale, {factor: 1000, below: 100});
+    for (const id of ['APGAR1', 'APGAR5']) assert.equal(fields.get(id).omitCode, '-1');
+    assert.equal(fields.get('CBC2M').firstTicked[0].answer, 'p2_cuddledOk');
+    assert.equal(fields.get('ETC2M').unassessed, '2');
+    assert.deepEqual(fields.get('RFAC').firstTicked.map(item => item.code), ['1', '2', '3']);
+    assert.equal(spec.fields.filter(field => field.date === 'isoUtc').length, 12);
     for (const field of fields.values()) {
         if (field.answer) assert.ok(questions.has(field.answer), field.name);
         if (field.date) assert.equal(questions.get(field.answer), 'date', field.name);
