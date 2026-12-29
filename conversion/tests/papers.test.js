@@ -38,13 +38,15 @@ describe('paper of the Rourke Baby Record', () => {
     });
 
     it('prints a weight at birth in kilograms only when it can be one (RCOR-08)', async () => {
-        for (const year of [2006, 2009, 2017, 2020]) for (const item of ['c_birthWeight', 'c_dischargeWeight']) for (const sheet of ['page1', 'page2', 'page3', 'page4'])
-            for (const [text, expected] of [['3.4', '3.4 kg'], ['3400', '3400'], ['7 lb 8', '7 lb 8']]) {
+        for (const year of [2006, 2009, 2017, 2020]) for (const item of ['c_birthWeight', 'c_dischargeWeight']) {
+            // Only the 2017 guide repeats the birth weight on the later sheets.
+            const sheets = year === 2017 && item === 'c_birthWeight' ? ['page1', 'page2', 'page3', 'page4'] : ['page1'];
+            for (const sheet of sheets) for (const [text, expected] of [['3.4', '3.4 kg'], ['3400', '3400'], ['7 lb 8', '7 lb 8']]) {
                 const marks = await drawn(year, sheet, {[item]: text}), words = marks.filter(([kind, said]) => kind === 'text' && String(said).startsWith(text)).map(([, said]) => said);
-                if (!words.length) { assert.notEqual(sheet, 'page1', `${year} ${item}`); continue; }
                 assert.deepEqual([...new Set(words)], [expected], `${year} ${item} ${sheet}`);
                 assert.equal(marks.some(([kind, said]) => kind === 'note' && /entered in a box marked kg/.test(said)), expected !== '3.4 kg', `${year} ${item} ${sheet} ${text}`);
             }
+        }
     });
 
     it('prints the family history under its own caption, with an older text behind it (RCOR-09)', async () => {
@@ -57,10 +59,19 @@ describe('paper of the Rourke Baby Record', () => {
     });
 
     it('says what was asked where the paper has another caption (RCOR-14, RCOR-15)', async () => {
-        for (const [year, sheet, item, words] of [[2020, 'page1', 'p1_femoralPulses1wOkConcerns', 'Abdomen/Femoral pulses'], [2020, 'page1', 'p1_femoralPulses2wOk', 'Abdomen/Femoral pulses'], [2020, 'page1', 'p1_umbilicus1wOk', 'Umbilicus'],
-            [2020, 'page1', 'p1_umbilicus2wOk', 'Umbilicus'], [2009, 'page4', 'p4_eyes24mOk', 'Eyes (red reflex)'], [2009, 'page4', 'p4_eyes48mOk', 'Eyes (red reflex)'], [2009, 'page2', 'p2_corneal6mOkConcerns', 'Corneal light reflex'],
-            [2006, 'page3', 'p3_corneal12m', 'Corneal light reflex'], [2006, 'page4', 'p4_corneal24m', 'Corneal light reflex']]) {
-            const said = notes(await drawn(year, sheet, {[item]: 'true'}));
+        for (const [year, sheet, item, words, symbol, x, y] of [
+            [2020, 'page1', 'p1_femoralPulses1wOkConcerns', 'Abdomen/Femoral pulses', 'cross', 83, 1492],
+            [2020, 'page1', 'p1_femoralPulses2wOk', 'Abdomen/Femoral pulses', 'check', 610, 1489],
+            [2020, 'page1', 'p1_umbilicus1wOk', 'Umbilicus', 'check', 273, 1467],
+            [2020, 'page1', 'p1_umbilicus2wOk', 'Umbilicus', 'check', 800, 1467],
+            [2009, 'page4', 'p4_eyes24mOk', 'Eyes (red reflex)', 'check', 285, 586],
+            [2009, 'page4', 'p4_eyes48mOk', 'Eyes (red reflex)', 'check', 440, 586],
+            [2009, 'page2', 'p2_corneal6mOkConcerns', 'Corneal light reflex', 'cross', 439, 575],
+            [2006, 'page3', 'p3_corneal12m', 'Corneal light reflex', 'check', 269, 572],
+            [2006, 'page4', 'p4_corneal24m', 'Corneal light reflex', 'check', 296, 596]
+        ]) {
+            const marks = await drawn(year, sheet, {[item]: 'true'}), said = notes(marks);
+            assert.deepEqual(at(marks, x, y, 1), [['mark', symbol]], `${year} ${item}`);
             assert.equal(said.length, 1, `${year} ${item}`);
             assert.ok(said[0].endsWith('answered as: ' + words), said[0]);
         }

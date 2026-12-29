@@ -2,11 +2,11 @@
   "format": 1,
   "id": "rourke-2020",
   "edition": "2020",
-  "release": "3.0.1",
+  "release": "3.0.2",
   "title": "Rourke Baby Record",
   "language": "en",
   "region": "CA",
-  "license": "AGPL-3.0-only",
+  "license": "LicenseRef-Rourke-Baby-Record",
   "copyright": "Rourke Baby Record. Use subject to the applicable licence and attribution in LICENSE.md. No additional rights are granted by this Questionnaire.",
   "pages": [
     {

@@ -15,6 +15,7 @@ Written by `tools/notes.py`. The numbers are those of the review ledger of CARLO
 | RCOR-18 | behaviour | The page saves by itself every 20 seconds when something was changed, and asks before it is left with unsaved answers. | Not changed. | `corrections.test.js` |
 | RCOR-19 | validation | Accept a whole date in the order day/month/year. Refuse any other text with a message and leave it in the box. The box must hold ten characters. | Not changed. | `corrections.test.js`, `every-form.test.js` |
 | RCOR-20 | prefill | Mark male only when the chart says M and female only when it says F. Otherwise show a dash and mark nothing. A saved mark is not changed. | Not changed. A saved mark stays. | `corrections.test.js` |
+| RCOR-22 | translation | Correct translated labels and units against the English messages in this edition. | Stored values stay unchanged. Review earlier answers against the wording shown when recorded. | `translations.test.js` |
 
 Every paper copy also carries the confidentiality statement and page numbers (COR-94). CARLOS writes them, not this package.
 

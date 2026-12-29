@@ -52,14 +52,20 @@ for (const year of [2000, 2006, 2009, 2017, 2020]) describe(`rourke-${year}: the
     it('is the one of the chart when the record has none, and the clinician and the paper say so', async () => {
         // The store gives 0000-00-00, NULL and 2020-00-15 in this column as no date.
         const form = await guide(year, {[DATE(year)]: '2021-03-15', [HEIGHT(year)]: '74'});
-        for (const age of ages(year, form)) assert.ok(Math.abs(age - 12) < 0.05, `${age} months`);
+        const found = ages(year, form);
+        assert.ok(found.length, 'the chart plots the visit using the fallback date');
+        for (const age of found) assert.ok(Math.abs(age - 12) < 0.05, `${age} months`);
         for (const command of COMMANDS) {
             assert.deepEqual(await form.push(command, false), [['confirm', ASKED]]);
             assert.deepEqual(form.printed, [], 'nothing is drawn without the agreement');
         }
         for (const command of COMMANDS) assert.deepEqual(await form.push(command, true), [['confirm', ASKED]]);
         assert.deepEqual(form.printed, COMMANDS);
-        for (const command of COMMANDS) for (const told of remarks(year, form, command)) assert.equal(told, SAID);
+        for (const command of COMMANDS) {
+            const sheets = remarks(year, form, command);
+            assert.ok(sheets.length, `${command}: no fallback sheets`);
+            for (const told of sheets) assert.equal(told, SAID);
+        }
     });
 
     it('is asked for before the sex', async () => {

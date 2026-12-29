@@ -11,6 +11,7 @@ Written by `tools/notes.py`. The numbers are those of the review ledger of CARLO
 | RCOR-12 | caption | Keep the captions of the native package: p2_milk12m “Homogenized milk”, p1_sucks1m “Sucks well on nipple”. The 83 missing labels are row A06 of the differences register. | Not changed. The milk item was always printed as “Homogenized milk”. | `corrections.test.js`, `guides.test.js` |
 | RCOR-17 | behaviour | A box takes only as many characters as its column holds, or the page says that the text does not fit; nothing is cut without a word | Not changed. | `corrections.test.js` |
 | RCOR-20 | prefill | Mark male only when the chart says M and female only when it says F. Otherwise show a dash and mark nothing. A saved mark is not changed. | Not changed. A saved mark stays. | `corrections.test.js` |
+| RCOR-22 | translation | Correct translated labels and units against the English messages in this edition. | Stored values stay unchanged. Review earlier answers against the wording shown when recorded. | `translations.test.js` |
 
 Every paper copy also carries the confidentiality statement and page numbers (COR-94). CARLOS writes them, not this package.
 

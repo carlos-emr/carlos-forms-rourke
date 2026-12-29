@@ -41,6 +41,7 @@ it('2017 saves by itself every 20 seconds, as 2020 (RCOR-18)', () => {
 
 it('the start of the pregnancy is a whole date with the day first (RCOR-19)', async () => {
     for (const year of [2017, 2020]) {
+        assert.equal(read(`rourke-${year}`, 'layout').controls.c_startOfGestation.size, 'dd/mm/yyyy'.length);
         const typed = async text => { const form = await use(`rourke-${year}`); await form.type('c_startOfGestation', text); return form; };
         const right = await typed('14/02/2026');
         assert.deepEqual([right.text('c_startOfGestation'), refused(right, 'c_startOfGestation')], ['2026-02-14', false]);
@@ -58,7 +59,10 @@ it('only F and M of the chart mark a sex, and a saved mark stays (RCOR-20)', asy
             const form = await use(`rourke-${year}`, {facts: {'patient.sex': sex}});
             assert.deepEqual(marks.filter(id => form.text(id)), expected.filter(id => marks.includes(id)), `${year} ${sex}`);
         }
-        if (marks.length) assert.ok((await use(`rourke-${year}`, {saved: {c_male: 'X'}, facts: {'patient.sex': 'F'}})).text('c_male'), `${year}: a saved mark stays`);
+        if (marks.length) {
+            const form = await use(`rourke-${year}`, {saved: {c_male: 'X'}, facts: {'patient.sex': 'F'}});
+            assert.equal(form.text('c_male'), 'X', `${year}: a saved mark stays`);
+        }
     }
 });
 

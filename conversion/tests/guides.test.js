@@ -40,7 +40,9 @@ for (const year of YEARS) describe(`rourke-${year}`, () => {
     it('cuts a name that is longer than its column, and marks no sex that the chart does not say', async () => {
         const long = 'FAKE-' + 'x'.repeat(90);
         const form = await guide(year, {facts: {'patient.formattedName': long, 'patient.fullName': long, 'patient.sex': 'X', 'patient.postal': 'A1A 1'}});
-        assert.ok(form.text('c_pName').startsWith('FAKE-xxx'));
+        const {maxLength} = form.model.question('c_pName');
+        assert.ok(maxLength > 0 && maxLength < long.length);
+        assert.equal(form.text('c_pName'), long.slice(0, maxLength));
         assert.deepEqual(form.problems('save'), []);
         if (year >= 2017) assert.deepEqual([form.text('c_male'), form.text('c_female')], [null, null]);
         if (year >= 2009) assert.equal(form.text('c_fsa'), null, 'five characters are no postal code');
@@ -176,7 +178,8 @@ for (const year of YEARS) describe(`rourke-${year}`, () => {
 
     it('takes a visit date from the calendar or a double click, not from the keyboard', async () => {
         const {controls} = layout(year), questions = new Map(read(`rourke-${year}`, 'form').pages.flatMap(({items}) => items).map(item => [item.id, item]));
-        const form = await guide(year);
+        // Double-click uses the clinic clock, which must agree with the chart fixture.
+        const form = await guide(year, {clinic: {today: BABY.today, now: BABY.today + 'T16:00:00Z'}});
         for (const visit of VISITS) {
             const item = visit.replace('%', 'date');
             assert.deepEqual([questions.get(item).type, questions.get(item).readOnly, controls[item].date], ['date', undefined, {order: 'day-first', separator: '/', typed: false}], item);
@@ -258,15 +261,22 @@ for (const year of YEARS) describe(`rourke-${year}`, () => {
             assert.equal(await seen({saved: {[ok(item)]: 'true'}, record: {firstRelease: null}}), true);
             assert.equal(await seen({saved: {p1_pConcern1w: 'FAKE'}, record: {firstRelease: null}}), false, 'not answered');
             assert.equal(await seen({saved: {[ok(item)]: 'true'}, record: {firstRelease: '3.0.0'}}), false, 'answered to the new words');
-            assert.doesNotMatch(english(year, layout(year).controls[ok(item)].label), /exclusive/);
+            const months = item.match(/(\d+)m$/)[1];
+            const choices = year === 2006 ? {'': ''} : {Ok: ', OK', OkConcerns: ', concerns', No: ', no', NotDiscussed: ', not discussed'};
+            for (const [suffix, choice] of Object.entries(choices)) {
+                const label = layout(year).controls[item + suffix].label;
+                assert.equal(english(year, label), `Breastfeeding, ${months} months${choice}`, item + suffix);
+            }
         }
     });
 
     if (year === 2006) {
         it('clears the no of soothability with the others (RCOR-05)', async () => {
-            const group = ['p4_manageableOk', 'p4_manageableNo', 'p4_soothabilityOk', 'p4_soothabilityNo', 'p4_comfortOk', 'p4_comfortNo'], form = await guide(year);
+            const group = ['p4_manageableOk', 'p4_manageableNo', 'p4_soothabilityOk', 'p4_soothabilityNo', 'p4_comfortOk', 'p4_comfortNo'];
+            // Editing either half clears its partner. A historical record can contain both.
+            const form = await guide(year, {saved: Object.fromEntries(group.map(item => [item, 'true']))});
             const name = Object.entries(read('rourke-2006', 'behaviour').commands).find(([, {steps}]) => steps[0].items?.includes('p4_soothabilityNo'))[0];
-            for (const item of group.filter(item => item.endsWith('No'))) await form.type(item, 'true');
+            for (const item of group) assert.equal(form.isYes(item), true, item);
             await form.push(name);
             for (const item of group) assert.equal(form.isYes(item), false, item);
         });
@@ -283,16 +293,19 @@ for (const year of YEARS) describe(`rourke-${year}`, () => {
 
     it('shows completed units of the age (RCOR-02)', async () => {
         const values = [...nodes(layout(year).pages[0])].filter(({region}) => region?.startsWith('age-')).map(node => [node.region.split('-').at(-1), node.items[0]]);
+        const units = ['days', 'weeks', 'months', 'years'];
+        // The 2020 layout has a full set for each possible initial unit.
+        assert.deepEqual(values.map(([unit]) => unit), year === 2020 ? [...units, ...units, ...units] : units);
         for (const [birth, today, expected] of [['2026-12-10', '2027-01-15', ['36 days', '5 weeks', '1 months', '0 years']], ['2026-07-15', '2027-07-15', ['365 days', '52 weeks', '12 months', '1 years']], ['2026-03-02', '2026-03-01', ['N/A', 'N/A', 'N/A', 'N/A']]]) {
             const {model, say} = await guide(year, {saved: {c_birthDate: birth}, facts: {today}});
-            for (const [unit, {value, empty}] of values) assert.equal(model.value(value, {}) ?? say(empty), expected[['days', 'weeks', 'months', 'years'].indexOf(unit)], `${birth} ${today}`);
+            for (const [unit, {value, empty}] of values) assert.equal(model.value(value, {}) ?? say(empty), expected[units.indexOf(unit)], `${birth} ${today}`);
         }
     });
 
     if (year === 2020) it('shows the age at first in the unit that fits: days before one month, months before two years, then years', async () => {
         const shown = [...nodes(layout(2020).pages[0])].filter(({kind, tag, when, items}) => kind === 'element' && tag === 'span' && when && items.some(({region}) => region?.startsWith('age-')));
         assert.equal(shown.length, 3);
-        for (const [birth, today, unit] of [['2026-01-31', '2026-02-27', 'days'], ['2026-01-31', '2026-02-28', 'months'], ['2026-01-15', '2026-02-14', 'days'], ['2026-01-15', '2026-02-15', 'months'],
+        for (const [birth, today, unit] of [['2026-01-31', '2026-02-28', 'days'], ['2026-01-31', '2026-03-01', 'months'], ['2026-01-15', '2026-02-14', 'days'], ['2026-01-15', '2026-02-15', 'months'],
             ['2024-01-31', '2026-01-30', 'months'], ['2024-01-31', '2026-01-31', 'years'], [null, '2026-01-31', 'days']]) {
             const {model} = await guide(2020, {saved: birth ? {c_birthDate: birth} : {p1_pConcern1w: 'FAKE'}, facts: {today, ...birth ? {} : {'patient.birthDate': null}}});
             const first = shown.filter(({when}) => model.holds(when, {})).map(({items}) => items.filter(({collapsed}) => !collapsed).map(({region}) => region.split('-').at(-1)));

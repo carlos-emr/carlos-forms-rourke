@@ -1,0 +1,9 @@
+[
+  {
+    "id": "RCOR-22",
+    "forms": ["rourke-2000", "rourke-2006", "rourke-2009", "rourke-2017", "rourke-2020"],
+    "change": "translation",
+    "correction": "Correct translated labels and units against the English messages in this edition.",
+    "savedRecords": "Stored values stay unchanged. Review earlier answers against the wording shown when recorded."
+  }
+]

@@ -15,12 +15,22 @@ The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). Al
 
 ## Build and install
 
-Rourke 2009 version 3.0.2 retains 288 historical BC fields under their original names. It displays stored numbers including zero separately from current questions. The nine flags without a confirmed meaning use their raw identifiers. The remaining editions are at 3.0.1. Each ZIP declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
+Rourke 2009 is at 3.0.3 and the other four editions are at 3.0.2. These releases correct translated labels and units and identify
+the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for
+existing records. When reviewing an earlier answer, check the wording shown when it was recorded.
+
+Rourke 2009 retains 288 historical BC fields under their original names. It displays stored numbers including zero separately from
+current questions. The nine flags without a confirmed meaning use their raw identifiers.
+
+Each ZIP declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
 translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
 payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 
 Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
-`scripts/native-forms/pack.py`. Set `FORMS` to the directory of [carlos-forms](https://github.com/carlos-emr/carlos-forms) for the shared assembly scripts.
+`scripts/native-forms/pack.py`. Set `FORMS` to a checkout of [carlos-forms at 67b5e59](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a)
+or a revision that includes it. Until [carlos-forms #1](https://github.com/carlos-emr/carlos-forms/pull/1) lands, use its
+`fix/bc-birth-sum-2008-print-width` branch for `conversion/tools/assemble.py` and the shared conversion and test helpers.
+
 Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
 the authorized source files. Keep them and the resulting packages outside public repositories.
 
@@ -34,7 +44,7 @@ python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
 carlos-ctl forms install --dry-run "$OUT"/*.zip
 ```
 
-Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/HEAD/conversion) for previously reviewed files.
+Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a/conversion) for previously reviewed files.
 Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
 Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
 and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
@@ -52,6 +62,10 @@ Tested, with invented records:
 - The 3.0.1 packaging check compared the Questionnaires, companion files, licences and images against the 3.0.0 test packages. Only manifest metadata and Questionnaire versions changed.
 - The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
 - Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
+
+For the historical conversion, include [the translation correction](conversion/ledger.json) in the list of `ledger` files in the
+converter's `local.json` when regenerating the change notes. Run `node --test conversion/tests/translations.test.js` to check each
+edition against the [corrected messages](conversion/corrections/translations.json) and the original licence.
 
 **Not** tested or not finished:
 

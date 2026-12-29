@@ -254,7 +254,7 @@
     "c_pName": {"size": 30, "label": {"text": "formRourke1.msgName"}},
     "c_birthDate": {"size": 10, "date": {"order": "day-first", "separator": "/"}, "label": "Birth Date (d/m/yyyy)"},
     "c_fsa": {"size": 3, "label": "Fsa"},
-    "c_startOfGestation": {"size": 8, "date": {"order": "day-first", "separator": "/"}, "label": {"text": "formRourke1.msgStartOfPregnancy"}},
+    "c_startOfGestation": {"size": 10, "date": {"order": "day-first", "separator": "/"}, "label": {"text": "formRourke1.msgStartOfPregnancy"}},
     "c_length": {"size": 6, "label": {"text": "formRourke1.msgLenght"}},
     "c_headCirc": {"size": 6},
     "c_birthWeight": {"size": 6},

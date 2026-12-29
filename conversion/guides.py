@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Rules of the Rourke Baby Record editions: formrourke*.jsp, Frm*Rourke*Record. The words of the guides are not part of this program, see LICENSE.md of each package."""
 import re
+from pathlib import Path
 
 from behaviour import Behaviour
 from facts import FACT, no_birth_date
@@ -31,6 +32,21 @@ class Guide(Behaviour):
     def originals(self, page, count):
         # From 2009 on one file includes the file of each page.
         return [f'formrourke{self.id[-4:]}p{page[-1]}', *super().originals(page, count)]
+
+    def after_translation(self, form, texts):
+        if not self.layout.suffix:
+            form['license'] = self.layout.manifest['license']
+            form['release'] = '3.0.3' if self.id == 'rourke-2009' else '3.0.2'
+        # RCOR-22: editions reuse message keys. Never apply a translation to a changed question.
+        corrections = read(Path(__file__).with_name('corrections') / 'translations.json')
+        for key, entry in corrections.items():
+            if key not in texts['en']:
+                continue
+            if texts['en'][key] != entry['en']:
+                raise ValueError(f'{self.id}: review translations for {key}')
+            for language, text in entry.items():
+                if language != 'en':
+                    texts.setdefault(language, {})[key] = text
 
     def retype(self):
         super().retype()
@@ -254,7 +270,10 @@ class Guide(Behaviour):
         cell['items'].append({'kind': 'element', 'tag': 'div', 'when': {'and': [BEFORE, {'anyAnswered': [{'item': key} for key in keys]}]}, 'items': [f'answered as: {old}']})
         for key in keys:
             label = out['controls'][key]['label']
-            out['controls'][key]['label'] = label.replace(' (exclusive)', '') if '(exclusive)' in label else label.replace(self.NAMED.get(stem, ''), new.strip())
+            if ' (exclusive)' in label:
+                out['controls'][key]['label'] = label.replace(' (exclusive)', '')
+            elif (name := self.NAMED.get(stem)) and name in label:
+                out['controls'][key]['label'] = label.replace(name, new.strip())
 
     NAMED = {}
 
@@ -378,7 +397,7 @@ class Guide2017(Guide2009):
 
     def after_layout(self, out):
         super().after_layout(out)
-        out['controls']['c_startOfGestation']['size'] = 8  # The box was made for 14/2/26. It shows the four digits of the year now (RCOR-19).
+        out['controls']['c_startOfGestation']['size'] = len(self.DATE_FORMAT)  # RCOR-19
 
     def storage_field(self, key, question):
         if question['type'] == 'boolean':
