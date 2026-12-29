@@ -64,15 +64,27 @@ Tested, with invented records:
 - The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
 - Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
 
-For the historical conversion, include [the translation correction](conversion/ledger.json) in the list of `ledger` files in the
-converter's `local.json` when regenerating the change notes. Run `node --test conversion/tests/translations.test.js` to check each
-edition against the [corrected messages](conversion/corrections/translations.json) and the original licence.
-
 **Not** tested or not finished:
 
 - The comparison with the original application is not finished for any form. This is the proof that counts.
 - No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
 - No package has been used with real records or in a real clinic.
+
+### Regenerating review notes
+
+For the historical conversion, add the absolute path of [the translation correction](conversion/ledger.json) to the `ledger` list
+in `$FORMS/conversion/local.json`. The shared `notes.py` looks for edition tests in `$FORMS/conversion/*/conversion/tests/`.
+If this checkout is elsewhere and `$FORMS/conversion/rourke/conversion` does not yet exist, create a link once from the Rourke
+repository root, with `FORMS` set as above.
+
+```sh
+mkdir -p "$FORMS/conversion/rourke"
+test -d "$FORMS/conversion/rourke/conversion" || ln -s "$PWD/conversion" "$FORMS/conversion/rourke/conversion"
+```
+
+After running `notes.py`, check that each edition's `review/changes.md` lists `translations.test.js` for RCOR-22.
+Run `node --test conversion/tests/translations.test.js` from the Rourke repository root to check the
+[corrected messages](conversion/corrections/translations.json) and the original licence.
 
 ## Known limitations of this publication
 

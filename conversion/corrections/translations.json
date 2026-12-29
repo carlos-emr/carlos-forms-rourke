@@ -3,6 +3,10 @@
   "formRourke1.btnHotWater": {"en": "Hot water < 54°C", "fr": "Eau chaude < 54°C", "pl": "Gorąca woda < 54°C"},
   "formRourke1.btnSleepPosition": {"en": "Sleep position", "pt-BR": "Posição ao dormir"},
   "formRourke1.msgDevelopment": {"en": "DEVELOPMENT", "pl": "ROZWÓJ"},
+  "formRourke1.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
   "formRourke1.msgHeadCirc": {"en": "Head Circ", "pt-BR": "Perímetro cefálico"},
   "formRourke2.formHotWater": {"en": "Hot Water < 54°C", "fr": "Eau chaude < 54°C"},
   "formRourke2.formNightWaking": {"en": "Night waking/crying", "es": "Despertares nocturnos/llanto", "fr": "Réveils nocturnes/pleurs"},
@@ -11,10 +15,18 @@
   "formRourke2.formSitsWithSupport": {"en": "Sits with support", "pt-BR": "Senta com apoio"},
   "formRourke2.formStandsWithSupport": {"en": "Stands with support", "pt-BR": "Fica em pé com apoio"},
   "formRourke2.formTeething": {"en": "Teething/", "es": "Dentición/"},
+  "formRourke2.msgDecelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
   "formRourke2.msgDevelopment": {"en": "DEVELOPMENT", "pl": "ROZWÓJ"},
   "formRourke2006_1.formFireArm": {"en": "Firearm safety/removal", "es": "Seguridad y retirada de armas de fuego"},
   "formRourke2006_1.formHotWater": {"en": "Hot water < 49°C", "fr": "Eau chaude < 49°C", "pl": "Gorąca woda < 49°C"},
   "formRourke2006_1.msgBreastFeedingDescr": {"en": "Vitamin D 10 µg = 400 IU/day*", "pl": "Witamina D 10 µg = 400 IU/dobę*"},
+  "formRourke2006_1.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
   "formRourke2006_1.msgDevelopmentLegend": {"en": "if attained", "pl": "jeśli osiągnięto"},
   "formRourke2006_1.msgDevelopmentLegend.2": {"en": "X if not attained", "pl": "X jeśli nie osiągnięto"},
   "formRourke2006_1.msgFormulaFeeding.3": {"en": "[150 mL = 5 oz/kg/day]", "pl": "[150 mL = 5 oz/kg/dobę]"},
@@ -52,7 +64,8 @@
   "formRourke2009_1.formCough": {"en": "No OTC cough/cold medn", "pl": "Nie podawać leków bez recepty na kaszel i przeziębienie"},
   "formRourke2009_1.msgDevelopmentDesc.3": {
     "en": "Absence of any item suggests the need for further assessment of development",
-    "es": "La ausencia de cualquiera de estos hitos sugiere la necesidad de una evaluación adicional del desarrollo"
+    "es": "La ausencia de cualquiera de estos hitos sugiere la necesidad de una evaluación adicional del desarrollo",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
   },
   "formRourke2009_1.msgDevelopmentDesc.4": {"en": "NB-Correct for age if < 37 weeks gestation", "es": "Nota: Corregir la edad si la gestación fue de menos de 37 semanas"},
   "formRourke2009_2.formResponds": {
@@ -81,6 +94,6 @@
   },
   "formRourke3.msgDevelopmentDesc.3": {
     "en": "Absence of any item suggests the need for further assessment of development",
-    "fr": "Absence de tout élément suggérant le besoin pour une évaluation approfondie du développement"
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
   }
 }
