@@ -1,0 +1,1988 @@
+{
+  "format": 1,
+  "reports": {
+    "print": {
+      "title": "Rourke Baby Record 2000",
+      "file": "rourke-2000",
+      "shows": "current",
+      "unit": "px",
+      "origin": "top",
+      "font": {"size": 16},
+      "sheets": [
+        {"id": "answers", "size": [612, 792]},
+        {
+          "id": "girl-length",
+          "size": [612, 792],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "M"]}},
+          "background": {"asset": "assets/print/girlLength36m.jpg", "size": [1275, 1650]},
+          "marks": [
+            {"kind": "plot", "plot": "girl-length"},
+            {"kind": "plot", "plot": "girl-weight"},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 820, "y": 94, "width": 348, "minSize": 10, "font": {"size": 17}},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: girls’ chart used for this print",
+              "x": 118,
+              "y": 50,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 15, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": "No usable birth date in this record: ages are counted",
+              "item": [],
+              "x": 640,
+              "y": 40,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"concat": ["from the birth date of the chart, ", {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}]},
+              "item": [],
+              "x": 640,
+              "y": 62,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "c_birthDate"}, "yyyy/MM/dd"]},
+              "item": ["c_birthDate"],
+              "x": 455,
+              "width": 82,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_birthWeight"}}, {"concat": [{"item": "c_birthWeight"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_length"}}, {"concat": [{"item": "c_length"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_headCirc"}}, {"concat": [{"item": "c_headCirc"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date1w"}, "yyyy/MM/dd"]},
+              "item": ["p1_date1w"],
+              "x": 455,
+              "width": 82,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date1w"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt1w"}}, {"concat": [{"item": "p1_wt1w"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht1w"}}, {"concat": [{"item": "p1_ht1w"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc1w"}}, {"concat": [{"item": "p1_hc1w"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date2w"}, "yyyy/MM/dd"]},
+              "item": ["p1_date2w"],
+              "x": 455,
+              "width": 82,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date2w"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt2w"}}, {"concat": [{"item": "p1_wt2w"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht2w"}}, {"concat": [{"item": "p1_ht2w"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc2w"}}, {"concat": [{"item": "p1_hc2w"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date1m"}, "yyyy/MM/dd"]},
+              "item": ["p1_date1m"],
+              "x": 455,
+              "width": 82,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date1m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt1m"}}, {"concat": [{"item": "p1_wt1m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht1m"}}, {"concat": [{"item": "p1_ht1m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc1m"}}, {"concat": [{"item": "p1_hc1m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date2m"}, "yyyy/MM/dd"]},
+              "item": ["p1_date2m"],
+              "x": 455,
+              "width": 82,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date2m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt2m"}}, {"concat": [{"item": "p1_wt2m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht2m"}}, {"concat": [{"item": "p1_ht2m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc2m"}}, {"concat": [{"item": "p1_hc2m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date4m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date4m"],
+              "x": 455,
+              "width": 82,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date4m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt4m"}}, {"concat": [{"item": "p2_wt4m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht4m"}}, {"concat": [{"item": "p2_ht4m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc4m"}}, {"concat": [{"item": "p2_hc4m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date6m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date6m"],
+              "x": 455,
+              "width": 82,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date6m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt6m"}}, {"concat": [{"item": "p2_wt6m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht6m"}}, {"concat": [{"item": "p2_ht6m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc6m"}}, {"concat": [{"item": "p2_hc6m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date9m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date9m"],
+              "x": 455,
+              "width": 82,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date9m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt9m"}}, {"concat": [{"item": "p2_wt9m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht9m"}}, {"concat": [{"item": "p2_ht9m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc9m"}}, {"concat": [{"item": "p2_hc9m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date12m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date12m"],
+              "x": 455,
+              "width": 82,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date12m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt12m"}}, {"concat": [{"item": "p2_wt12m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht12m"}}, {"concat": [{"item": "p2_ht12m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc12m"}}, {"concat": [{"item": "p2_hc12m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p3_date18m"}, "yyyy/MM/dd"]},
+              "item": ["p3_date18m"],
+              "x": 455,
+              "width": 82,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p3_date18m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_wt18m"}}, {"concat": [{"item": "p3_wt18m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_ht18m"}}, {"concat": [{"item": "p3_ht18m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_hc18m"}}, {"concat": [{"item": "p3_hc18m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p3_date2y"}, "yyyy/MM/dd"]},
+              "item": ["p3_date2y"],
+              "x": 455,
+              "width": 82,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p3_date2y"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_wt2y"}}, {"concat": [{"item": "p3_wt2y"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_ht2y"}}, {"concat": [{"item": "p3_ht2y"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1515.5,
+              "minSize": 10
+            }
+          ]
+        },
+        {
+          "id": "girl-head",
+          "size": [612, 792],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "M"]}},
+          "background": {"asset": "assets/print/girlHeadCirc36m.jpg", "size": [1275, 1650]},
+          "marks": [
+            {"kind": "plot", "plot": "girl-head"},
+            {"kind": "plot", "plot": "girl-pair"},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 820, "y": 94, "width": 348, "minSize": 10, "font": {"size": 17}},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: girls’ chart used for this print",
+              "x": 118,
+              "y": 40,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 15, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": "No usable birth date in this record: ages are counted",
+              "item": [],
+              "x": 640,
+              "y": 40,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"concat": ["from the birth date of the chart, ", {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}]},
+              "item": [],
+              "x": 640,
+              "y": 62,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            }
+          ]
+        },
+        {
+          "id": "boy-length",
+          "size": [612, 792],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "F"]}},
+          "background": {"asset": "assets/print/boyLength36m.jpg", "size": [1275, 1650]},
+          "marks": [
+            {"kind": "plot", "plot": "boy-length"},
+            {"kind": "plot", "plot": "boy-weight"},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 820, "y": 94, "width": 348, "minSize": 10, "font": {"size": 17}},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: boys’ chart used for this print",
+              "x": 118,
+              "y": 50,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 15, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": "No usable birth date in this record: ages are counted",
+              "item": [],
+              "x": 640,
+              "y": 40,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"concat": ["from the birth date of the chart, ", {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}]},
+              "item": [],
+              "x": 640,
+              "y": 62,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "c_birthDate"}, "yyyy/MM/dd"]},
+              "item": ["c_birthDate"],
+              "x": 455,
+              "width": 82,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_birthWeight"}}, {"concat": [{"item": "c_birthWeight"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_length"}}, {"concat": [{"item": "c_length"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "c_headCirc"}}, {"concat": [{"item": "c_headCirc"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1291.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date1w"}, "yyyy/MM/dd"]},
+              "item": ["p1_date1w"],
+              "x": 455,
+              "width": 82,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date1w"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt1w"}}, {"concat": [{"item": "p1_wt1w"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht1w"}}, {"concat": [{"item": "p1_ht1w"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc1w"}}, {"concat": [{"item": "p1_hc1w"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1313.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date2w"}, "yyyy/MM/dd"]},
+              "item": ["p1_date2w"],
+              "x": 455,
+              "width": 82,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date2w"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt2w"}}, {"concat": [{"item": "p1_wt2w"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht2w"}}, {"concat": [{"item": "p1_ht2w"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc2w"}}, {"concat": [{"item": "p1_hc2w"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1335.9,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date1m"}, "yyyy/MM/dd"]},
+              "item": ["p1_date1m"],
+              "x": 455,
+              "width": 82,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date1m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt1m"}}, {"concat": [{"item": "p1_wt1m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht1m"}}, {"concat": [{"item": "p1_ht1m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc1m"}}, {"concat": [{"item": "p1_hc1m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1358.3,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p1_date2m"}, "yyyy/MM/dd"]},
+              "item": ["p1_date2m"],
+              "x": 455,
+              "width": 82,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p1_date2m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_wt2m"}}, {"concat": [{"item": "p1_wt2m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_ht2m"}}, {"concat": [{"item": "p1_ht2m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p1_hc2m"}}, {"concat": [{"item": "p1_hc2m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1380.8,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date4m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date4m"],
+              "x": 455,
+              "width": 82,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date4m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt4m"}}, {"concat": [{"item": "p2_wt4m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht4m"}}, {"concat": [{"item": "p2_ht4m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc4m"}}, {"concat": [{"item": "p2_hc4m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1403.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date6m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date6m"],
+              "x": 455,
+              "width": 82,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date6m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt6m"}}, {"concat": [{"item": "p2_wt6m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht6m"}}, {"concat": [{"item": "p2_ht6m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc6m"}}, {"concat": [{"item": "p2_hc6m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1425.7,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date9m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date9m"],
+              "x": 455,
+              "width": 82,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date9m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt9m"}}, {"concat": [{"item": "p2_wt9m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht9m"}}, {"concat": [{"item": "p2_ht9m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc9m"}}, {"concat": [{"item": "p2_hc9m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1448.2,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p2_date12m"}, "yyyy/MM/dd"]},
+              "item": ["p2_date12m"],
+              "x": 455,
+              "width": 82,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p2_date12m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_wt12m"}}, {"concat": [{"item": "p2_wt12m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_ht12m"}}, {"concat": [{"item": "p2_ht12m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p2_hc12m"}}, {"concat": [{"item": "p2_hc12m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1470.6,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p3_date18m"}, "yyyy/MM/dd"]},
+              "item": ["p3_date18m"],
+              "x": 455,
+              "width": 82,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p3_date18m"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_wt18m"}}, {"concat": [{"item": "p3_wt18m"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_ht18m"}}, {"concat": [{"item": "p3_ht18m"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_hc18m"}}, {"concat": [{"item": "p3_hc18m"}, " cm"]}, null]},
+              "x": 831,
+              "width": 90,
+              "y": 1493.0,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"format": [{"item": "p3_date2y"}, "yyyy/MM/dd"]},
+              "item": ["p3_date2y"],
+              "x": 455,
+              "width": 82,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {
+                "if": [
+                  {"answered": {"item": "p3_date2y"}},
+                  {
+                    "concat": [
+                      {
+                        "text": {
+                          "round": [
+                            {
+                              "div": [
+                                {"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]},
+                                30.4375
+                              ]
+                            },
+                            1
+                          ]
+                        }
+                      },
+                      " mo"
+                    ]
+                  },
+                  null
+                ]
+              },
+              "item": [],
+              "x": 547,
+              "width": 68,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_wt2y"}}, {"concat": [{"item": "p3_wt2y"}, " kg"]}, null]},
+              "x": 641,
+              "width": 70,
+              "y": 1515.5,
+              "minSize": 10
+            },
+            {
+              "kind": "text",
+              "value": {"if": [{"answered": {"item": "p3_ht2y"}}, {"concat": [{"item": "p3_ht2y"}, " cm"]}, null]},
+              "x": 736,
+              "width": 66,
+              "y": 1515.5,
+              "minSize": 10
+            }
+          ]
+        },
+        {
+          "id": "boy-head",
+          "size": [612, 792],
+          "when": {"not": {"eq": [{"fact": "patient.sex"}, "F"]}},
+          "background": {"asset": "assets/print/boyHeadCirc36m.jpg", "size": [1275, 1650]},
+          "marks": [
+            {"kind": "plot", "plot": "boy-head"},
+            {"kind": "plot", "plot": "boy-pair"},
+            {"kind": "text", "value": {"item": "c_pName"}, "x": 820, "y": 94, "width": 348, "minSize": 10, "font": {"size": 17}},
+            {
+              "kind": "caption",
+              "text": "Sex not recorded as F or M: boys’ chart used for this print",
+              "x": 118,
+              "y": 40,
+              "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]},
+              "font": {"size": 15, "bold": true}
+            },
+            {
+              "kind": "text",
+              "value": "No usable birth date in this record: ages are counted",
+              "item": [],
+              "x": 640,
+              "y": 40,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            },
+            {
+              "kind": "text",
+              "value": {"concat": ["from the birth date of the chart, ", {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]}]},
+              "item": [],
+              "x": 640,
+              "y": 62,
+              "width": 570,
+              "minSize": 12,
+              "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+              "font": {"size": 17}
+            }
+          ]
+        }
+      ],
+      "selections": {
+        "lengthWeight": {"label": "Graph Length and Weight", "sheets": ["girl-length", "boy-length"], "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        "lengthWeightGirls": {
+          "label": "Graph Length and Weight (girls’ chart)",
+          "sheets": ["girl-length"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "lengthWeightBoys": {
+          "label": "Graph Length and Weight (boys’ chart)",
+          "sheets": ["boy-length"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "head": {"label": "Graph Head Circumference", "sheets": ["girl-head", "boy-head"], "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        "headGirls": {
+          "label": "Graph Head Circumference (girls’ chart)",
+          "sheets": ["girl-head"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "headBoys": {
+          "label": "Graph Head Circumference (boys’ chart)",
+          "sheets": ["boy-head"],
+          "when": {"not": [{"in": [{"fact": "patient.sex"}, ["F", "M"]]}]}
+        },
+        "answers": {"label": "All answers", "sheets": ["answers"]}
+      },
+      "continuation": {"header": [{"label": "Patient", "value": {"item": "c_pName"}}, {"label": "Date of birth", "value": {"item": "c_birthDate"}}]}
+    }
+  },
+  "plots": {
+    "girl-length": {
+      "title": "Length for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 522.91, "to": 91.54},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_length"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_ht18m"}},
+              "label": "18 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_ht2y"}},
+              "label": "2 years"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "girl-weight": {
+      "title": "Weight for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 720.72, "to": 222.96},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_birthWeight"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_wt18m"}},
+              "label": "18 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_wt2y"}},
+              "label": "2 years"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "girl-head": {
+      "title": "Head circumference for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 467.04, "to": 89.52},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_headCirc"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_hc18m"}},
+              "label": "18 months"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "girl-pair": {
+      "title": "Weight for length",
+      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 110.4, "to": 493.54},
+      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 687.5, "to": 286.9},
+      "series": [
+        {
+          "points": [
+            {"x": {"number": {"item": "c_length"}}, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"number": {"item": "p1_ht1w"}}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"number": {"item": "p1_ht2w"}}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"number": {"item": "p1_ht1m"}}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"number": {"item": "p1_ht2m"}}, "y": {"number": {"item": "p1_wt2m"}}, "label": "2 months"},
+            {"x": {"number": {"item": "p2_ht4m"}}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"number": {"item": "p2_ht6m"}}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"number": {"item": "p2_ht9m"}}, "y": {"number": {"item": "p2_wt9m"}}, "label": "9 months"},
+            {"x": {"number": {"item": "p2_ht12m"}}, "y": {"number": {"item": "p2_wt12m"}}, "label": "12 months"},
+            {"x": {"number": {"item": "p3_ht18m"}}, "y": {"number": {"item": "p3_wt18m"}}, "label": "18 months"},
+            {"x": {"number": {"item": "p3_ht2y"}}, "y": {"number": {"item": "p3_wt2y"}}, "label": "2 years"}
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "boy-length": {
+      "title": "Length for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Length (cm)", "min": 35, "max": 107, "from": 522.91, "to": 91.54},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_length"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_ht2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_ht12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_ht18m"}},
+              "label": "18 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_ht2y"}},
+              "label": "2 years"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "boy-weight": {
+      "title": "Weight for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Weight (kg)", "min": 1.4, "max": 18, "from": 720.72, "to": 222.96},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_birthWeight"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_wt2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_wt12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_wt18m"}},
+              "label": "18 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date2y"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_wt2y"}},
+              "label": "2 years"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#0000ff"
+        }
+      ]
+    },
+    "boy-head": {
+      "title": "Head circumference for age",
+      "x": {"label": "Age (months)", "min": 0, "max": 36, "from": 109.92, "to": 492.96},
+      "y": {"label": "Head circumference (cm)", "min": 28, "max": 54, "from": 467.04, "to": 89.52},
+      "series": [
+        {
+          "points": [
+            {"x": 0, "label": "Birth", "y": {"number": {"item": "c_headCirc"}}},
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc1w"}},
+              "label": "1 week"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2w"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc2w"}},
+              "label": "2 weeks"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date1m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc1m"}},
+              "label": "1 month"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p1_date2m"}]}, 30.4375]},
+              "y": {"number": {"item": "p1_hc2m"}},
+              "label": "2 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date4m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc4m"}},
+              "label": "4 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date6m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc6m"}},
+              "label": "6 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date9m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc9m"}},
+              "label": "9 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p2_date12m"}]}, 30.4375]},
+              "y": {"number": {"item": "p2_hc12m"}},
+              "label": "12 months"
+            },
+            {
+              "x": {"div": [{"days": [{"first": [{"item": "c_birthDate"}, {"fact": "patient.birthDate"}]}, {"item": "p3_date18m"}]}, 30.4375]},
+              "y": {"number": {"item": "p3_hc18m"}},
+              "label": "18 months"
+            }
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#ff0000"
+        }
+      ]
+    },
+    "boy-pair": {
+      "title": "Weight for length",
+      "x": {"label": "Length (cm)", "min": 45, "max": 105, "from": 110.4, "to": 493.54},
+      "y": {"label": "Weight (kg)", "min": 0, "max": 23, "from": 687.5, "to": 286.9},
+      "series": [
+        {
+          "points": [
+            {"x": {"number": {"item": "c_length"}}, "y": {"number": {"item": "c_birthWeight"}}, "label": "Birth"},
+            {"x": {"number": {"item": "p1_ht1w"}}, "y": {"number": {"item": "p1_wt1w"}}, "label": "1 week"},
+            {"x": {"number": {"item": "p1_ht2w"}}, "y": {"number": {"item": "p1_wt2w"}}, "label": "2 weeks"},
+            {"x": {"number": {"item": "p1_ht1m"}}, "y": {"number": {"item": "p1_wt1m"}}, "label": "1 month"},
+            {"x": {"number": {"item": "p1_ht2m"}}, "y": {"number": {"item": "p1_wt2m"}}, "label": "2 months"},
+            {"x": {"number": {"item": "p2_ht4m"}}, "y": {"number": {"item": "p2_wt4m"}}, "label": "4 months"},
+            {"x": {"number": {"item": "p2_ht6m"}}, "y": {"number": {"item": "p2_wt6m"}}, "label": "6 months"},
+            {"x": {"number": {"item": "p2_ht9m"}}, "y": {"number": {"item": "p2_wt9m"}}, "label": "9 months"},
+            {"x": {"number": {"item": "p2_ht12m"}}, "y": {"number": {"item": "p2_wt12m"}}, "label": "12 months"},
+            {"x": {"number": {"item": "p3_ht18m"}}, "y": {"number": {"item": "p3_wt18m"}}, "label": "18 months"},
+            {"x": {"number": {"item": "p3_ht2y"}}, "y": {"number": {"item": "p3_wt2y"}}, "label": "2 years"}
+          ],
+          "symbol": "circle",
+          "size": 4,
+          "colour": "#0000ff"
+        }
+      ]
+    }
+  }
+}

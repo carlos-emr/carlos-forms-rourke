@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "form": "rourke-2000",
+  "edition": "2000",
+  "scope": "candidate",
+  "requires": [
+    "browser-print",
+    "date-normalization",
+    "demographic-prefill",
+    "edition-layout",
+    "growth-graph",
+    "historical-provenance",
+    "multi-page",
+    "signature-text",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "edition-layout",
+      "event": "open",
+      "fields": [
+        "c_birthRemarks",
+        "p1_date1w",
+        "p3_date4y"
+      ],
+      "when": "Open new and saved Rourke forms with last-page markers 1 through 3 and p1 through p3.",
+      "expect": "Default new records to p1. Restore each historical route family and selected page with the unchanged Rourke chart label."
+    },
+    {
+      "feature": "date-normalization",
+      "event": "change",
+      "fields": [
+        "p1_date1w",
+        "p1_date2m"
+      ],
+      "when": "Type 2024/02/29 in one visit and 2023/02/29 in another.",
+      "expect": "Accept the real year-first day, reject the invalid day before writing and allow an untouched blank."
+    },
+    {
+      "feature": "signature-text",
+      "event": "reopen",
+      "fields": [
+        "p2_date9m",
+        "p2_immunization9m",
+        "p2_signature9m",
+        "p3_signature4y"
+      ],
+      "when": "Save visit details and a signature on the middle page, then reopen both page families.",
+      "expect": "The signature and immunization entry stay in the nine-month visit and the later signature is unchanged."
+    },
+    {
+      "feature": "browser-print",
+      "event": "print",
+      "fields": [
+        "p1_formulaFeeding1w",
+        "p1_breastFeeding1w"
+      ],
+      "when": "Print a page with contrasting stored checkbox states.",
+      "expect": "Print the selected page and distinguish both states without saving or adding a year to the title."
+    },
+    {
+      "feature": "growth-graph",
+      "event": "open",
+      "fields": [
+        "p1_ht1w",
+        "p1_wt1w",
+        "p1_hc1w"
+      ],
+      "when": "Open both growth graphs on a saved guide.",
+      "expect": "Both graphs use the same chart and saved visit revision."
+    }
+  ],
+  "gaps": [
+    "The original network help links are obsolete. Their labels remain available, with a notice that the historical reference is unavailable."
+  ]
+}

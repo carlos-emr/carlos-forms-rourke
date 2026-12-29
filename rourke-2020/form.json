@@ -6,6 +6,12 @@
  "profile": "visit-grid",
  "title": "Rourke Baby Record",
  "license": "LicenseRef-Rourke-Baby-Record",
+ "actions": [
+  "save",
+  "saveExit",
+  "exit",
+  "browserPrint"
+ ],
  "fields": {
   "p1_birthRemarksr1": {
    "type": "radio",

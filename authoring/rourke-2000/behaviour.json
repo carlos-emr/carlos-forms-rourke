@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "prefill": [
+    {"item": "c_pName", "value": {"fact": "patient.fullName"}, "overflow": "cut"},
+    {
+      "item": "c_birthDate",
+      "value": {"if": [{"le": [{"fact": "patient.birthDate"}, {"fact": "today"}]}, {"fact": "patient.birthDate"}, null]},
+      "missing": {
+        "value": {
+          "concat": [
+            "The chart has no complete date of birth",
+            {
+              "if": [
+                {"anyAnswered": [{"fact": "patient.birthYear"}, {"fact": "patient.birthMonth"}, {"fact": "patient.birthDay"}]},
+                {
+                  "concat": [
+                    " (",
+                    {
+                      "join": [
+                        ", ",
+                        {"if": [{"answered": {"fact": "patient.birthYear"}}, {"concat": ["year ", {"fact": "patient.birthYear"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthMonth"}}, {"concat": ["month ", {"fact": "patient.birthMonth"}]}, null]},
+                        {"if": [{"answered": {"fact": "patient.birthDay"}}, {"concat": ["day ", {"fact": "patient.birthDay"}]}, null]}
+                      ]
+                    },
+                    ")"
+                  ]
+                },
+                null
+              ]
+            },
+            ". Correct it in the chart, then open this form again."
+          ]
+        }
+      }
+    }
+  ],
+  "commands": {
+    "printForm": {"readOnly": true, "steps": [{"do": "print", "report": "print", "save": "never"}]},
+    "lengthWeight": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {
+          "do": "print",
+          "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]},
+          "report": "print",
+          "selection": "lengthWeight",
+          "save": "never"
+        },
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "lengthWeightGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "lengthWeightBoys", "save": "never"}
+      ]
+    },
+    "head": {
+      "readOnly": true,
+      "steps": [
+        {
+          "do": "confirm",
+          "when": {"and": [{"missing": {"item": "c_birthDate"}}, {"answered": {"fact": "patient.birthDate"}}]},
+          "message": {
+            "value": {
+              "concat": [
+                "This record has no usable date of birth. The ages on the chart would be counted from the date of birth in the chart of the patient, ",
+                {"format": [{"fact": "patient.birthDate"}, "yyyy/MM/dd"]},
+                ". Draw it?"
+              ]
+            }
+          }
+        },
+        {"do": "print", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}, "report": "print", "selection": "head", "save": "never"},
+        {"do": "stop", "when": {"in": [{"fact": "patient.sex"}, ["F", "M"]]}},
+        {
+          "do": "choose",
+          "title": "The chart of this patient has no sex F or M. Which growth chart?",
+          "as": "chart",
+          "options": [{"label": "Girls", "value": "F"}, {"label": "Boys", "value": "M"}]
+        },
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "F"]}, "report": "print", "selection": "headGirls", "save": "never"},
+        {"do": "print", "when": {"eq": [{"var": "chart"}, "M"]}, "report": "print", "selection": "headBoys", "save": "never"}
+      ]
+    },
+    "openReferenceBreastFeeding": {"readOnly": true, "steps": [{"do": "open", "link": "referenceBreastFeeding"}]},
+    "openReferenceS_motorVehicleAccidents": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_motorVehicleAccidents"}]},
+    "openReferenceHri_homeVisits": {"readOnly": true, "steps": [{"do": "open", "link": "referenceHri_homeVisits"}]},
+    "openReferenceO_sleepPosition": {"readOnly": true, "steps": [{"do": "open", "link": "referenceO_sleepPosition"}]},
+    "openReferenceO_secondHandSmoke": {"readOnly": true, "steps": [{"do": "open", "link": "referenceO_secondHandSmoke"}]},
+    "openReferenceS_burns": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_burns"}]},
+    "openReferenceS_choking": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_choking"}]},
+    "openReferenceS_falls": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_falls"}]},
+    "openReferencePe_cover": {"readOnly": true, "steps": [{"do": "open", "link": "referencePe_cover"}]},
+    "openReferencePp_hemoglobinopathyScreening": {"readOnly": true, "steps": [{"do": "open", "link": "referencePp_hemoglobinopathyScreening"}]},
+    "openReferenceS_drowning": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_drowning"}]},
+    "openReferenceB_nightWaking": {"readOnly": true, "steps": [{"do": "open", "link": "referenceB_nightWaking"}]},
+    "openReferenceS_poisons": {"readOnly": true, "steps": [{"do": "open", "link": "referenceS_poisons"}]},
+    "openReferenceHri_dayCare": {"readOnly": true, "steps": [{"do": "open", "link": "referenceHri_dayCare"}]},
+    "openReferenceO_dentalCare": {"readOnly": true, "steps": [{"do": "open", "link": "referenceO_dentalCare"}]},
+    "openReferenceI_hepB": {"readOnly": true, "steps": [{"do": "open", "link": "referenceI_hepB"}]},
+    "openReferencePp_leadScreening": {"readOnly": true, "steps": [{"do": "open", "link": "referencePp_leadScreening"}]}
+  },
+  "lifecycle": {"confirmSave": {"save": {"text": "global.msgWannaSave"}, "saveExit": {"text": "global.msgSaveExit"}}},
+  "links": {
+    "referenceBreastFeeding": {"to": "reference", "with": {"name": "resource", "topic": "n_breastFeeding"}},
+    "referenceS_motorVehicleAccidents": {"to": "reference", "with": {"name": "resource", "topic": "s_motorVehicleAccidents"}},
+    "referenceHri_homeVisits": {"to": "reference", "with": {"name": "resource", "topic": "hri_homeVisits"}},
+    "referenceO_sleepPosition": {"to": "reference", "with": {"name": "resource", "topic": "o_sleepPosition"}},
+    "referenceO_secondHandSmoke": {"to": "reference", "with": {"name": "resource", "topic": "o_secondHandSmoke"}},
+    "referenceS_burns": {"to": "reference", "with": {"name": "resource", "topic": "s_burns"}},
+    "referenceS_choking": {"to": "reference", "with": {"name": "resource", "topic": "s_choking"}},
+    "referenceS_falls": {"to": "reference", "with": {"name": "resource", "topic": "s_falls"}},
+    "referencePe_cover": {"to": "reference", "with": {"name": "resource", "topic": "pe_cover"}},
+    "referencePp_hemoglobinopathyScreening": {"to": "reference", "with": {"name": "resource", "topic": "pp_hemoglobinopathyScreening"}},
+    "referenceS_drowning": {"to": "reference", "with": {"name": "resource", "topic": "s_drowning"}},
+    "referenceB_nightWaking": {"to": "reference", "with": {"name": "resource", "topic": "b_nightWaking"}},
+    "referenceS_poisons": {"to": "reference", "with": {"name": "resource", "topic": "s_poisons"}},
+    "referenceHri_dayCare": {"to": "reference", "with": {"name": "resource", "topic": "hri_dayCare"}},
+    "referenceO_dentalCare": {"to": "reference", "with": {"name": "resource", "topic": "o_dentalCare"}},
+    "referenceI_hepB": {"to": "reference", "with": {"name": "resource", "topic": "i_hepB"}},
+    "referencePp_leadScreening": {"to": "reference", "with": {"name": "resource", "topic": "pp_leadScreening"}}
+  }
+}

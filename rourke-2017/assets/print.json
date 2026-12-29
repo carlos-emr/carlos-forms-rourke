@@ -628,7 +628,7 @@
         },
         {
           "x": 73,
-          "y": 1036,
+          "y": 987,
           "width": 20,
           "height": 24,
           "kind": "mark",
@@ -654,7 +654,7 @@
         },
         {
           "x": 73,
-          "y": 987,
+          "y": 1036,
           "width": 20,
           "height": 24,
           "kind": "mark",
@@ -6266,7 +6266,7 @@
         },
         {
           "x": 72,
-          "y": 1441,
+          "y": 1402,
           "width": 20,
           "height": 24,
           "kind": "mark",
@@ -6292,7 +6292,7 @@
         },
         {
           "x": 72,
-          "y": 1402,
+          "y": 1441,
           "width": 20,
           "height": 24,
           "kind": "mark",
@@ -6369,7 +6369,7 @@
           ]
         },
         {
-          "x": 72,
+          "x": 382,
           "y": 1577,
           "width": 20,
           "height": 24,
@@ -6382,7 +6382,7 @@
           ]
         },
         {
-          "x": 382,
+          "x": 72,
           "y": 1577,
           "width": 20,
           "height": 24,
@@ -7019,7 +7019,7 @@
           ]
         },
         {
-          "x": 1431,
+          "x": 1131,
           "y": 1702,
           "width": 20,
           "height": 24,
@@ -7032,7 +7032,7 @@
           ]
         },
         {
-          "x": 1131,
+          "x": 1431,
           "y": 1702,
           "width": 20,
           "height": 24,
@@ -7197,39 +7197,23 @@
     "p1_formulaFeeding1wNo": "Formula feeding (1 week)",
     "p1_supplementationWater1wNo": "Supplementation with water (1 week)",
     "p1_supplementationOtherFluids1wNo": "Supplementation with other fluids (1 week)",
-    "p1_pNutrition1w": "Nutrition notes (1 week)",
     "p1_breastFeeding2wNo": "Breastfeeding (2 weeks)",
     "p1_vitaminD2wNo": "Vitamin D (2 weeks)",
     "p1_formulaFeeding2wNo": "Formula feeding (2 weeks)",
     "p1_supplementationWater2wNo": "Supplementation with water (2 weeks)",
     "p1_supplementationOtherFluids2wNo": "Supplementation with other fluids (2 weeks)",
-    "p1_pNutrition2w": "Nutrition notes (2 weeks)",
     "p1_breastFeeding1mNo": "Breastfeeding (1 month)",
     "p1_vitaminD1mNo": "Vitamin D (1 month)",
     "p1_formulaFeeding1mNo": "Formula feeding (1 month)",
     "p1_supplementationSolids1mNo": "Supplementation with solids (1 month)",
     "p1_supplementationWater1mNo": "Supplementation with water (1 month)",
     "p1_supplementationOtherFluids1mNo": "Supplementation with other fluids (1 month)",
-    "p1_pNutrition1m": "Nutrition notes (1 month)",
-    "p1_education1w": "Education and advice notes (1 week)",
-    "p1_education2w": "Education and advice notes (2 weeks)",
-    "p1_education1m": "Education and advice notes (1 month)",
-    "p1_development1w": "Development notes (1 week)",
-    "p1_development2w": "Development notes (2 weeks)",
-    "p1_development1m": "Development notes (1 month)",
-    "p1_pPhysical1w": "Physical examination notes (1 week)",
-    "p1_pPhysical2w": "Physical examination notes (2 weeks)",
-    "p1_pPhysical1m": "Physical examination notes (1 month)",
-    "p1_immunization1w": "Immunization notes (1 week)",
-    "p1_immunization2w": "Immunization notes (2 weeks)",
-    "p1_immunization1m": "Immunization notes (1 month)",
     "p2_breastFeeding2mNo": "Breastfeeding (2 months)",
     "p2_vitaminD2mNo": "Vitamin D (2 months)",
     "p2_formulaFeeding2mNo": "Formula feeding (2 months)",
     "p2_supplementationSolids2mNo": "Supplementation with solids (2 months)",
     "p2_supplementationWater2mNo": "Supplementation with water (2 months)",
     "p2_supplementationOtherFluids2mNo": "Supplementation with other fluids (2 months)",
-    "p2_nutrition2m": "Nutrition notes (2 months)",
     "p2_breastFeeding4mNo": "Breastfeeding (4 months)",
     "p2_vitaminD4mNo": "Vitamin D (4 months)",
     "p2_formulaFeeding4mNo": "Formula feeding (4 months)",
@@ -7237,58 +7221,20 @@
     "p2_supplementationSolids4mNo": "Supplementation with solids (4 months)",
     "p2_supplementationWater4mNo": "Supplementation with water (4 months)",
     "p2_supplementationOtherFluids4mNo": "Supplementation with other fluids (4 months)",
-    "p2_nutrition4m": "Nutrition notes (4 months)",
     "p2_breastFeeding6mNo": "Breastfeeding (6 months)",
     "p2_vitaminD6mNo": "Vitamin D (6 months)",
     "p2_formulaFeeding6mNo": "Formula feeding (6 months)",
-    "p2_nutrition6m": "Nutrition notes (6 months)",
-    "p2_education2m": "Education and advice notes (2 months)",
-    "p2_education4m": "Education and advice notes (4 months)",
-    "p2_education6m": "Education and advice notes (6 months)",
-    "p2_development2m": "Development notes (2 months)",
-    "p2_development4m": "Development notes (4 months)",
-    "p2_development6m": "Development notes (6 months)",
-    "p2_physical2m": "Physical examination notes (2 months)",
-    "p2_physical4m": "Physical examination notes (4 months)",
-    "p2_physical6m": "Physical examination notes (6 months)",
-    "p2_immunization6m": "Immunization notes (6 months)",
     "p3_breastFeeding9mNo": "Breastfeeding (9 months)",
     "p3_formulaFeeding9mNo": "Formula feeding (9 months)",
-    "p3_nutrition9m": "Nutrition notes (9 months)",
     "p3_breastFeeding12mNo": "Breastfeeding (12 months)",
     "p3_homoMilk12mNo": "Homogenized milk (12 months)",
-    "p3_nutrition12m": "Nutrition notes (12 months)",
     "p3_breastFeeding15mNo": "Breastfeeding (15 months)",
     "p3_homoMilk15mNo": "Homogenized milk (15 months)",
-    "p3_nutrition15m": "Nutrition notes (15 months)",
-    "p3_education9m": "Education and advice notes (9 months)",
-    "p3_education12m": "Education and advice notes (12 months)",
-    "p3_education15m": "Education and advice notes (15 months)",
-    "p3_development9m": "Development notes (9 months)",
-    "p3_development12m": "Development notes (12 months)",
-    "p3_development15m": "Development notes (15 months)",
-    "p3_physical9m": "Physical examination notes (9 months)",
-    "p3_physical12m": "Physical examination notes (12 months)",
-    "p3_physical15m": "Physical examination notes (15 months)",
     "p4_breastFeeding18mNo": "Breastfeeding (18 months)",
     "p4_homoMilk18mNo": "Homogenized milk (18 months)",
-    "p4_nutrition18m": "Nutrition notes (18 months)",
     "p4_breastFeeding24mNo": "Breastfeeding (2–3 years)",
     "p4_homo2percent24mNo": "Milk type (2–3 years)",
-    "p4_nutrition24m": "Nutrition notes (2–3 years)",
-    "p4_homo2percent48mNo": "Milk type (4–5 years)",
-    "p4_nutrition48m": "Nutrition notes (4–5 years)",
-    "p4_education18m": "Education and advice notes (18 months)",
-    "p4_education24m": "Education and advice notes (2–3 years)",
-    "p4_education48m": "Education and advice notes (4–5 years)",
-    "p4_development18m": "Development notes (18 months)",
-    "p4_development24m": "Development notes (2 years)",
-    "p4_development48m": "Development notes (4 years)",
-    "p4_development36m": "Development notes (3 years)",
-    "p4_development60m": "Development notes (5 years)",
-    "p4_physical18m": "Physical examination notes (18 months)",
-    "p4_physical24m": "Physical examination notes (2–3 years)",
-    "p4_physical48m": "Physical examination notes (4–5 years)"
+    "p4_homo2percent48mNo": "Milk type (4–5 years)"
   },
   "demographicMetadata": [
     "c_fsa"
@@ -7296,5 +7242,247 @@
   "unsetValues": {
     "c_APGAR1min": "-1",
     "c_APGAR5min": "-1"
-  }
+  },
+  "supplemental": [
+    {
+      "page": 1,
+      "title": "Rourke Baby Record 2017 — Page I notes",
+      "items": [
+        {
+          "field": "p1_pNutrition1w",
+          "label": "1 week — Nutrition"
+        },
+        {
+          "field": "p1_pNutrition2w",
+          "label": "2 weeks — Nutrition"
+        },
+        {
+          "field": "p1_pNutrition1m",
+          "label": "1 month — Nutrition"
+        },
+        {
+          "field": "p1_education1w",
+          "label": "1 week — Education"
+        },
+        {
+          "field": "p1_education2w",
+          "label": "2 weeks — Education"
+        },
+        {
+          "field": "p1_education1m",
+          "label": "1 month — Education"
+        },
+        {
+          "field": "p1_development1w",
+          "label": "1 week — Development"
+        },
+        {
+          "field": "p1_development2w",
+          "label": "2 weeks — Development"
+        },
+        {
+          "field": "p1_development1m",
+          "label": "1 month — Development"
+        },
+        {
+          "field": "p1_pPhysical1w",
+          "label": "1 week — Physical examination"
+        },
+        {
+          "field": "p1_pPhysical2w",
+          "label": "2 weeks — Physical examination"
+        },
+        {
+          "field": "p1_pPhysical1m",
+          "label": "1 month — Physical examination"
+        },
+        {
+          "field": "p1_immunization1w",
+          "label": "1 week — Immunization"
+        },
+        {
+          "field": "p1_immunization2w",
+          "label": "2 weeks — Immunization"
+        },
+        {
+          "field": "p1_immunization1m",
+          "label": "1 month — Immunization"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": "Rourke Baby Record 2017 — Page II notes",
+      "items": [
+        {
+          "field": "p2_nutrition2m",
+          "label": "2 months — Nutrition"
+        },
+        {
+          "field": "p2_nutrition4m",
+          "label": "4 months — Nutrition"
+        },
+        {
+          "field": "p2_nutrition6m",
+          "label": "6 months — Nutrition"
+        },
+        {
+          "field": "p2_education2m",
+          "label": "2 months — Education"
+        },
+        {
+          "field": "p2_education4m",
+          "label": "4 months — Education"
+        },
+        {
+          "field": "p2_education6m",
+          "label": "6 months — Education"
+        },
+        {
+          "field": "p2_development2m",
+          "label": "2 months — Development"
+        },
+        {
+          "field": "p2_development4m",
+          "label": "4 months — Development"
+        },
+        {
+          "field": "p2_development6m",
+          "label": "6 months — Development"
+        },
+        {
+          "field": "p2_physical2m",
+          "label": "2 months — Physical examination"
+        },
+        {
+          "field": "p2_physical4m",
+          "label": "4 months — Physical examination"
+        },
+        {
+          "field": "p2_physical6m",
+          "label": "6 months — Physical examination"
+        },
+        {
+          "field": "p2_immunization6m",
+          "label": "6 months — Immunization"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Rourke Baby Record 2017 — Page III notes",
+      "items": [
+        {
+          "field": "p3_nutrition9m",
+          "label": "9 months — Nutrition"
+        },
+        {
+          "field": "p3_nutrition12m",
+          "label": "12 months — Nutrition"
+        },
+        {
+          "field": "p3_nutrition15m",
+          "label": "15 months — Nutrition"
+        },
+        {
+          "field": "p3_education9m",
+          "label": "9 months — Education"
+        },
+        {
+          "field": "p3_education12m",
+          "label": "12 months — Education"
+        },
+        {
+          "field": "p3_education15m",
+          "label": "15 months — Education"
+        },
+        {
+          "field": "p3_development9m",
+          "label": "9 months — Development"
+        },
+        {
+          "field": "p3_development12m",
+          "label": "12 months — Development"
+        },
+        {
+          "field": "p3_development15m",
+          "label": "15 months — Development"
+        },
+        {
+          "field": "p3_physical9m",
+          "label": "9 months — Physical examination"
+        },
+        {
+          "field": "p3_physical12m",
+          "label": "12 months — Physical examination"
+        },
+        {
+          "field": "p3_physical15m",
+          "label": "15 months — Physical examination"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": "Rourke Baby Record 2017 — Page IV notes",
+      "items": [
+        {
+          "field": "p4_nutrition18m",
+          "label": "18 months — Nutrition"
+        },
+        {
+          "field": "p4_nutrition24m",
+          "label": "24 months — Nutrition"
+        },
+        {
+          "field": "p4_nutrition48m",
+          "label": "48 months — Nutrition"
+        },
+        {
+          "field": "p4_education18m",
+          "label": "18 months — Education"
+        },
+        {
+          "field": "p4_education24m",
+          "label": "24 months — Education"
+        },
+        {
+          "field": "p4_education48m",
+          "label": "48 months — Education"
+        },
+        {
+          "field": "p4_development18m",
+          "label": "18 months — Development"
+        },
+        {
+          "field": "p4_development24m",
+          "label": "24 months — Development"
+        },
+        {
+          "field": "p4_development48m",
+          "label": "48 months — Development"
+        },
+        {
+          "field": "p4_development36m",
+          "label": "36 months — Development"
+        },
+        {
+          "field": "p4_development60m",
+          "label": "60 months — Development"
+        },
+        {
+          "field": "p4_physical18m",
+          "label": "18 months — Physical examination"
+        },
+        {
+          "field": "p4_physical24m",
+          "label": "24 months — Physical examination"
+        },
+        {
+          "field": "p4_physical48m",
+          "label": "48 months — Physical examination"
+        }
+      ]
+    }
+  ]
 }

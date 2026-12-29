@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "form": "rourke-2017",
+  "edition": "2017",
+  "scope": "candidate",
+  "requires": [
+    "age-display",
+    "appointment-context",
+    "autosave",
+    "character-count",
+    "choice-group",
+    "clear-group",
+    "conditional-requirement",
+    "date-normalization",
+    "date-picker",
+    "date-shortcut",
+    "demographic-prefill",
+    "edition-layout",
+    "explicit-defaults",
+    "gestational-age",
+    "growth-graph",
+    "historical-provenance",
+    "measurement-read",
+    "measurement-write",
+    "multi-page",
+    "reference-document",
+    "signature-text",
+    "sparse-flags",
+    "supplemental-notes",
+    "tab-navigation",
+    "template-print",
+    "unit-conversion",
+    "visit-grid"
+  ],
+  "checks": [
+    {
+      "feature": "supplemental-notes",
+      "event": "reopen",
+      "fields": [
+        "p3_immunization",
+        "p4_immunization"
+      ],
+      "when": "Enter different quoted immunization notes on pages III and IV, save and reopen.",
+      "expect": "Recover each note under its original revision and page, including in the report and CDS export."
+    },
+    {
+      "feature": "measurement-read",
+      "event": "import",
+      "fields": [
+        "p1_date1w",
+        "p1_wt1w"
+      ],
+      "when": "Choose a previously recorded weight, then cancel a second selection.",
+      "expect": "Keep the accepted value only, without posting a duplicate chart observation. Require the matching visit date on save."
+    },
+    {
+      "feature": "measurement-write",
+      "event": "save",
+      "fields": [
+        "p1_wt1w",
+        "p1_date1w"
+      ],
+      "when": "Attempt a new measurement with an invalid observation date, then submit one valid synthetic measurement.",
+      "expect": "Reject the invalid day before persistence. Write the authorized observation once with the selected date and retain separate form-save behavior."
+    },
+    {
+      "feature": "sparse-flags",
+      "event": "autosave",
+      "fields": [
+        "p1_breastFeeding1wOk",
+        "p1_breastFeeding1wOkConcerns",
+        "p1_breastFeeding1wNotDiscussed"
+      ],
+      "when": "Change one answer and retry the same autosave after a lost response.",
+      "expect": "Recover one revision. Preserve untouched absent, null and explicit false flags under the 2017 owner. Refuse a stale retry after a newer revision."
+    },
+    {
+      "feature": "gestational-age",
+      "event": "print",
+      "fields": [
+        "c_startOfGestation",
+        "c_birthDate",
+        "p2_formulaFeeding2mOk",
+        "p2_breastFeeding2mNo"
+      ],
+      "when": "Print across a completed-week boundary with the two-month formula marker and a populated unplaced answer.",
+      "expect": "Use the stored gestation alias and completed weeks. Preserve the mark in the four-page report and warn about populated omissions before printing."
+    },
+    {
+      "feature": "character-count",
+      "event": "change",
+      "fields": [
+        "c_birthRemarks"
+      ],
+      "when": "Focus the birth remarks and enter more than 84 characters or three lines, then blur and reopen.",
+      "expect": "Show the print allowance on focus and warn about overflow without truncating stored text."
+    }
+  ],
+  "gaps": [
+    "Validate all locales and the four-page print placements with clinicians. The guide has 106 clinical controls without direct placement. Verify an actual successful measurement write with the clinic integration."
+  ]
+}

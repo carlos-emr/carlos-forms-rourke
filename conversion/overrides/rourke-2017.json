@@ -1,0 +1,52 @@
+{
+  "stored": {
+    "c_male": {
+      "label": "Sex: male",
+      "group": "details"
+    },
+    "c_female": {
+      "label": "Sex: female",
+      "group": "details"
+    },
+    "c_lastVisited": {
+      "label": "Page of the last visit",
+      "group": "details"
+    }
+  },
+  "endings": {
+    "OkConcerns": "concerns",
+    "NotDiscussed": "not discussed",
+    "(?<=[a-z0-9])Ok": "OK",
+    "(?<=[a-z0-9])Yes": "yes",
+    "(?<=[a-z0-9])No": "no",
+    "(?<=[A-Za-z])1w": "1 week",
+    "(?<=[A-Za-z])([2-9])w": "\\1 weeks",
+    "(?<=[A-Za-z])1m": "1 month",
+    "(?<=[A-Za-z])(\\d+)m": "\\1 months",
+    "(?<=[A-Za-z])(\\d+)y": "\\1 years"
+  },
+  "names": {
+    "ht": "Height or length",
+    "wt": "Weight",
+    "hc": "Head circumference",
+    "bmi": "Body mass index"
+  },
+  "relations": {
+    "flags": "form_boolean_value",
+    "notes": "native_form_note"
+  },
+  "addresses": {
+    "formrourke2017p1": {
+      "page": "page-1"
+    },
+    "formrourke2017p2": {
+      "page": "page-2"
+    },
+    "formrourke2017p3": {
+      "page": "page-3"
+    },
+    "formrourke2017p4": {
+      "page": "page-4"
+    }
+  }
+}

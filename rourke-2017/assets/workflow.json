@@ -7,10 +7,7 @@
   "columnAliases": {
     "c_startOfGestation": "start_of_gestation"
   },
-  "pendingHostCapabilities": [
-    "validated-clinical-print",
-    "locale-parity"
-  ],
+  "pendingHostCapabilities": [],
   "newRecord": {
     "requiresVerifiedImport": false,
     "prefill": "authorized-current-demographics",

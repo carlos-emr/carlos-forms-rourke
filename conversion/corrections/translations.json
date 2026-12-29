@@ -1,0 +1,99 @@
+{
+  "formRourke1.btnFalls": {"en": "Falls", "pt-BR": "Quedas"},
+  "formRourke1.btnHotWater": {"en": "Hot water < 54°C", "fr": "Eau chaude < 54°C", "pl": "Gorąca woda < 54°C"},
+  "formRourke1.btnSleepPosition": {"en": "Sleep position", "pt-BR": "Posição ao dormir"},
+  "formRourke1.msgDevelopment": {"en": "DEVELOPMENT", "pl": "ROZWÓJ"},
+  "formRourke1.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
+  "formRourke1.msgHeadCirc": {"en": "Head Circ", "pt-BR": "Perímetro cefálico"},
+  "formRourke2.formHotWater": {"en": "Hot Water < 54°C", "fr": "Eau chaude < 54°C"},
+  "formRourke2.formNightWaking": {"en": "Night waking/crying", "es": "Despertares nocturnos/llanto", "fr": "Réveils nocturnes/pleurs"},
+  "formRourke2.formNoBottles": {"en": "No bottles in bed", "pl": "Nie podawać butelki w łóżku"},
+  "formRourke2.formNoEgg": {"en": "No egg white, nuts, or honey", "pl": "Nie podawać białka jaja, orzechów ani miodu"},
+  "formRourke2.formSitsWithSupport": {"en": "Sits with support", "pt-BR": "Senta com apoio"},
+  "formRourke2.formStandsWithSupport": {"en": "Stands with support", "pt-BR": "Fica em pé com apoio"},
+  "formRourke2.formTeething": {"en": "Teething/", "es": "Dentición/"},
+  "formRourke2.msgDecelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
+  "formRourke2.msgDevelopment": {"en": "DEVELOPMENT", "pl": "ROZWÓJ"},
+  "formRourke2006_1.formFireArm": {"en": "Firearm safety/removal", "es": "Seguridad y retirada de armas de fuego"},
+  "formRourke2006_1.formHotWater": {"en": "Hot water < 49°C", "fr": "Eau chaude < 49°C", "pl": "Gorąca woda < 49°C"},
+  "formRourke2006_1.msgBreastFeedingDescr": {"en": "Vitamin D 10 µg = 400 IU/day*", "pl": "Witamina D 10 µg = 400 IU/dobę*"},
+  "formRourke2006_1.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
+  "formRourke2006_1.msgDevelopmentLegend": {"en": "if attained", "pl": "jeśli osiągnięto"},
+  "formRourke2006_1.msgDevelopmentLegend.2": {"en": "X if not attained", "pl": "X jeśli nie osiągnięto"},
+  "formRourke2006_1.msgFormulaFeeding.3": {"en": "[150 mL = 5 oz/kg/day]", "pl": "[150 mL = 5 oz/kg/dobę]"},
+  "formRourke2006_2.formCornealReflex": {
+    "en": "Corneal light reflex/Cover-uncover test and inquiry",
+    "fr": "Réflexe cornéen à la lumière/test couvrir/découvrir et interrogatoire"
+  },
+  "formRourke2006_2.formEyesMove": {"en": "Follows movement with eyes", "pt-BR": "Acompanha o movimento com os olhos"},
+  "formRourke2006_2.formLooks": {"en": "Looks in the direction of a new sound", "pt-BR": "Olha na direção de um som novo"},
+  "formRourke2006_2.formTeething": {"en": "Teething/", "es": "Dentición/"},
+  "formRourke2006_2.formsleepCry.2": {"en": "Night waking", "es": "Despertares nocturnos", "fr": "Réveils nocturnes"},
+  "formRourke2006_2.msgBottle": {"en": "No bottles in bed", "pl": "Nie podawać butelki w łóżku"},
+  "formRourke2006_2.msgEggWhites": {"en": "No egg white, nuts, or honey", "pl": "Nie podawać białka jaja, orzechów ani miodu"},
+  "formRourke2006_2.msgLiquids": {"en": "No sweetened liquids, encourage water", "pl": "Nie podawać słodzonych napojów, zachęcać do picia wody"},
+  "formRourke2006_3.formCornealReflex": {
+    "en": "Corneal light reflex/Cover-uncover test and inquiry",
+    "fr": "Réflexe cornéen à la lumière/test couvrir/découvrir et interrogatoire"
+  },
+  "formRourke2006_3.formCrawls": {"en": "Crawls or 'bum' shuffles", "pt-BR": "Engatinha ou se desloca sentado"},
+  "formRourke2006_3.formHdCirc": {"en": "Head circ.", "pt-BR": "Perímetro cefálico"},
+  "formRourke2006_3.formHdCirc12m": {"en": "Head circ.", "pt-BR": "Perímetro cefálico"},
+  "formRourke2006_3.formStands": {"en": "Stands with support", "pt-BR": "Fica em pé com apoio"},
+  "formRourke2006_3.formTeething": {"en": "Teething/", "es": "Dentición/"},
+  "formRourke2006_4.form3consonants": {"en": "Produces 3 consonants, e.g. P M B W H N", "es": "Produce 3 consonantes, p. ej., P M B W H N"},
+  "formRourke2006_4.formHops1Foot": {"en": "Hops on 1 foot", "pl": "Skacze na jednej nodze", "pt-BR": "Pula em um pé só"},
+  "formRourke2006_4.formMatches": {"en": "Matches", "pl": "Zapałki"},
+  "formRourke2006_4.formNoBottle": {"en": "No bottles", "pl": "Nie używać butelek"},
+  "formRourke2006_4.formParentChild": {"en": "Parent/child interaction", "pt-BR": "Interação entre pais e filhos"},
+  "formRourke2006_4.formSharesSometimes": {"en": "Shares some of the time", "pt-BR": "Às vezes compartilha"},
+  "formRourke2006_4.formSharesWillingly": {"en": "Shares willingly", "pt-BR": "Compartilha de bom grado"},
+  "formRourke2006_4.formToiletLearning": {"en": "Toilet learning", "pt-BR": "Aprendizado do uso do banheiro"},
+  "formRourke2006_4.formTurnsPages": {"en": "Turns pages one at a time", "pt-BR": "Vira as páginas uma de cada vez"},
+  "formRourke2006_4.formWalksBack": {"en": "Walks backward 2 steps without support", "pt-BR": "Dá dois passos para trás sem apoio"},
+  "formRourke2009.msgProblemsLegendp2.2": {"en": "X Done Concerns", "pt-BR": "X com preocupações"},
+  "formRourke2009_1.formCough": {"en": "No OTC cough/cold medn", "pl": "Nie podawać leków bez recepty na kaszel i przeziębienie"},
+  "formRourke2009_1.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "es": "La ausencia de cualquiera de estos hitos sugiere la necesidad de una evaluación adicional del desarrollo",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  },
+  "formRourke2009_1.msgDevelopmentDesc.4": {"en": "NB-Correct for age if < 37 weeks gestation", "es": "Nota: Corregir la edad si la gestación fue de menos de 37 semanas"},
+  "formRourke2009_2.formResponds": {
+    "en": "Responds to people with excitement (leg movement/panting/vocalizing)",
+    "pt-BR": "Reage às pessoas com entusiasmo (mexe as pernas, ofega ou vocaliza)"
+  },
+  "formRourke2009_4.formCorneal": {"en": "Corneal light reflex/Cover-uncover test & inquiry", "fr": "Réflexe cornéen à la lumière/test couvrir/découvrir et interrogatoire"},
+  "formRourke2009_4.formFoodGuide": {"en": "Canada’s Food Guide*", "es": "Guía alimentaria de Canadá*"},
+  "formRourke2009_4.formFoodGuide.2": {"en": "[~ 500 mLs(16 oz) /day*]", "fr": "[~ 500 mL (16 oz) /jr*]"},
+  "formRourke2009_4.formHops1Foot": {"en": "Hops on 1 foot several times", "pl": "Skacze kilka razy na jednej nodze"},
+  "formRourke2009_4.formNoBottle": {"en": "No bottles", "pl": "Nie używać butelek"},
+  "formRourke2009_4.formnoPacifier": {"en": "No pacifiers", "pl": "Nie używać smoczków"},
+  "formRourke2020.msgNutritionLegend": {"en": "discussed and no concerns", "es": "tema tratado sin preocupaciones"},
+  "formRourke2020.msgNutritionLegend.2": {"en": "X if concerns", "es": "X si hay preocupaciones"},
+  "formRourke2020.msgNutritionLegend.3": {"en": "No if not currently doing", "es": "No si no se está haciendo actualmente"},
+  "formRourke3.formHops1Foot": {"en": "Hops on 1 foot", "pl": "Skacze na jednej nodze", "pt-BR": "Pula em um pé só"},
+  "formRourke3.formMatches": {"en": "Matches", "pl": "Zapałki", "pt-BR": "Fósforos"},
+  "formRourke3.formNoBottles": {"en": "No bottles", "pl": "Nie używać butelek"},
+  "formRourke3.formPointShow": {"en": "Points to show parent something", "pt-BR": "Aponta para mostrar algo aos pais"},
+  "formRourke3.formStandsOn1Foot": {"en": "Stands on 1 foot for 1-3 seconds", "pt-BR": "Fica em um pé só por 1 a 3 segundos"},
+  "formRourke3.msgDevelopment": {"en": "DEVELOPMENT", "pl": "ROZWÓJ"},
+  "formRourke3.msgDevelopmentDesc": {"en": "(Inquiry & observation of milestones)", "fr": "Examen & observation des étapes standards"},
+  "formRourke3.msgDevelopmentDesc.2": {
+    "en": "Tasks are set after the time of normal milestone acquisition.",
+    "fr": "Les tâches sont proposées après l’âge habituel d’acquisition de chaque étape."
+  },
+  "formRourke3.msgDevelopmentDesc.3": {
+    "en": "Absence of any item suggests the need for further assessment of development",
+    "fr": "L'absence d'un élément suggère la nécessité d'une évaluation plus approfondie du développement"
+  }
+}

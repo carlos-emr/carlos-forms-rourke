@@ -22147,5 +22147,11 @@
     "p4_wt48m"
    ]
   }
+ ],
+ "actions": [
+  "save",
+  "saveExit",
+  "exit",
+  "browserPrint"
  ]
 }

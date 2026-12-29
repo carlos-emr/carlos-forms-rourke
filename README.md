@@ -1,41 +1,98 @@
 # Rourke Baby Record editions for CARLOS
 
-**Review packages only.** These directories are a migration inventory and a set of testable layouts. Clinical parity has yet to be established. Do not use this repository as a production installation or retire existing form code on the basis of a passing schema check.
+**For review and for test sites with invented records only.** Nothing here has had a clinical review, and no form has been proved equal to the
+original page. This repository contains no eForms, no records of patients and no credentials.
 
-This repository contains data for native CARLOS forms. It contains no eForms, executable templates, user records or deployment credentials.
+## What is where
 
-## Rights and identity
+| Directory | Content |
+|---|---|
+| [`authoring/`](authoring/) | **The forms in the declarative format of CARLOS (specification v1).** Five directories: the editions of 2000, 2006, 2009, 2017 and 2020, each with readable JSON files. This is what the present engine installs. [`authoring/README.md`](authoring/README.md) lists them |
+| `conversion/` | What belongs to these editions only: their rules, tests, corrections and reviews. The tools themselves are in [carlos-forms](https://github.com/carlos-emr/carlos-forms), in `conversion/` |
+| All other directories | Packages of the first native form engine, releases 1.2.x and 2.x. The present engine does not install them. They stay unchanged as the source of the conversion; [FIRST-ENGINE.md](FIRST-ENGINE.md) describes them |
 
-Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to the repository grants no additional rights to reproduce, distribute, modify or use an edition. Review the per-edition `LICENSE.md` and [the authors’ EMR guidance](https://www.rourkebabyrecord.ca/fair-use-authorization). The licence on the CARLOS renderer does not cover Rourke content.
+The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). All other forms are in carlos-forms.
 
-The unnumbered chart entry remains **Rourke** and still resolves to `formRourke`. The directory suffix identifies the 2000 content for packaging. Preserve the numeric and p-prefixed historical page choices. Rourke 2009 has a separate OSCAR 19 historical page III background. OSCAR 19 build 5036 has no native Rourke 2020 route. No claim of OSCAR 2020 parity is made.
+## Build and install
 
-## Package contract
+Rourke 2009 is at 3.0.3 and the other four editions are at 3.0.2. These releases correct translated labels and units and identify
+the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for
+existing records. When reviewing an earlier answer, check the wording shown when it was recorded.
 
-- `form.json` describes one schema 2 layout and the controls it can display. Some layouts support review and exit only. A declared action describes the source behaviour. It cannot authorize a write.
-- `assets/routes.json` records historical launch names, aliases, menu values and flags. These are lookup evidence. The CARLOS application resolves routes and enforces permissions.
-- `assets/storage.json` inventories candidate column and relation mappings for five database profiles. A null variant indicates an absent table. An inventory cannot authorize SQL or prove import safety.
-- `assets/workflow.json` records source-specific behaviours, dependencies or alternate presentations. `assets/qualification.json` lists outstanding evidence and the results of synthetic source GET requests. A successful GET only proves that the request returned a page. A zero count of named controls or an error requires review.
-- `manifest.json` identifies the edition and release and binds all payload files by SHA-256. Verify the trusted repository revision independently. Stage only the selected package directories outside the web root. Keep a tested copy of every historical release.
+Rourke 2009 retains 288 historical BC fields under their original names. It displays stored numbers including zero separately from
+current questions. The nine flags without a confirmed meaning use their raw identifiers.
 
-## Installed candidate
+Each ZIP declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes its FHIR R4 Questionnaire, layout, clinical rules,
+translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
+payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 
-The 2017 package is the first Rourke edition connected to the [configurable CARLOS host](https://github.com/carlos-emr/carlos/tree/feature/configurable-native-forms/docs/native-forms). The other four remain review definitions. The host preserves the original chart entries, subject to the applicable agreement. The project owner confirms historical and new 2017 records are covered. Installation uses reviewed local files without a licence prompt.
+Use [carlos-forms at 67b5e59](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a/conversion)
+or a revision that includes it for `conversion/tools/assemble.py`, the migration instructions and the shared test helpers.
+Until [carlos-forms #1](https://github.com/carlos-emr/carlos-forms/pull/1) lands, check out its `fix/bc-birth-sum-2008-print-width` branch.
 
-The screen, notes, symbols, graph choices, conversions, print coordinates and disclosure of answers with no printed slot belong to this edition. The host handles patient permissions and storage. Keep previous release bytes available for existing records. The public repository contains no patient data or signed agreement.
+Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
+`scripts/native-forms/pack.py`. Set `FORMS` to the directory of [carlos-forms](https://github.com/carlos-emr/carlos-forms) for the shared assembly scripts.
+Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
+the authorized source files. Keep them and the resulting packages outside public repositories.
 
-| Directory | Release | Screens | Bindings |
-|---|---|---:|---:|
-| [rourke-2017](rourke-2017/) | 2.0.4 | 4 | 1505 |
+Set `MEDIA` to a private directory. For each file in `authoring/<id>/review/media.json`, place the file at
+`$MEDIA/<id>/media/<relative path>`, for example `$MEDIA/rourke-2017/media/print/growth-boys.pdf`.
+Set `OUT` to a new or empty private directory. To build one form, check it and preview installation on a test site, run
 
-## Directory index
+```sh
+python3 "$FORMS"/conversion/tools/assemble.py . "$TOOLKIT" "$OUT" rourke-2017 --sources "$MEDIA"
+python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
+carlos-ctl forms install --dry-run "$OUT"/*.zip
+```
 
-Counts refer to the primary configured layout. Multiple appearances, alternative historical layouts, hidden protocol fields and dynamically generated content can make the live control count different.
+Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/HEAD/conversion) for previously reviewed files.
+Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
+Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
+and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
 
-| Chart name | Directory | Pages | Layout bindings | Legacy table |
-|---|---|---:|---:|---|
-| Rourke | [rourke-2000](rourke-2000/) | 3 | 400 | `formRourke` |
-| Rourke2006 | [rourke-2006](rourke-2006/) | 4 | 618 | `formRourke2006` |
-| Rourke2009 | [rourke-2009](rourke-2009/) | 4 | 1217 | `formRourke2009` |
-| Rourke2017 | [rourke-2017](rourke-2017/) | 4 | 1505 | `formRourke2017` |
-| Rourke2020 | [rourke-2020](rourke-2020/) | 4 | 1551 | `formRourke2020` |
+Review the site inventory and permissions in the installation plan. Use `carlos-ctl forms install` with the selected ZIPs and the
+permissions the site approves. For bulk review only, adding `--review-grants` during assembly compares the requested permissions with
+`authoring/grants-3.0.0.json` and writes `$OUT/grants-for-review.json` if they match. Inspect the contents and the actual packages before
+using this proposal with `--grants`. It grants nothing on its own. Keep the original packages installed for historical records.
+Never overwrite an existing release with different content.
+
+## What has been tested, and what has not
+
+Tested, with invented records:
+
+- The 3.0.1 packaging check compared the Questionnaires, companion files, licences and images against the 3.0.0 test packages. Only manifest metadata and Questionnaire versions changed.
+- The rules of each form (initial values, calculations, questions before saving, old addresses) beside the functions of the original pages.
+- Each correction of an original has a number and a test: `authoring/<form>/review/changes.md`.
+
+**Not** tested or not finished:
+
+- The comparison with the original application is not finished for any form. This is the proof that counts.
+- No clinician has reviewed a form. Open questions are in [`conversion/open-decisions.md`](conversion/open-decisions.md).
+- No package has been used with real records or in a real clinic.
+
+### Regenerating review notes
+
+For the historical conversion, add the absolute path of [the translation correction](conversion/ledger.json) to the `ledger` list
+in `$FORMS/conversion/local.json`. The shared `notes.py` looks for edition tests in `$FORMS/conversion/*/conversion/tests/`.
+If this checkout is elsewhere and `$FORMS/conversion/rourke/conversion` does not yet exist, create a link once from the Rourke
+repository root, with `FORMS` set as above.
+
+```sh
+mkdir -p "$FORMS/conversion/rourke"
+test -d "$FORMS/conversion/rourke/conversion" || ln -s "$PWD/conversion" "$FORMS/conversion/rourke/conversion"
+```
+
+After running `notes.py`, check that each edition's `review/changes.md` lists `translations.test.js` for RCOR-22.
+Run `node --test conversion/tests/translations.test.js` from the Rourke repository root to check the
+[corrected messages](conversion/corrections/translations.json) and the original licence.
+
+## Known limitations of this publication
+
+The answers in the records are right.
+
+- `rourke-2000`: the "All answers" sheet prints a list of questions rather than page art (the four growth charts print on their original chart art).
+
+## Rights
+
+Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to this repository grants no
+additional right to reproduce, distribute, modify or use an edition. Read the `LICENSE.md` of each edition first.
