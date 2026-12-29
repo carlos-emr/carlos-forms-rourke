@@ -7,6 +7,7 @@
       "element": "patient",
       "namespace": "cdsrourke",
       "records": "latestOfEach",
+      "allFieldsRequired": true,
       "fields": [
         {"name": "HCNUM", "patient": "healthNumber"},
         {"name": "NAME", "patient": "name"},

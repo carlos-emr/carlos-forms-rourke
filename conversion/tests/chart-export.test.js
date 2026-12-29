@@ -42,6 +42,7 @@ it('binds the draft outside format only to existing scalar answers in the 2009 e
     const pages = require('../../authoring/rourke-2009/form.json').pages;
     const questions = new Map(pages.flatMap(page => page.items.map(item => [item.id, item.type])));
     assert.equal(spec.records, 'latestOfEach');
+    assert.equal(spec.allFieldsRequired, true);
     assert.equal(spec.namespace, 'cdsrourke');
     assert.equal(spec.element, 'patient');
     const fields = new Map(spec.fields.map(field => [field.name, field]));

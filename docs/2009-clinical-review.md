@@ -52,6 +52,8 @@ the child. Inferring enjoyment of cuddling from the short identifier would chang
   drugs. A blank record does not establish zero exposure. Confirm whether `FAMH`
   should include both `c_riskFactors` and older `c_famHistory` text in guide order (RCOR-09).
 - **Measurements.** `WTB` and `WTD` require grams. Which entries have reliable units?
+  The accessible label for `c_birthWeight` says “cm Birth Wt” while the displayed
+  suffix says “kg”. Should the label say “Birth weight (kg)”?
   Check plain numbers, unit suffixes and ambiguous historical values against
   [RCOR-08](../authoring/rourke-2009/review/changes.md). How should the
   recipient handle unset APGAR scores (`-1` falls outside 0–10) and fractional measurements?
@@ -111,8 +113,9 @@ Record the build revision separately. Synchronized ticks exercise the formats.
 They cannot establish which developmental question a code represents.
 
 **The current comparison exits 1.** All eight pairs differ. The 3.0.5 draft and
-CARLOS `08441a9d441` reproduced 227 differences across 65 names. For each
-difference, the checker substitutes one side's value, nil marker or absence
+CARLOS `08441a9d441` reproduced 227 differences across 65 names. Repeating the
+comparison with 3.0.6 and CARLOS `19d67feca32` gave the same field counts,
+differing names and validation results in every case. For each difference, the checker substitutes one side's value, nil marker or absence
 into an otherwise valid synthetic document, then restores the control.
 
 | Result of that single change | Instances |
@@ -146,6 +149,14 @@ All 472 elements are required, including **five** screening integers from 1 thro
 Omitting an element fails validation even if it has a default. An incomplete screening
 list cannot produce a valid file by leaving slots blank or inserting zero. Obtain the
 recipient's decision on incomplete records before any clinical use.
+
+For the 3.0.6 draft, test the browser ZIP with the two-item screening fixture.
+The XML stays unchanged. With `allFieldsRequired` enabled, `record-1-missing.txt`
+should list `NNA18M3`, `NNA18M4` and `NNA18M5` in that order, with no patient data.
+Check that `incompleteCharts` counts this chart once. For the free-text range,
+check all five missing names and look for `p4_nippisingattained` in the separate
+`record-1-omitted.txt` list of identifiers for saved answers the XML could not represent.
+Checking element presence alone cannot establish schema validity.
 
 Use Python 3 with `lxml` and local copies of both 2011 schema files. Run from the repository root.
 

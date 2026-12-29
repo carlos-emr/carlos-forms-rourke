@@ -51,6 +51,8 @@ def synthetic_document(declarations, names, unassessed):
 
 
 def check(export, schema_path, types_path):
+    require(export.get("allFieldsRequired") is True,
+            "Set allFieldsRequired to true for the 472 required XML destinations")
     schema, declarations = load_schema(schema_path, types_path)
     require(export["namespace"] == "cdsrourke" and export["element"] == "patient", "Wrong XML root")
 

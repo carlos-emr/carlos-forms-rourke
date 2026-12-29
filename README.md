@@ -16,7 +16,7 @@ The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). Al
 
 ## Build and install
 
-Rourke 2009 is at 3.0.5 and the other four editions are at 3.0.3. These packages require CARLOS with
+Rourke 2009 is at 3.0.6 and the other four editions are at 3.0.3. These packages require CARLOS with
 `registration.chartExport` support. The chart export uses the existing four-guide selection for 2006, 2009,
 2017 and 2020, and the answers sheet for 2000. It excludes growth charts. Install the updated engine first.
 
@@ -34,6 +34,12 @@ schema’s explicit unassessed code. Five screening slots share a single free-te
 Only an explicit list of distinct numbers from 1 through 17 populates them. A short list
 leaves unused slots absent. Prose, ranges, duplicates or more than five numbers leave the
 entire answer in reconciliation. The schema requires every slot.
+
+Version 3.0.6 requires an engine that supports `allFieldsRequired`. It leaves the XML
+unchanged. If required elements are absent, the ZIP lists their names in declaration
+order in `record-1-missing.txt`, without patient data. Each affected chart adds one
+to `incompleteCharts` regardless of how many elements are missing. The separate
+`record-1-omitted.txt` lists the identifiers of saved answers the XML could not represent.
 
 The following comparisons ran the unchanged legacy action and package writer over the
 same invented answers. They compare exact element names, text and nil markers. The sparse

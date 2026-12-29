@@ -13,9 +13,36 @@ from lxml import etree as xml
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
-from check_2009_schema import XS
+from check_2009_schema import PACKAGE, XS, check
 from compare_2009_xml import compare_documents
 from verify_2009_exports import CASES, fixtures, report
+
+
+class RequiredDestinationsTest(unittest.TestCase):
+    def test_rejects_an_optional_slot_even_with_all_472_names(self):
+        export = json.loads(PACKAGE.read_bytes())["exports"]["rourke-2009-xml"]
+        self.assertIs(export["allFieldsRequired"], True)
+        schema = xml.Element(XS + "schema", nsmap={"xs": XS[1:-1]},
+                             targetNamespace="cdsrourke", elementFormDefault="qualified")
+        xml.SubElement(schema, XS + "import", namespace="cds_dt_rourke")
+        root = xml.SubElement(schema, XS + "element", name="patient")
+        fields = xml.SubElement(xml.SubElement(root, XS + "complexType"), XS + "all")
+        for rule in export["fields"]:
+            for name in [rule["name"], *rule.get("integerList", {}).get("following", [])]:
+                field = xml.SubElement(fields, XS + "element", name=name, type="xs:string", default="2")
+                if name == "NNA18M5":
+                    field.set("minOccurs", "0")
+        self.assertEqual(len(fields), 472)
+        with tempfile.TemporaryDirectory() as tmp:
+            patient, types = Path(tmp, "patient.xsd"), Path(tmp, "types.xsd")
+            patient.write_bytes(xml.tostring(schema))
+            types.write_bytes(xml.tostring(xml.Element(XS + "schema", targetNamespace="cds_dt_rourke")))
+            with self.assertRaisesRegex(SystemExit, "Unexpected optional destination .*NNA18M5"):
+                check(export, patient, types)
+            del export["allFieldsRequired"]
+            for flag in ({}, {"allFieldsRequired": False}, {"allFieldsRequired": 1}):
+                with self.subTest(flag=flag), self.assertRaisesRegex(SystemExit, "allFieldsRequired"):
+                    check(export | flag, patient, types)
 
 
 class ComparisonTest(unittest.TestCase):
