@@ -1,7 +1,7 @@
 # Rourke Baby Record editions for CARLOS
 
 **For review and for test sites with invented records only.** Nothing here has had a clinical review, and no form has been proved equal to the
-original page. This repository contains no eForms, no records of patients and no credentials.
+original page. This repository contains no records of patients and no credentials.
 
 ## What is where
 
@@ -9,6 +9,7 @@ original page. This repository contains no eForms, no records of patients and no
 |---|---|
 | [`authoring/`](authoring/) | **The forms in the declarative format of CARLOS (specification v1).** Five directories: the editions of 2000, 2006, 2009, 2017 and 2020, each with readable JSON files. This is what the present engine installs. [`authoring/README.md`](authoring/README.md) lists them |
 | `conversion/` | What belongs to these editions only: their rules, tests, corrections and reviews. The tools themselves are in [carlos-forms](https://github.com/carlos-emr/carlos-forms), in `conversion/` |
+| [`legacy-eforms/`](legacy-eforms/) | Two Rourke eForms that were part of the CARLOS repository. They are not packages for the form engine |
 | All other directories | Packages of the first native form engine, releases 1.2.x and 2.x. The present engine does not install them. They stay unchanged as the source of the conversion; [FIRST-ENGINE.md](FIRST-ENGINE.md) describes them |
 
 The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). All other forms are in carlos-forms.
@@ -32,21 +33,22 @@ Until [carlos-forms #1](https://github.com/carlos-emr/carlos-forms/pull/1) lands
 
 Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
 `scripts/native-forms/pack.py`. Set `FORMS` to the directory of [carlos-forms](https://github.com/carlos-emr/carlos-forms) for the shared assembly scripts.
-Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
-the authorized source files. Keep them and the resulting packages outside public repositories.
+Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed.
 
-Set `MEDIA` to a private directory. For each file in `authoring/<id>/review/media.json`, place the file at
-`$MEDIA/<id>/media/<relative path>`, for example `$MEDIA/rourke-2017/media/print/growth-boys.pdf`.
+The images and PDFs of a form are in `authoring/<id>/media/` and travel inside its ZIP. CARLOS does not supply them: an image that
+belongs to a form is not part of the application. Each file matches the SHA-256 in `authoring/<id>/review/media.json`. These files keep
+the terms in the form's `LICENSE.md`. Read it before you use or distribute them or a package that contains them.
+
 Set `OUT` to a new or empty private directory. To build one form, check it and preview installation on a test site, run
 
 ```sh
-python3 "$FORMS"/conversion/tools/assemble.py . "$TOOLKIT" "$OUT" rourke-2017 --sources "$MEDIA"
+python3 "$FORMS"/conversion/tools/assemble.py . "$TOOLKIT" "$OUT" rourke-2017
 python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
 carlos-ctl forms install --dry-run "$OUT"/*.zip
 ```
 
-Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/HEAD/conversion) for previously reviewed files.
-Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
+Omit the form id to build all five editions.
+Use `--sources DIR` to take the files from `DIR/<id>/media/` instead. An explicit source has no fallback.
 Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
 and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
 
