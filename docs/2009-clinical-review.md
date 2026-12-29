@@ -82,11 +82,24 @@ Also test the historical conflicting vaccination marks in RCOR-03. An exclusive 
 with multiple marks must omit its result and reconcile both answers. No tick is a
 substitute for a confirmed negative assessment.
 
+## Set the schema paths
+
+Before running any of the checks below, set these shell variables to the absolute
+paths of your local 2011 schema files. Use the file declaring the `patient` element
+in the `cdsrourke` namespace for `PATIENT_SCHEMA` and the file defining the imported
+`cds_dt_rourke` types for `DATA_TYPES_SCHEMA`. Replace both example paths.
+
+```sh
+PATIENT_SCHEMA="/path/to/patient.xsd"
+DATA_TYPES_SCHEMA="/path/to/e-Rourke_XMLSchema_dt.dtd"
+```
+
 ## Repeat the eight pairs
 
 Use the same trusted build of [CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676)
 for both writers, Java 25, Maven, Python 3 with `lxml` and local copies of the 2011
-schemas. Set `CARLOS` and `FORMS` to the absolute paths of the CARLOS and carlos-forms
+schemas. [Set the schema paths](#set-the-schema-paths) in the same shell.
+Set `CARLOS` and `FORMS` to the absolute paths of the CARLOS and carlos-forms
 checkouts. Start in the root of this repository. Use the CARLOS build dependencies
 described in that repository.
 
@@ -134,8 +147,8 @@ five-item package file validates, and no legacy file does. Matching the old
 writer exactly would include its schema violations. The clinician and recipient
 must resolve the differences before this package can replace it.
 
-To compare two existing synthetic documents with the same local schemas, use the
-command below. A nonzero exit means
+To compare two existing synthetic documents, [set the schema paths](#set-the-schema-paths)
+and set `OLD_XML` and `NEW_XML` to the respective files. A nonzero exit means
 the pair differs, validation failed or the files could not be compared. The tool
 reports destination names and counts only.
 
@@ -158,7 +171,8 @@ check all five missing names and look for `p4_nippisingattained` in the separate
 `record-1-omitted.txt` list of identifiers for saved answers the XML could not represent.
 Checking element presence alone cannot establish schema validity.
 
-Use Python 3 with `lxml` and local copies of both 2011 schema files. Run from the repository root.
+Use Python 3 with `lxml`. [Set the schema paths](#set-the-schema-paths) and run
+from the repository root.
 
 ```sh
 python3 conversion/tools/check_2009_schema.py "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA"
