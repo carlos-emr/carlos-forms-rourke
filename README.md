@@ -26,11 +26,12 @@ Each ZIP declares the `carlos-modular` reader (version 1.0.0). Each ZIP includes
 translations, storage mappings, print definitions, referenced images and PDFs, and licence notices as applicable. The manifest lists every
 payload file and its SHA-256. A digest detects changed bytes. It does not establish who supplied a form or whether you may distribute it.
 
-Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
-`scripts/native-forms/pack.py`. Set `FORMS` to a checkout of [carlos-forms at 67b5e59](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a)
-or a revision that includes it. Until [carlos-forms #1](https://github.com/carlos-emr/carlos-forms/pull/1) lands, use its
-`fix/bc-birth-sum-2008-print-width` branch for `conversion/tools/assemble.py` and the shared conversion and test helpers.
+Use [carlos-forms at 67b5e59](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a/conversion)
+or a revision that includes it for `conversion/tools/assemble.py`, the migration instructions and the shared test helpers.
+Until [carlos-forms #1](https://github.com/carlos-emr/carlos-forms/pull/1) lands, check out its `fix/bc-birth-sum-2008-print-width` branch.
 
+Use Python 3.10+ and the standalone native form toolkit. Set `TOOLKIT` to the extracted directory containing
+`scripts/native-forms/pack.py`. Set `FORMS` to the directory of [carlos-forms](https://github.com/carlos-emr/carlos-forms) for the shared assembly scripts.
 Build from the repository root. Only `authoring/`, the assembly tools and the toolkit are needed. Read the form's licence before obtaining
 the authorized source files. Keep them and the resulting packages outside public repositories.
 
@@ -44,7 +45,7 @@ python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$OUT"/*.zip
 carlos-ctl forms install --dry-run "$OUT"/*.zip
 ```
 
-Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/67b5e59b958d1d32b6f764e80a08750196926f7a/conversion) for previously reviewed files.
+Omit the form id to build all five editions. Each edition uses private media. See the [shared migration instructions](https://github.com/carlos-emr/carlos-forms/tree/HEAD/conversion) for previously reviewed files.
 Without `--sources`, the assembler uses the form's own `authoring/<id>/media/`. An explicit source has no fallback.
 Missing or unusable required files stop the build before any ZIP is published. Use `--verify-sources` to reproduce the reviewed art
 and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
