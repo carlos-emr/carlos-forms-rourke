@@ -20,6 +20,39 @@ Rourke 2009 is at 3.0.4 and the other four editions are at 3.0.3. These packages
 `registration.chartExport` support. The chart export uses the existing four-guide selection for 2006, 2009,
 2017 and 2020, and the answers sheet for 2000. It excludes growth charts. Install the updated engine first.
 
+### 2009 XML review
+
+The 2009 draft also needs an engine supporting `exports.json`, `wholeText`, `birthMonth`,
+patient code translations and `ifUnticked`. It describes one `cdsrourke` patient document per current
+record. It is for synthetic comparison only. Keep the legacy export available.
+
+The mapping was written from the 2011 schema, its type definitions and this edition’s own item IDs
+and labels. No schema, Java mapping or runtime code is included here. Of the 472 possible XML
+destinations, 432 have rules. These include 344 groups with an explicit default defined by
+the receiving schema. The other 40 lack an unambiguous match, including earlier developmental
+milestones and five separate screening numbers. One free-text response cannot reliably identify
+five independent numeric values. Do not assign those results from a similar question.
+
+One synthetic comparison ran the unchanged legacy action and the installed package writer against
+the same saved answers. The table compares leaf names and text before normalizing dates. Each
+test uses the indicated tick when present in a group, along with scalar values. The sparse case has
+only the first birth-remarks tick.
+
+| Fixture | Equal fields | Different values | Legacy only | Package only |
+|---|---:|---:|---:|---:|
+| Sparse | 324 | 24 | 60 | 2 |
+| First | 416 | 14 | 35 | 2 |
+| Second | 414 | 16 | 35 | 2 |
+| Third | 389 | 38 | 35 | 2 |
+| Fourth | 388 | 37 | 35 | 2 |
+
+The comparison found differences in risk and nutrition codes, family history, the spelling of
+dates (the old output adds a time-zone suffix), empty elements and older developmental defaults.
+The package writes `FONT2M` and `WSHF15M` where the comparison export produced neither.
+A first-ticked field can represent only one response. Check the accompanying omitted-answer list
+and the complete chart summary. Do not infer a clinical result from an omitted field. Review the
+disagreements with the receiving party and rerun comparisons before considering a clinic release.
+
 The previous releases correct translated labels and units and identify
 the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for
 existing records. When reviewing an earlier answer, check the wording shown when it was recorded.

@@ -36,3 +36,27 @@ for (const year of [2000, 2006, 2009, 2017, 2020]) {
         for (const sheet of sheets) assert.equal(sheet.when, undefined);
     });
 }
+
+it('binds the draft outside format only to existing scalar answers in the 2009 edition', () => {
+    const spec = require('../../authoring/rourke-2009/exports.json').exports['rourke-2009-xml'];
+    const pages = require('../../authoring/rourke-2009/form.json').pages;
+    const questions = new Map(pages.flatMap(page => page.items.map(item => [item.id, item.type])));
+    assert.equal(spec.records, 'latestOfEach');
+    assert.equal(spec.namespace, 'cdsrourke');
+    assert.equal(spec.element, 'patient');
+    const fields = new Map(spec.fields.map(field => [field.name, field]));
+    assert.equal(fields.size, spec.fields.length);
+    assert.equal(fields.size, 432);
+    for (const field of fields.values()) {
+        if (field.answer) assert.ok(questions.has(field.answer), field.name);
+        if (field.date) assert.equal(questions.get(field.answer), 'date', field.name);
+        if (field.number) assert.equal(questions.get(field.answer), 'string', field.name);
+        for (const tick of field.firstTicked || []) assert.equal(questions.get(tick.answer), 'boolean', field.name);
+    }
+    assert.deepEqual(fields.get('RFAC').firstTicked.map(item => item.answer), ['p1_2ndhandsmoke', 'p1_alcohol', 'p1_drugs']);
+    assert.equal(fields.get('DOB').patient, 'birthMonth');
+    assert.equal(fields.get('EYE1M').firstTicked[0].answer, 'p1_eyes1mOk');
+    assert.equal(fields.get('EYE2M').firstTicked[0].answer, 'p2_eyes2mOk');
+    assert.equal(fields.get('WALK18M').firstTicked[0].answer, 'p4_walksbackOk');
+    assert.equal(fields.get('WABA2Y').firstTicked[0].answer, 'p4_walksbackwardOk');
+});
