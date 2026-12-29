@@ -16,7 +16,11 @@ The unnumbered chart entry **Rourke** is the edition of 2000 (`rourke-2000`). Al
 
 ## Build and install
 
-Rourke 2009 is at 3.0.3 and the other four editions are at 3.0.2. These releases correct translated labels and units and identify
+Rourke 2009 is at 3.0.4 and the other four editions are at 3.0.3. These packages require CARLOS with
+`registration.chartExport` support. The chart export uses the existing four-guide selection for 2006, 2009,
+2017 and 2020, and the answers sheet for 2000. It excludes growth charts. Install the updated engine first.
+
+The previous releases correct translated labels and units and identify
 the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for
 existing records. When reviewing an earlier answer, check the wording shown when it was recorded.
 

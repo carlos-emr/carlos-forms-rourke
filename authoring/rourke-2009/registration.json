@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "chartExport": {"report": "print", "selection": "all"},
   "names": {"en": "Rourke Baby Record"},
   "entries": [{"id": "rourke-2009", "label": "Rourke2009", "provinces": ["BC"], "menu": {"offerNew": false}}],
   "aliases": {
