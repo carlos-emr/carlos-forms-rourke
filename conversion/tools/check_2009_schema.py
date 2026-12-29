@@ -20,7 +20,7 @@ def require(ok, reason):
         raise SystemExit(reason)
 
 
-def check(export, schema_path, types_path):
+def load_schema(schema_path, types_path):
     parser = xml.XMLParser(no_network=True, resolve_entities=False)
     tree = xml.parse(str(schema_path), parser)
     imports = tree.findall(XS + "import")
@@ -29,11 +29,30 @@ def check(export, schema_path, types_path):
     imports[0].set("schemaLocation", types_path.resolve().as_uri())
     schema = xml.XMLSchema(tree)
     root = tree.find(XS + "element")
-    require(export["namespace"] == tree.getroot().get("targetNamespace") == "cdsrourke"
-            and export["element"] == root.get("name") == "patient", "Wrong XML root")
+    require(tree.getroot().get("targetNamespace") == "cdsrourke" and root is not None
+            and root.get("name") == "patient", "Wrong XML root")
     declarations = {item.get("name"): item for item in root.findall(
         f"{XS}complexType/{XS}all/{XS}element")}
     require(len(declarations) == 472, "Expected the 472 destinations in the 2011 release")
+    return schema, declarations
+
+
+def synthetic_document(declarations, names, unassessed):
+    """Build a complete, fictional control for single-field validation."""
+    ns = "{cdsrourke}"
+    doc = xml.Element(ns + "patient", nsmap={None: "cdsrourke"})
+    sample = {"xs:date": "2025-01-01", "cdsd:dob": "2024-01"}
+    values = {"FSA": "X0X", **dict(zip(SCREEN, ["1", "3", "6", "12", "17"])), **unassessed}
+    for name in names:
+        declaration = declarations[name]
+        default = declaration.get("default", sample.get(declaration.get("type"), "1"))
+        xml.SubElement(doc, ns + name).text = values.get(name, default)
+    return doc
+
+
+def check(export, schema_path, types_path):
+    schema, declarations = load_schema(schema_path, types_path)
+    require(export["namespace"] == "cdsrourke" and export["element"] == "patient", "Wrong XML root")
 
     names = []
     unassessed = {}
@@ -56,21 +75,14 @@ def check(export, schema_path, types_path):
     require(len(unassessed) == 35, "Review the 35 unassessed destinations")
 
     # Exercise the schema in memory. This does not run CARLOS or read patient data.
-    ns = "{" + export["namespace"] + "}"
-    doc = xml.Element(ns + export["element"], nsmap={None: export["namespace"]})
-    sample = {"xs:date": "2025-01-01", "cdsd:dob": "2024-01"}
-    values = {"FSA": "X0X", **dict(zip(SCREEN, ["1", "3", "6", "12", "17"])), **unassessed}
-    for name in names:
-        declaration = declarations[name]
-        default = declaration.get("default", sample.get(declaration.get("type"), "1"))
-        xml.SubElement(doc, ns + name).text = values.get(name, default)
+    doc = synthetic_document(declarations, names, unassessed)
     schema.assertValid(doc)
     for element in list(doc):
         doc.remove(element)
         require(not schema.validate(doc), f"Unexpected optional destination {element.tag}")
         doc.append(element)
     for value in ("", "0", "18", "-1", "unknown"):
-        doc.find(ns + SCREEN[-1]).text = value
+        doc.find("{cdsrourke}" + SCREEN[-1]).text = value
         require(not schema.validate(doc), "Unexpected screening value accepted")
     print("472 required destinations, 35 unassessed defaults and 5 screening slots checked.")
 

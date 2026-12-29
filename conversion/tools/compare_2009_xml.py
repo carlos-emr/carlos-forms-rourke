@@ -9,7 +9,9 @@ from pathlib import Path
 
 from lxml import etree as xml
 
-from check_2009_schema import XS, require
+from check_2009_schema import load_schema, require, synthetic_document
+
+NIL = "{http://www.w3.org/2001/XMLSchema-instance}nil"
 
 
 def read(path, declarations, schema):
@@ -20,7 +22,7 @@ def read(path, declarations, schema):
             and not root.attrib and not (root.text or "").strip(), "Unexpected XML root")
     leaves = {}
     for child in root:
-        nil = child.attrib == {"{http://www.w3.org/2001/XMLSchema-instance}nil": "true"}
+        nil = child.attrib == {NIL: "true"}
         require(child.tag in declarations and (not child.attrib or nil and not child.text) and not len(child)
                 and not (child.tail or "").strip(), "Unexpected XML content")
         name = declarations[child.tag]
@@ -30,20 +32,47 @@ def read(path, declarations, schema):
     return leaves, schema.validate(document)
 
 
-def compare(legacy, package, schema_path, types_path):
-    tree = xml.parse(str(schema_path), xml.XMLParser(no_network=True, resolve_entities=False))
-    tree.find(XS + "import").set("schemaLocation", types_path.resolve().as_uri())
-    schema = xml.XMLSchema(tree)
-    declarations = {"{cdsrourke}" + field.get("name"): field.get("name")
-                    for field in tree.findall(f".//{XS}all/{XS}element")}
-    require(len(declarations) == 472, "Expected the 2011 schema")
+def invalid_differences(schema, control, differences, leaves):
+    """Test one substitution at a time, including absence, in a valid xs:all document."""
+    rejected = []
+    for name in sorted(differences):
+        original = control.find("{cdsrourke}" + name)
+        index = control.index(original)
+        control.remove(original)
+        if name in leaves:
+            replacement = xml.Element(original.tag)
+            if leaves[name] is None:
+                replacement.set(NIL, "true")
+            else:
+                replacement.text = leaves[name]
+            control.insert(index, replacement)
+        if not schema.validate(control):
+            rejected.append(name)
+        if name in leaves:
+            control.remove(replacement)
+        control.insert(index, original)
+    return rejected
+
+
+def compare_documents(legacy, package, schema, fields):
+    declarations = {"{cdsrourke}" + name: name for name in fields}
     a, a_valid = read(legacy, declarations, schema)
     b, b_valid = read(package, declarations, schema)
     shared = a.keys() & b.keys()
     changed = sorted(key for key in shared if a[key] != b[key])
+    differences = set(changed) | (a.keys() ^ b.keys())
+    control = synthetic_document(fields, fields, {})
+    schema.assertValid(control)
     return {"legacyValid": a_valid, "packageValid": b_valid, "sameFields": a == b,
             "equal": len(shared) - len(changed), "different": changed,
+            "missingBoth": sorted(fields.keys() - (a.keys() | b.keys())),
+            "invalidLegacyDifferences": invalid_differences(schema, control, differences, a),
+            "invalidPackageDifferences": invalid_differences(schema, control, differences, b),
             "legacyOnly": sorted(a.keys() - b.keys()), "packageOnly": sorted(b.keys() - a.keys())}
+
+
+def compare(legacy, package, schema_path, types_path):
+    return compare_documents(legacy, package, *load_schema(schema_path, types_path))
 
 
 if __name__ == "__main__":

@@ -80,7 +80,59 @@ Also test the historical conflicting vaccination marks in RCOR-03. An exclusive 
 with multiple marks must omit its result and reconcile both answers. No tick is a
 substitute for a confirmed negative assessment.
 
-Compare two synthetic documents with the same local schemas. A nonzero exit means
+## Repeat the eight pairs
+
+Use the same trusted build of [CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676)
+for both writers, Java 25, Maven, Python 3 with `lxml` and local copies of the 2011
+schemas. Set `CARLOS` and `FORMS` to the absolute paths of the CARLOS and carlos-forms
+checkouts. Start in the root of this repository. Use the CARLOS build dependencies
+described in that repository.
+
+```sh
+umask 077
+WORK=$(mktemp -d)
+python3 "$FORMS/conversion/tools/assemble.py" . "$CARLOS" "$WORK/packages" rourke-2009
+python3 -m zipfile -e "$WORK"/packages/*.zip "$WORK/plan"
+(cd "$CARLOS" && mvn -B compile dependency:build-classpath -DincludeScope=test -Dmdep.outputFile="$WORK/test.cp")
+python3 -B -m unittest discover -s conversion/tests
+python3 -B conversion/tools/verify_2009_exports.py "$WORK/plan" "$CARLOS/target/classes" \
+  "$WORK/test.cp" "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA" > "$WORK/comparison.json"
+```
+
+The Java test double supplies the legacy action with an in-memory patient and form
+row. It verifies each assigned value and gives the package writer the same answers
+and patient facts. There is no clinic connection or database round trip. The
+[fixed input groups](../conversion/tests/2009-inputs.json) are independent of the
+current mapping. The runner verifies their expanded digest before calling either
+writer. It compares exact parsed names, text and nil markers in a private temporary
+directory, then deletes the documents. The JSON contains counts, destination names
+and hashes of the manifest, both schema files and the two compiled entry points.
+Record the build revision separately. Synchronized ticks exercise the formats.
+They cannot establish which developmental question a code represents.
+
+**The current comparison exits 1.** All eight pairs differ. The 3.0.5 draft and
+CARLOS `08441a9d441` reproduced 227 differences across 65 names. For each
+difference, the checker substitutes one side's value, nil marker or absence
+into an otherwise valid synthetic document, then restores the control.
+
+| Result of that single change | Instances |
+| --- | ---: |
+| Legacy nutrition code outside the allowed range | 72 |
+| Legacy nil marker where nil is disallowed | 17 |
+| Required element absent on the legacy side alone | 23 |
+| Both substitutions pass, but carry different information | 115 |
+
+In total, 112 legacy substitutions across 44 names fail the schema. All package
+substitutions for these differences pass. The other 115 split into 90 developmental
+assessments, 14 weights, six exposure codes, two food-guide codes and three combined
+histories. Across the eight pairs, 98 additional required elements are missing
+on both sides. The whole-document checks therefore remain separate. Only the
+five-item package file validates, and no legacy file does. Matching the old
+writer exactly would include its schema violations. The clinician and recipient
+must resolve the differences before this package can replace it.
+
+To compare two existing synthetic documents with the same local schemas, use the
+command below. A nonzero exit means
 the pair differs, validation failed or the files could not be compared. The tool
 reports destination names and counts only.
 

@@ -53,8 +53,9 @@ a decimal birth weight and a screening response to the first-tick case.
 | Free-text range | 443 | 22 | 0 | 2 | No |
 
 None of the eight legacy documents passed the schema. None of the eight pairs matched
-field for field. See the [review worksheet](docs/2009-clinical-review.md) for the 65 distinct
-differences, reproduction steps and decisions required before a clinic release.
+field for field. Of 227 differences across 65 destinations, 112 would violate the schema
+if the legacy output were reproduced. [Run both writers on the fixed fixtures](docs/2009-clinical-review.md#repeat-the-eight-pairs)
+and review the clinical questions before a clinic release.
 
 The previous releases correct translated labels and units and identify
 the Rourke content licence. The 2017 and 2020 layouts allow ten characters for the start of gestation. Keep earlier releases for
