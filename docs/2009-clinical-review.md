@@ -57,8 +57,13 @@ the child. Inferring enjoyment of cuddling from the short identifier would chang
   Check plain numbers, unit suffixes and ambiguous historical values against
   [RCOR-08](../authoring/rourke-2009/review/changes.md). How should the
   recipient handle unset APGAR scores (`-1` falls outside 0–10) and fractional measurements?
-- **Wording.** Does the recipient accept the 1% to 2% milk question for `HM2P2T3Y`
-  and `M2P4T5Y`? Review answers saved before the caption corrections in RCOR-10 and RCOR-11.
+- **Milk.** Does the recipient accept the 1% to 2% milk question for `HM2P2T3Y`
+  and `M2P4T5Y`?
+- **Earlier captions.** Check answers saved before the [caption corrections](../authoring/rourke-2009/review/changes.md).
+  RCOR-10 concerns the word “exclusive” in the breastfeeding question at 6, 9 and
+  18 months (`BFVD6M`, `BFVD9M`, `BFVD18M`). RCOR-11 concerns climbing steps
+  versus crawling or shuffling at 12 months (`CRBU12M`). Can the recipient interpret
+  those earlier answers from the XML codes alone, or do they need the original wording?
 
 ## Why the exports differ
 
