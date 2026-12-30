@@ -22,8 +22,23 @@ Rourke 2009 is at 3.0.6 and the other four editions are at 3.0.3. These packages
 
 ### 2009 XML review
 
-**Synthetic review only.** Keep the legacy export available. Install the engine in
-[CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676) before testing this draft.
+**Synthetic review only.** [CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676)
+removes the dedicated XML export. Its form download needs an approved installed
+package declaring the 2009 XML format. This draft has no clinical approval or clinic release.
+
+You can upgrade CARLOS independently of the 2009 package. Select **Reports**
+in the CDS chart export to include the standard data summary for each eligible
+saved visit. It remains available without a print package. Check the latest
+summary’s Notes for the reason if its printed guides are absent. The first
+summary PDF of an eligible untracked revision can carry `saved-form.xml`
+with the captured fields even when there is no reader for its table.
+
+For a separate XML download, open **Export forms**. Choose **FHIR R4 XML**
+for all eligible revisions of an approved form. For a receiver expecting the
+2011 Rourke format, choose this package’s named XML format. These formats
+have separate schemas. [Prepare the 2009 test package](#prepare-the-2009-test-package)
+to exercise the mapping on invented records.
+
 The 2009 format exports one `cdsrourke` document per current record. It uses the 2011
 schema and data types and this edition’s own questions and labels. No schema, Java
 mapping or runtime code is included here.
@@ -48,9 +63,15 @@ explains missing elements using the saved form and requested patient details. Da
 may exist elsewhere in the chart. The report lists the 35 unassessed defaults
 separately because those elements are present.
 
-The following comparisons ran the unchanged legacy action and package writer over the
-same invented answers. They compare exact element names, text and nil markers. The sparse
-case contains only the first birth-remarks tick. The next four cases select the specified
+Select **Include saved form as FHIR R4** to include the original saved answers in
+`source/record-1.fhir.json` even if the ZIP withholds the XML. This separate option
+starts unchecked. The FHIR file includes identifying references and does not
+change the XML or its validation result.
+
+The following comparisons run the historical writer from a separate reference
+build and the current package writer over the same invented answers. They compare
+exact element names, text and nil markers. The sparse case contains only the
+first birth-remarks tick. The next four cases select the specified
 tick wherever present, with identical scalar inputs. The last three add the visible history,
 a decimal birth weight and a screening response to the first-tick case.
 
@@ -107,10 +128,54 @@ Missing or unusable required files stop the build before any ZIP is published. U
 and reject a difference from the historical media list. New forms can be built without that list or any prior grant.
 
 Review the site inventory and permissions in the installation plan. Use `carlos-ctl forms install` with the selected ZIPs and the
-permissions the site approves. For bulk review only, adding `--review-grants` during assembly compares the requested permissions with
+permissions the site approves. Adding `--review-grants` during assembly compares the requested permissions with
 `authoring/grants-3.0.0.json` and writes `$OUT/grants-for-review.json` if they match. Inspect the contents and the actual packages before
 using this proposal with `--grants`. It grants nothing on its own. Keep the original packages installed for historical records.
 Never overwrite an existing release with different content.
+
+### Prepare the 2009 test package
+
+Start in this checkout with `FORMS` and `TOOLKIT` set as above. Use authorized
+materials and a test site with invented records. Build a fresh copy with a
+proposal for the site's permission review.
+
+```sh
+umask 077
+OUT=$(mktemp -d)
+python3 "$FORMS/conversion/tools/assemble.py" . "$TOOLKIT" "$OUT" rourke-2009 --verify-sources --review-grants
+ZIP="$OUT/rourke-2009-3.0.6.zip"
+GRANTS="$OUT/grants-for-review.json"
+python3 "$TOOLKIT/scripts/native-forms/pack.py" check "$ZIP"
+```
+
+For this 3.0.6 draft, the SHA-256 of `manifest.json` is
+`61d87233fc21562dd662d510381b76bc60f2c932f249db73dc44f9eaa7cb1e93`.
+Check this against the manifest digest printed by the toolkit and recorded in
+the proposal. Stop if either differs. Inspect the package, licence and each
+requested permission. The proposal names the `formRourke2009` source, five
+form addresses and the `Rourke2009` name. The addresses affect everyone at the site.
+
+On the test site, check the proposal and preview the installation.
+
+```sh
+sudo carlos-ctl forms verify --grants "$GRANTS" "$ZIP"
+sudo carlos-ctl forms install --dry-run --grants "$GRANTS" "$ZIP"
+```
+
+After the site approves the exact manifest and permissions and the dry run
+confirms the source fits, install and inspect the resulting catalogue.
+
+```sh
+sudo carlos-ctl forms install --grants "$GRANTS" "$ZIP"
+sudo carlos-ctl forms status
+```
+
+Check that the web server and command line both see the approved generation.
+Start a fresh chart export with **Reports** and check the data summary and four
+guides for a synthetic visit. In **Administration → Data Management → Export
+forms**, choose the 2009 edition and XML and [check the review files](docs/2009-clinical-review.md#verify-the-schema-and-record-the-release-decision).
+Keep earlier packages needed by saved visits. Site approval for this test does
+not establish clinical suitability or recipient acceptance.
 
 ## What has been tested, and what has not
 
@@ -144,9 +209,11 @@ Run `node --test conversion/tests/translations.test.js` from the Rourke reposito
 
 ## Known limitations of this publication
 
-The answers in the records are right.
-
-- `rourke-2000`: the "All answers" sheet prints a list of questions rather than page art (the four growth charts print on their original chart art).
+- `rourke-2000` uses the “All answers” list for chart export. The four growth charts
+  retain their original artwork for separate printing.
+- The standalone `rourke-2009` XML cannot represent every saved answer. See the
+  [comparison and clinical review](docs/2009-clinical-review.md). The chart export
+  includes a separate data summary alongside any printed guides.
 
 ## Rights
 

@@ -8,7 +8,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 **Open for review. Use invented records only.** For each decision, record the reviewer,
 date, rationale, package version, schema revision and test evidence. This worksheet
 covers the [draft XML rules](../authoring/rourke-2009/exports.json). The four printed
-guides and chart data summary are separate from this XML.
+guides and chart data summary are separate from this XML. Select **Reports** in
+the CDS chart export for the standard data summary even while setting up the
+package. [Build and preview the 2009 draft](../README.md#prepare-the-2009-test-package)
+before testing the standalone download with invented records.
 
 ## Which questions did the 2009 edition ask?
 
@@ -101,40 +104,59 @@ DATA_TYPES_SCHEMA="/path/to/e-Rourke_XMLSchema_dt.dtd"
 
 ## Repeat the eight pairs
 
-Use the same trusted build of [CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676)
-for both writers, Java 25, Maven, Python 3 with `lxml` and local copies of the 2011
-schemas. [Set the schema paths](#set-the-schema-paths) in the same shell.
-Set `CARLOS` and `FORMS` to the absolute paths of the CARLOS and carlos-forms
-checkouts. Start in the root of this repository. Use the CARLOS build dependencies
-described in that repository.
+The current [CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676) build
+has no dedicated XML writer. For this offline test only, build a separate local
+copy of [the historical revision](https://github.com/carlos-emr/carlos/commit/fe36b4c7da064b42d8d87e743bed4e2a402cdd1a).
+Do not deploy the reference build or copy any of its classes or jars into CARLOS.
+
+Use Git, Java 25, Maven, Python 3 with `lxml` and local copies of the 2011 schemas.
+[Set the schema paths](#set-the-schema-paths) in the same shell. Set `CARLOS`
+and `FORMS` to the absolute paths of trusted local CARLOS and carlos-forms
+checkouts. Use a disposable CARLOS checkout with the historical commit available
+locally and the build dependencies described in that repository. Start in the
+root of this repository.
 
 ```sh
 umask 077
 WORK=$(mktemp -d)
+git -C "$CARLOS" worktree add --detach "$WORK/reference" fe36b4c7da064b42d8d87e743bed4e2a402cdd1a
 python3 "$FORMS/conversion/tools/assemble.py" . "$CARLOS" "$WORK/packages" rourke-2009
 python3 -m zipfile -e "$WORK"/packages/*.zip "$WORK/plan"
-(cd "$CARLOS" && mvn -B compile dependency:build-classpath -DincludeScope=test -Dmdep.outputFile="$WORK/test.cp")
+(cd "$WORK/reference" && mvn -B clean compile dependency:build-classpath \
+  -DincludeScope=test -Dmdep.outputFile="$WORK/reference/target/test.cp")
+(cd "$CARLOS" && mvn -B clean compile dependency:build-classpath \
+  -DincludeScope=test -Dmdep.outputFile="$WORK/current.cp")
 python3 -B -m unittest discover -s conversion/tests
 python3 -B conversion/tools/verify_2009_exports.py "$WORK/plan" "$CARLOS/target/classes" \
-  "$WORK/test.cp" "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA" > "$WORK/comparison.json"
+  "$WORK/current.cp" "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA" \
+  --reference-checkout "$WORK/reference" > "$WORK/comparison.json"
 ```
 
-The Java test double supplies the legacy action with an in-memory patient and form
-row. It verifies each assigned value and gives the package writer the same answers
-and patient facts. There is no clinic connection or database round trip. The
+After inspecting the result, remove the disposable reference worktree with
+`git -C "$CARLOS" worktree remove "$WORK/reference"`.
+
+The test verifies the reference Git revision and clean worktree. It runs the
+two writers in separate Java processes with independent Maven classpaths.
+Only the historical process loads its Mockito test dependency as a startup
+agent. Test doubles supply the old action with an in-memory patient and form
+row. The runner verifies each assigned value and gives the package writer the same
+answers and patient facts. There is no clinic connection or database round trip. The
 [fixed input groups](../conversion/tests/2009-inputs.json) are independent of the
 current mapping. The runner verifies their expanded digest before calling either
 writer. It compares exact parsed names, text and nil markers in a private temporary
-directory, then deletes the documents. The JSON contains counts, destination names
-and hashes of the manifest, both schema files and the two compiled entry points.
-Record the build revision separately. Synchronized ticks exercise the formats.
+directory, then deletes the documents. The JSON contains counts, destination names,
+the reference revision and hashes of the manifest, both schema files and the
+two compiled entry points. Record the current CARLOS build revision separately.
+Synchronized ticks exercise the formats.
 They cannot establish which developmental question a code represents.
 
 **The current comparison exits 1.** All eight pairs differ. The 3.0.5 draft and
 CARLOS `08441a9d441` reproduced 227 differences across 65 names. Repeating the
 comparison with 3.0.6 and CARLOS `19d67feca32` and `910eb1d962c` gave the same
-field counts, differing names and validation results in every case. For each
-difference, the checker substitutes one side's value, nil marker or absence
+field counts, differing names and validation results in every case. The separate
+builds at `fe36b4c7da0` and `52d0747cf88` reproduced those results after the
+dedicated writer was removed. For each difference, the checker substitutes one
+side's value, nil marker or absence
 into an otherwise valid synthetic document, then restores the control.
 
 | Result of that single change | Instances |
@@ -151,7 +173,7 @@ histories. Across the eight pairs, 98 additional required elements are missing
 on both sides. The whole-document checks therefore remain separate. Only the
 five-item package file validates, and no legacy file does. Matching the old
 writer exactly would include its schema violations. The clinician and recipient
-must resolve the differences before this package can replace it.
+must resolve the differences before clinical use.
 
 To compare two existing synthetic documents, [set the schema paths](#set-the-schema-paths)
 and set `OLD_XML` and `NEW_XML` to the respective files. A nonzero exit means
@@ -218,6 +240,7 @@ clinician still needs to confirm which observations they represent. Run the
 - [ ] The new and old XML exports match field for field on the same invented records. Record any remaining mismatches as blockers.
 - [ ] A clinic release of the 2009 package is available. Record its version and release link.
 
-Keep the legacy XML export until the comparison and clinic release requirements in
-[CARLOS #7672](https://github.com/carlos-emr/carlos/issues/7672) are met. The separate
-legacy chart comparisons still require their own evidence.
+[CARLOS #7676](https://github.com/carlos-emr/carlos/pull/7676) removes the dedicated
+XML export ahead of the original conditions in [CARLOS #7672](https://github.com/carlos-emr/carlos/issues/7672).
+Field parity, clinical approval and a clinic release remain outstanding. The chart
+export comparisons require their own evidence.
