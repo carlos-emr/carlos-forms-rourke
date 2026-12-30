@@ -145,3 +145,14 @@ The answers in the records are right.
 
 Clinical material in each directory is subject to the applicable Rourke Baby Record agreement. Public access to this repository grants no
 additional right to reproduce, distribute, modify or use an edition. Read the `LICENSE.md` of each edition first.
+
+Copyright (c) 2026 CARLOS Contributors. [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt)
+covers the original CARLOS logic in the [2009 XML mapping](authoring/rourke-2009/exports.json),
+the [synthetic XML inputs](conversion/tests/2009-inputs.json) and the original text
+and tables in the [review worksheet](docs/2009-clinical-review.md). The new chart
+export tests and XML verification tools carry the same licence in their headers.
+[REUSE.toml](REUSE.toml) records the grant for the JSON files without changing their contents.
+
+This grant covers only CARLOS contributions. The Rourke wording, arrangement, guides
+and artwork retain their existing terms. The 2011 schema and data types are external
+inputs. Referencing their element names and codes grants no rights in those materials.
