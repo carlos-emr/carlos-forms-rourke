@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "chartExport": {"report": "print", "selection": "all"},
   "names": {"en": "Rourke Baby Record"},
   "entries": [{"id": "rourke-2006", "label": "Rourke2006", "menu": {"offerNew": false}}],
   "aliases": {

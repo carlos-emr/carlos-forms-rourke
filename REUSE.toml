@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 CARLOS Contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+version = 1
+
+# Original CARLOS mapping logic only. The clinical material and the external
+# schema retain their own terms. See the rights section in README.md.
+[[annotations]]
+path = "authoring/rourke-2009/exports.json"
+SPDX-FileCopyrightText = "2026 CARLOS Contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# The existing JSON string includes a closing quote and comma that SPDX
+# parsers read as part of the identifier. Keep the fixed test inputs intact.
+[[annotations]]
+path = "conversion/tests/2009-inputs.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 CARLOS Contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
