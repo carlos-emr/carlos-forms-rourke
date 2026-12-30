@@ -170,11 +170,21 @@ list cannot produce a valid file by leaving slots blank or inserting zero. Obtai
 recipient's decision on incomplete records before any clinical use.
 
 For the 3.0.6 draft, test the browser ZIP with the two-item screening fixture.
-The XML stays unchanged. With `allFieldsRequired` enabled, `record-1-missing.txt`
-should include `NNA18M3`, `NNA18M4` and `NNA18M5` in that order, with no patient data.
-Check that `incompleteCharts` counts this chart once. For the free-text range,
-check all five missing names and look for `p4_nippisingattained` in the separate
-`record-1-omitted.txt` list of identifiers for saved answers the XML could not represent.
+Use the [updated CARLOS form download](https://github.com/carlos-emr/carlos/pull/7676).
+With `allFieldsRequired` enabled, run it once with the default settings and once
+with **Include incomplete XML for review** selected. Expect no XML in the first ZIP
+and the unchanged document at `incomplete/record-1.xml` in the second. Check that
+`incompleteCharts` counts the chart once in each ZIP. Compare both reports.
+
+- `record-1-missing.txt` should include `NNA18M3`, `NNA18M4` and `NNA18M5` in order.
+  Look for `LIST_TOO_SHORT (3)` in `record-1-review.txt`.
+- Repeat with the free-text range. Check for five missing names, `LIST_NOT_USABLE (5)`
+  and `p4_nippisingattained` in `record-1-omitted.txt`. The answer exists, but the
+  mapping cannot safely infer individual selections.
+- Check that `NO_SOURCE_QUESTION (35)` lists the explicit unassessed defaults. None
+  of these destinations should appear in the missing list. The review should show
+  identifiers and explanations without any saved values.
+
 Checking element presence alone cannot establish schema validity.
 
 The [Ontario and BC browser downloads](https://github.com/carlos-emr/carlos/blob/443c14aed16bdc883fb027749a666462dd9fd3b2/README.md#browser-downloads-of-individual-forms)

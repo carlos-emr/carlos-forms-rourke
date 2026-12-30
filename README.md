@@ -41,6 +41,13 @@ order in `record-1-missing.txt`, without patient data. Each affected chart adds 
 to `incompleteCharts` regardless of how many elements are missing. The separate
 `record-1-omitted.txt` lists the identifiers of saved answers the XML could not represent.
 
+With the [CARLOS review option](https://github.com/carlos-emr/carlos/pull/7676), the
+standalone ZIP withholds incomplete XML by default. Select **Include incomplete XML
+for review** to download it under `incomplete/`. Either way, `record-1-review.txt`
+explains missing elements using the saved form and requested patient details. Data
+may exist elsewhere in the chart. The report lists the 35 unassessed defaults
+separately because those elements are present.
+
 The following comparisons ran the unchanged legacy action and package writer over the
 same invented answers. They compare exact element names, text and nil markers. The sparse
 case contains only the first birth-remarks tick. The next four cases select the specified
@@ -149,7 +156,8 @@ additional right to reproduce, distribute, modify or use an edition. Read the `L
 Copyright (c) 2026 CARLOS Contributors. [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt)
 covers the original CARLOS logic in the [2009 XML mapping](authoring/rourke-2009/exports.json),
 the [synthetic XML inputs](conversion/tests/2009-inputs.json) and the original text
-and tables in the [review worksheet](docs/2009-clinical-review.md). The new chart
+and tables in the [review worksheet](docs/2009-clinical-review.md) and this README’s
+[XML review section](#2009-xml-review). The new chart
 export tests and XML verification tools carry the same licence in their headers.
 [REUSE.toml](REUSE.toml) records the grant for the JSON files without changing their contents.
 
