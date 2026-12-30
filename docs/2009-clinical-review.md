@@ -185,6 +185,12 @@ and the unchanged document at `incomplete/record-1.xml` in the second. Check tha
   of these destinations should appear in the missing list. The review should show
   identifiers and explanations without any saved values.
 
+To check the exact screening answer, select **Include saved form as FHIR R4**.
+Look in `source/record-1.fhir.json` for the item whose `linkId` is
+`p4_nippisingattained`. Check that the answer matches the saved text even for
+the range. This optional file includes the full saved form and identifying
+references. Leave the option off when only the XML and review report are needed.
+
 Checking element presence alone cannot establish schema validity.
 
 The [Ontario and BC browser downloads](https://github.com/carlos-emr/carlos/blob/443c14aed16bdc883fb027749a666462dd9fd3b2/README.md#browser-downloads-of-individual-forms)
