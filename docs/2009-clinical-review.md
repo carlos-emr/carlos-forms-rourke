@@ -132,8 +132,9 @@ They cannot establish which developmental question a code represents.
 
 **The current comparison exits 1.** All eight pairs differ. The 3.0.5 draft and
 CARLOS `08441a9d441` reproduced 227 differences across 65 names. Repeating the
-comparison with 3.0.6 and CARLOS `19d67feca32` gave the same field counts,
-differing names and validation results in every case. For each difference, the checker substitutes one side's value, nil marker or absence
+comparison with 3.0.6 and CARLOS `19d67feca32` and `910eb1d962c` gave the same
+field counts, differing names and validation results in every case. For each
+difference, the checker substitutes one side's value, nil marker or absence
 into an otherwise valid synthetic document, then restores the control.
 
 | Result of that single change | Instances |
@@ -170,11 +171,17 @@ recipient's decision on incomplete records before any clinical use.
 
 For the 3.0.6 draft, test the browser ZIP with the two-item screening fixture.
 The XML stays unchanged. With `allFieldsRequired` enabled, `record-1-missing.txt`
-should list `NNA18M3`, `NNA18M4` and `NNA18M5` in that order, with no patient data.
+should include `NNA18M3`, `NNA18M4` and `NNA18M5` in that order, with no patient data.
 Check that `incompleteCharts` counts this chart once. For the free-text range,
 check all five missing names and look for `p4_nippisingattained` in the separate
 `record-1-omitted.txt` list of identifiers for saved answers the XML could not represent.
 Checking element presence alone cannot establish schema validity.
+
+The [Ontario and BC browser downloads](https://github.com/carlos-emr/carlos/blob/443c14aed16bdc883fb027749a666462dd9fd3b2/README.md#browser-downloads-of-individual-forms)
+used sparser synthetic records than the eight fixed pairs. The two-item record
+had 410 elements and 62 missing names, including the last three screening slots.
+The range had 407 elements and 65 missing names, including all five slots. Both
+records counted as incomplete when downloaded together.
 
 Use Python 3 with `lxml`. [Set the schema paths](#set-the-schema-paths) and run
 from the repository root.
@@ -183,9 +190,13 @@ from the repository root.
 python3 conversion/tools/check_2009_schema.py "$PATIENT_SCHEMA" "$DATA_TYPES_SCHEMA"
 ```
 
-The check compares declared destinations, validates an invented complete document and
-tests missing elements and invalid screening values. It does not run the exporter.
-Validate actual synthetic exports separately and attach the evidence to the review.
+The check compares declared destinations, validates an invented complete document
+and tests missing elements and invalid screening values. It substitutes each mapped
+code into that document in turn. In 3.0.6 the schema accepted all 1,066 tick codes
+and both patient translations. The 344 unticked and 35 unassessed defaults matched
+the declarations. These checks establish which values the schema permits. A
+clinician still needs to confirm which observations they represent. Run the
+[eight pairs](#repeat-the-eight-pairs) separately to check actual exporter output.
 
 - [ ] Clinician and recipient have resolved the questions above and documented the agreed interpretation of each difference.
 - [ ] The new and old XML exports match field for field on the same invented records. Record any remaining mismatches as blockers.

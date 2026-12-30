@@ -13,7 +13,7 @@ from lxml import etree as xml
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
-from check_2009_schema import PACKAGE, XS, check
+from check_2009_schema import PACKAGE, XS, check, check_codes, synthetic_document
 from compare_2009_xml import compare_documents
 from verify_2009_exports import CASES, fixtures, report
 
@@ -43,6 +43,42 @@ class RequiredDestinationsTest(unittest.TestCase):
             for flag in ({}, {"allFieldsRequired": False}, {"allFieldsRequired": 1}):
                 with self.subTest(flag=flag), self.assertRaisesRegex(SystemExit, "allFieldsRequired"):
                     check(export | flag, patient, types)
+
+
+class PackageCodesTest(unittest.TestCase):
+    def setUp(self):
+        tree = xml.XML(b"""
+            <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                       targetNamespace="cdsrourke" elementFormDefault="qualified">
+              <xs:element name="patient">
+                <xs:complexType><xs:all>
+                  <xs:element name="CODE" type="xs:positiveInteger" default="1"/>
+                </xs:all></xs:complexType>
+              </xs:element>
+            </xs:schema>""")
+        self.schema = xml.XMLSchema(tree)
+        self.fields = {"CODE": tree.find(f".//{XS}all/{XS}element")}
+        self.doc = synthetic_document(self.fields, self.fields, {})
+        self.schema.assertValid(self.doc)
+
+    def test_checks_every_choice_and_translation_in_a_valid_control(self):
+        for rule in ({"firstTicked": [{"answer": "a", "code": "2"}, {"answer": "b", "code": "3"}],
+                      "ifUnticked": "1"}, {"codes": {"M": "2", "F": "3"}}):
+            with self.subTest(rule=rule):
+                check_codes(self.schema, self.doc, self.fields, [{"name": "CODE", **rule}])
+                self.assertEqual(self.doc[0].text, "1")
+
+    def test_rejects_invalid_later_choices_and_disputed_defaults_without_showing_values(self):
+        for rule in ({"firstTicked": [{"answer": "a", "code": "1"}, {"answer": "b", "code": "0"}],
+                      "ifUnticked": "1"},
+                     {"codes": {"M": "1", "F": "invented-only"}},
+                     {"codes": {"M": ""}},
+                     {"firstTicked": [{"answer": "a", "code": "1"}]},
+                     {"firstTicked": [{"answer": "a", "code": "1"}], "ifUnticked": "2"}):
+            with self.subTest(rule=rule), self.assertRaisesRegex(SystemExit, "CODE") as failure:
+                check_codes(self.schema, self.doc, self.fields, [{"name": "CODE", **rule}])
+            self.assertNotIn("invented-only", str(failure.exception))
+            self.assertEqual(self.doc[0].text, "1")
 
 
 class ComparisonTest(unittest.TestCase):

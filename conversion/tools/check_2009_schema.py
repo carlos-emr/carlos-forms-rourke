@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 CARLOS Contributors. All Rights Reserved.
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Check package destinations and a synthetic shape against the external 2011 schema."""
+"""Check package destinations, mapped codes and a synthetic document against the 2011 schema."""
 
 import argparse
 import json
@@ -50,6 +50,31 @@ def synthetic_document(declarations, names, unassessed):
     return doc
 
 
+def check_codes(schema, doc, declarations, rules):
+    """Exercise each package option independently of the control's schema defaults."""
+    for rule in rules:
+        name = rule["name"]
+        codes = [option["code"] for option in rule.get("firstTicked", [])]
+        codes.extend(rule.get("codes", {}).values())
+        if "firstTicked" in rule:
+            require(rule.get("ifUnticked") == declarations[name].get("default"),
+                    f"Unexpected unticked default for {name}")
+        if "ifUnticked" in rule:
+            codes.append(rule["ifUnticked"])
+        if not codes:
+            continue
+        field = doc.find("{cdsrourke}" + name)
+        original = field.text
+        try:
+            for code in codes:
+                # An empty element can inherit the schema default and hide an absent code.
+                require(isinstance(code, str) and code.strip(), f"Empty package code for {name}")
+                field.text = code
+                require(schema.validate(doc), f"Invalid package code for {name}")
+        finally:
+            field.text = original
+
+
 def check(export, schema_path, types_path):
     require(export.get("allFieldsRequired") is True,
             "Set allFieldsRequired to true for the 472 required XML destinations")
@@ -83,10 +108,12 @@ def check(export, schema_path, types_path):
         doc.remove(element)
         require(not schema.validate(doc), f"Unexpected optional destination {element.tag}")
         doc.append(element)
+    check_codes(schema, doc, declarations, export["fields"])
     for value in ("", "0", "18", "-1", "unknown"):
         doc.find("{cdsrourke}" + SCREEN[-1]).text = value
         require(not schema.validate(doc), "Unexpected screening value accepted")
-    print("472 required destinations, 35 unassessed defaults and 5 screening slots checked.")
+    print("472 required destinations, mapped codes, unticked defaults, "
+          "35 unassessed defaults and 5 screening slots checked.")
 
 
 if __name__ == "__main__":
